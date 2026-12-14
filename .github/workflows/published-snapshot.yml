@@ -1,10 +1,19 @@
 name: BEWAY | Published integrity report
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'protection/**'
+      - '.github/workflows/**'
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: beway-snapshot-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   integrity:
     runs-on: ubuntu-latest
