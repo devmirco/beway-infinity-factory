@@ -1,0 +1,48 @@
+name: BEWAY | Cloudflare Factory Cron watchdog
+on:
+  schedule:
+    - cron: '53 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check-factory-health.mjs'
+      - '.github/workflows/factory-watch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: beway-factory-watch-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Cloudflare Cron freshness and published 3D status
+        id: health
+        continue-on-error: true
+        run: node scripts/check-factory-health.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-factory-${{ github.run_id }}
+          path: reports/factory-health.json
+          retention-days: 7
+      - name: Open one nonduplicated Factory health issue
+        if: steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY FACTORY WATCH — Cron stale or unexpected regression'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Independent watchdog detected a Cron or PWA regression. Evidence: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Known BACKEND_STAGING_NOT_CONFIGURED remains a separate release blocker."
+          fi
+      - name: Fail when Factory health is not safe
+        if: steps.health.outcome == 'failure'
+        run: exit 1
