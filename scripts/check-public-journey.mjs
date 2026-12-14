@@ -31,12 +31,18 @@ try{
  });
  mark('Journey links same days to calendar',()=>{
   assert.equal(journey.total_days,366);assert.equal(d.length,366);
+  const mismatch=[];
   for(let i=0;i<366;i++){
-   assert.equal(d[i].day_number,c[i].day_number);
-   assert.equal(d[i].editorial_date,c[i].calendar_date);
-   assert.equal(d[i].branch_id,c[i].branch_id);
-   assert.equal(d[i].volume_id,c[i].volume_id);
+   const x=d[i],y=c[i],differences={};
+   if(x.day_number!==y.day_number)differences.day_number=[y.day_number,x.day_number];
+   if(x.editorial_date!==y.calendar_date)differences.calendar_date=[y.calendar_date,x.editorial_date];
+   if(x.branch_id!==y.branch_id)differences.branch_id=[y.branch_id,x.branch_id];
+   if(x.volume_id!==y.volume_id)differences.volume_id=[y.volume_id,x.volume_id];
+   if(Object.keys(differences).length)mismatch.push({day_number:i+1,differences,calendar_title:y.title,journey_title:x.title});
   }
+  report.catalog_versions={calendar:calendar.schema_version,journey:journey.schema_version};
+  report.mismatches=mismatch;
+  if(mismatch.length)throw Error(mismatch.length+' calendar/Journey mapping mismatches; see report.mismatches. Draft Journey is not approved baseline.');
   assert.match(d[365].title,/IL MARE/i);
   assert.equal(d[365].is_extra_day,true);
  });
