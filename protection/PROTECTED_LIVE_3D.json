@@ -1,0 +1,15 @@
+{
+  "schema": "beway-protected-3d/1",
+  "authority": "Deployed Cloudflare Worker beway366-pwa-mobius200 v0.21.0 inspected 2026-12-14",
+  "published_url": "https://beway366-pwa-mobius200.crabbyeco.workers.dev",
+  "published_sha256": {
+    "/366/assets/BEWAY366-BIFROST-MOBIUS-INFINITY-v0.16.0.glb": "ac02b137111c96d44a56e75cc991c38dad0c56cbd5729d70c383353f9c87c0ee",
+    "/366/assets/tree.webp": "4f5fc218cd64dd7c569a087aa78e0da86aa15012bd08e09eeecc489365215422",
+    "/366/modules/bifrost3d.js": "8eff6058654e1dcea755bd6fdd5dae2f966abdf390b1cd6f041992c659642d43",
+    "/366/modules/mobius-geometry.js": "3a6d511f5ef37fdd37eda9088c7d01edbaa0af06131ef7d46c1ee43dc48f7654",
+    "/366/modules/mobius-software.js": "982680b3deef6876cbabf4adc11c58253723584acd88d1ba1de1a0070e3dabc4",
+    "/366/modules/remote-tree.js": "1657cf102c541485ca5cc4456ade2d878eb1adbc48172fdbcfb09feb21306e2f",
+    "/366/modules/tree3d.js": "9a999ff29a47ad8195f76fe466c5e2c239a349f5f329e7b00f1292309c4b2b71"
+  },
+  "policy": "Strict SHA-256 equality mandatory. Current public repository does not contain proprietary assets; no production deployment authorized."
+}
