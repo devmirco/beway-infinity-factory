@@ -1,0 +1,30 @@
+name: BEWAY | Public bootstrap CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate committed JavaScript
+        run: |
+          node --check scripts/verify-protection-manifest.mjs
+          node --check scripts/verify-live-3d.mjs
+          node --check scripts/check-live-health.mjs
+          node --check scripts/check-release-gates.mjs
+      - name: Validate immutable 3D lock manifest
+        run: node scripts/verify-protection-manifest.mjs
+      - name: No private BEWAY data may appear in public bootstrap
+        run: |
+          test ! -d apps/beway366/src
+          test ! -d apps/beway366/assets
+          test ! -e .env
