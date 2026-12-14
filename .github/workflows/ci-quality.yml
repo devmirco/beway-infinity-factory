@@ -22,6 +22,8 @@ jobs:
           node --check scripts/check-live-health.mjs
           node --check scripts/check-release-gates.mjs
           node --check scripts/test-release-gates.mjs
+          node --check scripts/check-public-journey.mjs
+          node --check scripts/check-factory-health.mjs
       - name: Verify blocked release gates (negative tests)
         run: node --test scripts/test-release-gates.mjs
       - name: Validate immutable 3D lock manifest
