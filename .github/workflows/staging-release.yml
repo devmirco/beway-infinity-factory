@@ -15,9 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Require strict release gates and private repository
+      - name: Require verified source rights and all integration release gates
         env:
           GITHUB_REPOSITORY_VISIBILITY: ${{ github.event.repository.private && 'private' || 'public' }}
+          BEWAY_PUBLIC_SOURCE_APPROVED: ${{ vars.BEWAY_PUBLIC_SOURCE_APPROVED }}
           BEWAY_SOURCE_V0210_RECONCILED: ${{ vars.BEWAY_SOURCE_V0210_RECONCILED }}
           BEWAY_BACKEND_VERIFIED: ${{ vars.BEWAY_BACKEND_VERIFIED }}
           BEWAY_P1_E2E_PASS: ${{ vars.BEWAY_P1_E2E_PASS }}
