@@ -1,0 +1,25 @@
+name: BEWAY | Published integrity report
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check official published 3D SHA-256
+        run: node scripts/verify-live-3d.mjs
+      - name: Store report only, never private media
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beway-immutable-integrity-${{ github.run_id }}
+          path: reports/live-3d-integrity.json
+          retention-days: 30
