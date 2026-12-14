@@ -32,6 +32,10 @@ jobs:
         id: health
         continue-on-error: true
         run: node scripts/check-live-health.mjs
+      - name: Validate published 366-day Journey and calendar
+        id: journey
+        continue-on-error: true
+        run: node scripts/check-public-journey.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,15 +43,15 @@ jobs:
           path: reports/*.json
           retention-days: 7
       - name: Open one deduplicated regression issue
-        if: steps.locks.outcome == 'failure' || steps.health.outcome == 'failure'
+        if: steps.locks.outcome == 'failure' || steps.health.outcome == 'failure' || steps.journey.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title='BEWAY REGRESSION — Published 3D or PWA check failing'
+          title='BEWAY REGRESSION — Published 3D, PWA or 366-day Journey check failing'
           existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
           if [ -z "$existing" ]; then
             gh issue create --title "$title" --body "Regression. Evidence in run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Protect v0.21.0 3D assets."
           fi
       - name: Fail on regression
-        if: steps.locks.outcome == 'failure' || steps.health.outcome == 'failure'
+        if: steps.locks.outcome == 'failure' || steps.health.outcome == 'failure' || steps.journey.outcome == 'failure'
         run: exit 1
