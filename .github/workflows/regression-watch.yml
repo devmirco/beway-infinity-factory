@@ -1,11 +1,20 @@
 name: BEWAY | Live 3D regression watch
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'protection/**'
+      - '.github/workflows/**'
   schedule:
     - cron: '37 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: beway-regression-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   watch:
     runs-on: ubuntu-latest
