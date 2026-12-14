@@ -1,0 +1,44 @@
+name: BEWAY | Live 3D regression watch
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify published 3D exact SHA-256
+        id: locks
+        continue-on-error: true
+        run: node scripts/verify-live-3d.mjs
+      - name: Verify public PWA health
+        id: health
+        continue-on-error: true
+        run: node scripts/check-live-health.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-regression-${{ github.run_id }}
+          path: reports/*.json
+          retention-days: 7
+      - name: Open one deduplicated regression issue
+        if: steps.locks.outcome == 'failure' || steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY REGRESSION — Published 3D or PWA check failing'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Regression. Evidence in run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Protect v0.21.0 3D assets."
+          fi
+      - name: Fail on regression
+        if: steps.locks.outcome == 'failure' || steps.health.outcome == 'failure'
+        run: exit 1
