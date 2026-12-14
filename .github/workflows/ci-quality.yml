@@ -21,6 +21,9 @@ jobs:
           node --check scripts/verify-live-3d.mjs
           node --check scripts/check-live-health.mjs
           node --check scripts/check-release-gates.mjs
+          node --check scripts/test-release-gates.mjs
+      - name: Verify blocked release gates (negative tests)
+        run: node --test scripts/test-release-gates.mjs
       - name: Validate immutable 3D lock manifest
         run: node scripts/verify-protection-manifest.mjs
       - name: No private BEWAY data may appear in public bootstrap
