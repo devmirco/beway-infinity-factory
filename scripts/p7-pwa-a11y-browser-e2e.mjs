@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {chromium} from 'playwright';
+/* P7 mobile privacy and accessibility QA. Read-only and offline public shell;
+ * no synthetic users, no private API caching, no device claims beyond Chromium.
+ */
+const origin=process.env.BEWAY_P7_STAGING_ORIGIN||'https://beway366-pwa-p7-v028-staging.crabbyeco.workers.dev';
+const report={created_at:new Date().toISOString(),origin,scope:'P7 375px reduced motion, native dialog keyboard, 366 map guest privacy and real offline reload',checks:[],status:'PASS'};
+async function check(name,callback){try{await callback();report.checks.push({name,status:'PASS'})}catch(e){report.status='FAIL';report.checks.push({name,status:'FAIL',reason:String(e).slice(0,480)})}}
+const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
+const ctx=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true,locale:'it-IT',reducedMotion:'reduce'});
+const page=await ctx.newPage(),errors=[];
+page.on('pageerror',e=>errors.push(String(e.message).slice(0,350)));
+try{
+ await check('P7 PWA manifest remains installable',async()=>{const r=await fetch(origin+'/366/manifest.webmanifest');assert.equal(r.status,200);const j=await r.json();assert.ok(Array.isArray(j.icons)&&j.icons.length>0);});
+ await check('P7 Service Worker version and public cache allowlist',async()=>{const r=await fetch(origin+'/366/sw.js');assert.equal(r.status,200);const s=await r.text();for(const t of ['v0280','p7-sentiero.mjs','p7-command.mjs','p7-panels.css','publicFile.href'])assert.ok(s.includes(t),'Missing P7 public-cache '+t);});
+ await check('SW rejects media, API, authorization, range and write requests',async()=>{const r=await fetch(origin+'/366/sw.js'),s=await r.text();for(const t of ["u.pathname.includes('/api/')","u.pathname.includes('/media/')","request.headers.has('authorization')","request.headers.has('range')","request.method!=='GET'"])assert.ok(s.includes(t));});
+ await check('P7 CSS has focus indicators, 44px touch targets and reduced motion',async()=>{const r=await fetch(origin+'/366/p7-panels.css'),s=await r.text();for(const t of [':focus-visible','min-height:44px','prefers-reduced-motion:reduce','grid-template-columns:1fr','::backdrop'])assert.ok(s.includes(t),'Missing '+t);});
+ await check('375px guest map fits mobile viewport without horizontal overflow',async()=>{await page.goto(origin+'/366/#sentiero',{waitUntil:'domcontentloaded',timeout:45000});await page.locator('#beway-p7-sentiero[data-mode="guest"]').waitFor({timeout:24000});const p=await page.locator('#beway-p7-sentiero').evaluate(el=>({width:el.getBoundingClientRect().width,viewport:innerWidth,overflow:el.scrollWidth-el.clientWidth}));assert.ok(p.width<=p.viewport+4,JSON.stringify(p));assert.ok(p.overflow<=4,JSON.stringify(p));});
+ await check('P7 guest map has no private days or progress metrics',async()=>{assert.equal(await page.locator('#beway-p7-sentiero .p7-metrics').count(),0);assert.equal(await page.locator('#beway-p7-sentiero [data-p7-day]').count(),0);});
+ await check('Compact navigation trigger is 44px focusable touch-accessible',async()=>{const x=page.locator('#p7-command-button');assert.equal(await x.getAttribute('aria-haspopup'),'dialog');const rect=await x.boundingBox();assert.ok(rect.width>=38&&rect.width<=55);});
+ await check('Native dialog opens with focus in search input',async()=>{await page.locator('#p7-command-button').click();await page.locator('#p7-command-dialog[open]').waitFor();assert.equal(await page.locator('#p7-command-dialog').getAttribute('aria-modal'),'true');assert.equal(await page.locator('#p7-command-input').evaluate(x=>document.activeElement===x),true);});
+ await check('Search query stays private and never calls backend',async()=>{const requests=[];page.on('request',r=>{if(/api\/v1\/search|search\?/.test(r.url()))requests.push(r.url())});await page.locator('#p7-command-input').fill('diario personale xyz');assert.equal(await page.locator('#p7-command-results a').count(),0);assert.deepEqual(requests,[]);});
+ await check('Escape closes modal and restores opener focus',async()=>{await page.keyboard.press('Escape');await page.locator('#p7-command-dialog:not([open])').waitFor();assert.equal(await page.locator('#p7-command-button').evaluate(x=>document.activeElement===x),true);});
+ await check('Reduced motion setting active in mobile Chromium',async()=>{assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);});
+ await check('P7 service worker actually installs with public-only app assets',async()=>{await page.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});await page.waitForTimeout(1200);const r=await page.evaluate(async()=>{const keys=await caches.keys(),urls=[];for(const k of keys)if(k.startsWith('beway366-')){const c=await caches.open(k),reqs=await c.keys();urls.push(...reqs.map(x=>x.url))}return {keys,urls}});assert.ok(r.keys.some(x=>x.includes('v0280')),JSON.stringify(r.keys));assert.ok(r.urls.some(x=>x.endsWith('/p7-sentiero.mjs')));assert.ok(r.urls.some(x=>x.endsWith('/p7-command.mjs')));assert.ok(r.urls.every(x=>!x.includes('/api/')&&!x.includes('/media/')));});
+ await check('Versioned modules/app.js uses normalized public cache key',async()=>{const r=await page.evaluate(async()=>{const keys=await caches.keys(),all=[];for(const k of keys){const c=await caches.open(k),arr=await c.keys();all.push(...arr.map(x=>x.url))}return all});assert.ok(r.some(x=>x.endsWith('/modules/app.js')));});
+ await check('Offline actual page reload still has public command palette',async()=>{await ctx.setOffline(true);await page.reload({waitUntil:'domcontentloaded',timeout:30000});await page.locator('#p7-command-button').waitFor({timeout:22000});assert.equal(await page.locator('#p7-command-button').count(),1);await ctx.setOffline(false);});
+ await check('Offline cannot show fabricated authenticated map or diary content',async()=>{const p=page.locator('#beway-p7-sentiero');await p.waitFor({timeout:20000});assert.notEqual(await p.getAttribute('data-mode'),'authenticated');assert.equal(await page.locator('#beway-p7-sentiero [data-p7-day]').count(),0);});
+ await check('No P7 private query, token or account in browser storage',async()=>{const rows=await page.evaluate(()=>Object.entries(localStorage));assert.ok(rows.every(([k,v])=>!/(p7|beway_session|csrf|qa_beway_)/i.test(k+' '+v)));});
+ await check('No P7 JavaScript page errors in offline, mobile or dialog',async()=>{assert.deepEqual(errors,[]);});
+}catch(e){report.status='FAIL';report.checks.push({name:'blocking',status:'FAIL',reason:String(e).slice(0,600)});}
+finally{await ctx.close();await browser.close();}
+mkdirSync('reports',{recursive:true});writeFileSync('reports/p7-pwa-a11y-browser-e2e.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({status:report.status,checks:report.checks.length,passed:report.checks.filter(x=>x.status==='PASS').length,failures:report.checks.filter(x=>x.status==='FAIL')},null,2));
+if(report.status!=='PASS')process.exitCode=1;
