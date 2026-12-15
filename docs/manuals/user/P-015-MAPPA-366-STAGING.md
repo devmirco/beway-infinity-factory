@@ -1,6 +1,6 @@
 # P-015 — Consultare il mio Sentiero delle 366 tappe
 
-**Versione di collaudo:** [Mappa BEWAY 366 P7](https://beway366-pwa-p7-v028-staging.crabbyeco.workers.dev/366/#sentiero). I test di questa versione sono indicati nella [suite P7](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374), ancora da confermare al momento della stesura.
+**Versione di collaudo:** [Mappa BEWAY 366 P7](https://beway366-pwa-p7-v028-staging.crabbyeco.workers.dev/366/#sentiero). Questa versione staging è stata verificata con [47/47 controlli browser](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675) e [16/16 controlli su due account sintetici reali](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121): **63/63 PASS**. Non costituisce approvazione per la produzione.
 
 La mappa propone sette rami colorati: **SENTI, AGISCI, COMUNICA, VEDI, AMA, COSTRUISCI e SII**. Quando hai una sessione confermata dal server, puoi consultare i titoli delle 366 tappe, filtrare per ramo, selezionare le tappe disponibili, in corso o confermate dal server, passare da una pagina all'altra e aprire direttamente il numero desiderato tra 001 e 366.
 
