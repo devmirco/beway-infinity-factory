@@ -28,9 +28,9 @@ Questa è la sorgente pubblicabile della futura guida tecnica completa. Tutti i 
 
 - [P-014: PWA offline, query di versione e cache pubblica verificata](P-014-PWA-OFFLINE-QUERYFIX-STAGING.md) — **14/14 PASS** offline/accessibilità Chromium, dispositivi reali ancora da verificare
 
-- [P-015: Sentiero personale 366 tappe, stato server e controlli negativi](P-015-SENTIERO-366-STAGING.md) — **P7 staging**, API A/B parzialmente verificata, test negativi in diagnosi
+- [P-015: Sentiero personale 366 tappe, stato server e controlli negativi](P-015-SENTIERO-366-STAGING.md) — **P7 staging 63/63 PASS** (47 browser + 16 reali A/B), mappatura 15 scarti da riconciliare
 
-- [P-016: navigazione rapida Ctrl/⌘ K](P-016-NAVIGAZIONE-RAPIDA-STAGING.md) — **P7 staging**, browser e accessibilità da completare
+- [P-016: navigazione rapida Ctrl/⌘ K](P-016-NAVIGAZIONE-RAPIDA-STAGING.md) — **P7 staging 47/47 PASS**, Escape corretto, dispositivi reali ancora da collaudare
 
 ## Capitoli futuri subordinati ai test
 - Autenticazione, sessioni e isolamento utenti: **VERIFICATO_API_STAGING**, **UI NON VERIFICATA**
