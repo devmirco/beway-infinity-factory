@@ -1,6 +1,6 @@
 {
   "schema": "beway.fastlane/1.0",
-  "revision": "2026-12-15.3",
+  "revision": "2026-12-15.4",
   "project": "BEWAY366_INFINITY",
   "timezone": "Europe/Rome",
   "contract": {
@@ -475,7 +475,52 @@
         "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838"
       ],
       "unlock_weight": 1
+    },
+    {
+      "id": "P7-SENTIERO-MAP",
+      "lane": "FRONTEND",
+      "modules": [
+        37,
+        45
+      ],
+      "priority": "P1",
+      "status": "IN_CORSO",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "Real GET /me and 366-day GET /journey with strict 7x10, no invented XP or completion, 15 mapping gaps disclosed, browser two-user and malformed-schema rejection, living technical+user manual.",
+      "evidence": [],
+      "unlock_weight": 2
+    },
+    {
+      "id": "P7-NAV-COMMAND",
+      "lane": "FRONTEND",
+      "modules": [
+        4,
+        6,
+        7
+      ],
+      "priority": "P1",
+      "status": "IN_CORSO",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "Compact native dialog only in header, Ctrl/Meta K and Escape, 14 fixed real routes and validated 1..366 day navigation, no private search storage, 375px accessibility, preserve seven 3D SHA.",
+      "evidence": [],
+      "unlock_weight": 1
+    },
+    {
+      "id": "P7-QA-A11Y",
+      "lane": "QA",
+      "modules": [
+        81
+      ],
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "scope": "staging_browser_only",
+      "depends_on": [],
+      "acceptance": "Independent Chromium PWA/offline public-only cache, 375px touch/focus/reduced motion and no private data; real A/B staging QA synthetic identities deleted after use.",
+      "evidence": [],
+      "unlock_weight": 1
     }
   ],
-  "baseline_evidence": "P6 v0.27.1, 28/28 functional and 14/14 full offline reload PASS; 94/405 partial microgates, 0/81 fully release-approved"
+  "baseline_evidence": "P6 94/405 partial gates; P7 staging v0.28.0 deployed; browser and actual A/B tests IN_CORSO and uncredited until PASS"
 }
