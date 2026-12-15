@@ -28,10 +28,13 @@ jobs:
           node --check scripts/pwa-browser-e2e.mjs
           node --check apps/beway366/staging/p1-ui.mjs
           node --check scripts/p1-ui-browser-e2e.mjs
+          node --check scripts/check-roadmap-progress.mjs
       - name: Verify blocked release gates (negative tests)
         run: node --test scripts/test-release-gates.mjs
       - name: Lock P1 UI original byte integrity
         run: sha256sum -c apps/beway366/staging/SHA256SUMS_P1_V022.txt
+      - name: Validate atomic roadmap percentages and status integrity
+        run: node scripts/check-roadmap-progress.mjs
       - name: Validate living manual pillar pairs
         run: node scripts/check-live-manuals.mjs
       - name: Validate immutable 3D lock manifest
