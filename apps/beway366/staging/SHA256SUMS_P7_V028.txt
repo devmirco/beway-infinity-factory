@@ -1,6 +1,6 @@
 65bf4138cd3cc46d67541c4231f6f0ef5d5bde14a3e11f3d98b1a0de5d849601  apps/beway366/staging/p7-sentiero.mjs
 637fc75438a7509935aaeee250eb2bede3e8d97b1e92ebdf8c8601dd0ef4b40d  apps/beway366/staging/p7-command.mjs
 6f3cd2fb4187202a8c9e9e2238bbdef4d865e32e41f1bd00a63fcf885d7ea6cf  apps/beway366/staging/p7-panels.css
-c2b4190efc914d23e892ea63485d58f80ea9d2f173510475245c9b5f50ecce1d  scripts/p7-readonly-browser-e2e.mjs
-8f4ad314f957524e321aabaeb00a59a1b2293b92ef15f011f134fbb7347aca17  scripts/p7-real-two-user-browser-e2e.mjs
+d558be80058fc1093785ab26a3e923759bfbca8436af075542def23cb3930bb7  scripts/p7-readonly-browser-e2e.mjs
+a52f66a935cebe89054ad522a7dbb5db76581508dada27c9eb1054b333fc8789  scripts/p7-real-two-user-browser-e2e.mjs
 d4bbbb53894a3518748903c11412188b6819b945285a0c093c34cc76b8c8baa2  scripts/p7-pwa-a11y-browser-e2e.mjs
