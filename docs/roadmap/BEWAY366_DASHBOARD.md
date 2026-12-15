@@ -1,19 +1,19 @@
 # BEWAY 366 INFINITY — CRUSCOTTO DI AVANZAMENTO
 
-**Aggiornato:** 2026-12-15 11:38 Europe/Rome · **Fonte:** [Tracker verificabile](BEWAY366_PROGRESS_V001.json) · **Piano esecutivo:** [405 micro-gate per 81 moduli](BEWAY366_ATOMIC_EXECUTION_V001.md)
+**Aggiornato:** 2026-12-15 11:50 Europe/Rome · **Fonte:** [Tracker verificabile](BEWAY366_PROGRESS_V001.json) · **Piano esecutivo:** [405 micro-gate per 81 moduli](BEWAY366_ATOMIC_EXECUTION_V001.md)
 
-### FATTO: 13.8% · MANCANTE: 86.2%
+### FATTO: 17.3% · MANCANTE: 82.7%
 
 ```text
-████░░░░░░░░░░░░░░░░░░░░░░░░░░  13.8%
+█████░░░░░░░░░░░░░░░░░░░░░░░░░  17.3%
 ```
 
-**56 sottogate con prove / 405; 349 ancora mancanti.** È una copertura ingegneristica minima *parziale*, non il livello di completezza del prodotto. **Produzione: 0/81 moduli dichiarati completamente accettati, gate release BLOCCATO.**
+**70 sottogate con prove / 405; 335 senza prove sufficienti.** Questo punteggio misura copertura ingegneristica minima *parziale*, non il livello di completezza della Super App. **Produzione: 0/81 moduli dichiarati completamente accettati, gate release BLOCCATO.**
 
 | Area | Sottogate provati | Avanzamento | Bloccati |
 |---|---:|---:|---:|
-| A. Accesso e percorso | 18/45 | 40% | 2/9 |
-| B. Biblioteca e media | 0/45 | 0% | 7/9 |
+| A. Accesso e percorso | 24/45 | 53.3% | 2/9 |
+| B. Biblioteca e media | 8/45 | 17.8% | 7/9 |
 | C. Laboratorio personale | 13/45 | 28.9% | 1/9 |
 | D. Academy | 0/45 | 0% | 3/9 |
 | E. Avanzamento | 3/45 | 6.7% | 2/9 |
@@ -22,21 +22,23 @@
 | H. Account e abbonamenti | 15/45 | 33.3% | 3/9 |
 | I. Amministrazione e operazioni | 7/45 | 15.6% | 4/9 |
 
-**Stati moduli:** 14 IN_CORSO, 45 DA_FARE, 22 BLOCCATO. Non sono certificazioni di produzione.
+**Stati moduli:** 17 IN_CORSO, 42 DA_FARE, 22 BLOCCATO.
 
 ## Ultimo incremento verificato
 
-**P2 v0.23.0** — [25/25 test Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452), UI P2 dentro OGGI/PERCORSO/GIORNO/DIARIO/DASHBOARD/PROGRESSI, due utenti sintetici, isolamento diario, CSRF, sette SHA-256 3D immutati. **+6 sottogate parziali documentati** rispetto alla baseline 50/405. Nessuno sblocco positivo 001→002 dichiarato. [Staging P2](https://beway366-pwa-p2-v023-staging.crabbyeco.workers.dev/366/#oggi) · [Manifest](../manuals/technical/P-005-P2-NATIVE-STAGING.md). Tre account QA rimossi dal D1 dopo i test, residuo zero.
+**P3 v0.24.0** — [31/31 test Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443), calendario 366 (01/01/2027–01/01/2028), 70 volumi con metadati reali del Journey, sette rami, filtri, ricerca, 560 slot media attesi ma non verificati, extra 366 IL MARE, giorno 152 VEDI verde, autenticazione guest, dati malformati fail-closed, 7 SHA-256 3D immutati. **+14 sottogate parziali documentati** rispetto alla baseline 56/405. Nessuna mappa 15 scarti promossa canonica, nessun stream pubblico o N+1 positivo. Due account QA rimossi dal D1 dopo test, residuo zero.
 
-## Prossime attività che sbloccano i gate critici
+[Staging P3 — Biblioteca](https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#biblioteca) · [Calendario](https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#calendario) · [Manifest](../../apps/beway366/staging/INTEGRATION_V024_MANIFEST.md) · [Manuali P006](../manuals/technical/P-006-CATALOG-CALENDAR-STAGING.md).
 
-1. **Gemini P0:** ricezione media server-side anti-spoof, diritti e SHA dei media, fonte canonica dei 15 scarti giorno-volume, test realmente positivo N+1.
-2. **ChatGPT P0:** integrare i prossimi flussi nativi nel frontend e migliorare UX su smartphone fisico senza alterare Bifröst/Tree.
-3. **Gemini:** quiz di ramo 75%, catalogo media, Community API, PayPal Subscriptions sandbox firmato, privacy export/delete.
-4. **Entrambi:** Red Team, portabilità Hostinger vera, rollback, accessibilità, PWA e documentazione viva PDF/documento modificabile.
+## Dipendenze critiche e prossimi passi
 
-**Finestra operativa:** 15–20 dicembre 2026. Un blocco non verificato resta BLOCCATO e impedisce il rilascio, anche se il cruscotto cresce.
+1. **Gemini P0:** fonte originale verificata dei 15 scarti giorno-volume, hash/diritti dei media, prova di fruizione sul server anti-spoof, E2E positivo 001→002 idempotente.
+2. **ChatGPT P0:** collegare player e catalogo ai soli media autorizzati quando endpoint/stati saranno disponibili, mantenendo identico il 3D e il fallback accessibile.
+3. **Gemini P1:** API editorial asset manifest, ricerca catalogo server, quiz soglia 75%, Branco moderato, PayPal Subscriptions sandbox firmato, export privacy e portabilità.
+4. **Entrambi:** Red Team, browser mobile fisico, PWA/offline, Hostinger restore/rollback e due manuali vivi finali.
 
-## Test e riferimenti
+**Finestra operativa:** 15–20 dicembre 2026. Non dichiarare una release completa con gate critici aperti.
 
-[Staging P2 v0.23.0](https://beway366-pwa-p2-v023-staging.crabbyeco.workers.dev/366/#oggi) · [P2 browser E2E 25/25 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) · [P1 browser E2E 22/22 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171) · [Backend HTTP 16/16 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047) · [Proxy 17/17 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609) · [Manuali vivi](../manuals/INDEX.md).
+## Prove
+
+[Staging P3](https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#biblioteca) · [P3 browser E2E 31/31 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443) · [P2 browser E2E 25/25 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) · [Backend 16/16 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047) · [Manuali vivi](../manuals/INDEX.md).
