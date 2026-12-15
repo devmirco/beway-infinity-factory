@@ -12,7 +12,7 @@ The previous P1–P5 development loop repeated the same steps separately on each
 
 - [Machine-readable task graph](../factory/BEWAY_FASTLANE_V1.json): 20 milestones linked to the canonical 81 modules, explicit dependencies and acceptance tests.
 - [Selection engine](../scripts/fastlane-plan.mjs): fail-closed checks for writer ownership, API baseline, circular dependencies, source-protection rules, evidence links and 405-step progress.
-- [Nine tests](../scripts/test-fastlane-plan.mjs): prevent fake progress, unsupported releases, noncanonical IDs, bad handoffs and unsafe task selection.
+- [Ten tests](../scripts/test-fastlane-plan.mjs): prevent fake progress, unsupported releases, noncanonical IDs, bad handoffs and unsafe task selection.
 - [FAST-LANE ONE PLAY workflow](https://github.com/devmirco/beway-infinity-factory/actions/workflows/fastlane-oneplay.yml): one workflow dispatch instead of manually opening many individual test runs.
 - The workflow produces **execution-packet JSON + Markdown artifacts** plus a **Gemini handoff DRAFT** to review and deposit; it runs current static quality and immutable hashes and can launch browser checks concurrently. The handoff file is NOT sent automatically. The browser smoke is read-only. Tests creating synthetic accounts require an explicit opt-in.
 - The source of completion remains [81-module progress JSON](roadmap/BEWAY366_PROGRESS_V001.json). The generated packet never edits statuses or certifies modules on its own.
