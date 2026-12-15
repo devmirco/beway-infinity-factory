@@ -10,4 +10,4 @@ La guida non memorizza preferenze, non registra utenti e non attiva pagamenti o 
 
 ## Limiti della versione di prova
 
-Il backend deve ancora completare consensi, privacy, checkout, media originali e flusso completo di iscrizione. Il capitolo sarà promosso soltanto dopo esito positivo dei test dedicati; il manuale definitivo verrà aggiornato sulla build finale realmente pubblicabile.
+Il backend deve ancora completare consensi, privacy, checkout, media originali e flusso completo di iscrizione. Il capitolo è verificato **solo in staging** da [42/42 test Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838); il manuale definitivo verrà aggiornato sulla build finale realmente pubblicabile.
