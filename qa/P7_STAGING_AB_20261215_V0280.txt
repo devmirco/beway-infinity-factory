@@ -1,0 +1,7 @@
+BEWAY 366 P7 REAL A/B STAGING QA — ONE-SHOT TRIGGER
+Date: 2026-12-15 Europe/Rome
+Run script: scripts/p7-real-two-user-browser-e2e.mjs
+Target: beway366-pwa-p7-v028-staging, Gemini backend v0.9.0, Cloudflare D1 staging only.
+This QA trigger authorizes two transient synthetic @example.test staging accounts, no production/payments/media writes.
+After run: read report and delete exact two accounts and their child rows from staging D1; verify zero residuals.
+This file should not be edited again or replayed without intentional QA reason.
