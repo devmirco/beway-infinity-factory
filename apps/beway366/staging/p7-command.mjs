@@ -93,10 +93,13 @@ function create(){
 function start(){
  create();
  document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&dialog?.open){
+   event.preventDefault();event.stopPropagation();close();return;
+  }
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!event.altKey){
    event.preventDefault();if(dialog?.open)input?.focus();else open();
   }
- });
+ },true);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
