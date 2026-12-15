@@ -34,6 +34,10 @@
 
 | P-011 | PWA mobile, offline pubblico, focus e privacy CacheStorage | [Chromium P5 13/13 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735) | VERIFICATO_BROWSER_P5_STAGING; **device fisici/WCAG integrale da completare** | [Tecnica P-011](technical/P-011-PWA-A11Y-STAGING.md) | [Utente P-011](user/P-011-PWA-A11Y-STAGING.md) |
 
+| P-012 | Onboarding pubblico in quattro passaggi con stato sessione GET /me, senza dati o consensi fittizi | [Browser P6 — QA](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml) | IMPLEMENTATO_NON_VERIFICATO finché E2E e accessibilità non sono PASS | [Tecnica P-012](technical/P-012-ONBOARDING-STAGING.md) | [Utente P-012](user/P-012-GUIDA-INIZIALE-STAGING.md) |
+
+| P-013 | Hub Pratiche 1% con sei strumenti realmente presenti e filtri senza persistenza | [Browser P6 — QA](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml) | IMPLEMENTATO_NON_VERIFICATO finché E2E e privacy non sono PASS | [Tecnica P-013](technical/P-013-PRATICHE-1PERCENTO-STAGING.md) | [Utente P-013](user/P-013-PRATICHE-1PERCENTO-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
 **Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
