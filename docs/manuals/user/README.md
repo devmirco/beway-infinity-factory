@@ -16,9 +16,11 @@ Le istruzioni in questa cartella si riferiscono soltanto a funzioni effettivamen
 
 - [P-008: Profilo e abbonamento unico trasparente](P-008-PROFILO-ABBONAMENTO-STAGING.md) — **staging 35/35 PASS**, acquisto non disponibile
 
-- [P-012: iniziare il percorso con quattro schermate](P-012-GUIDA-INIZIALE-STAGING.md) — **staging P6**, guida in collaudo, non iscrizione definitiva
+- [P-012: iniziare il percorso con quattro schermate](P-012-GUIDA-INIZIALE-STAGING.md) — **staging P6 42/42 PASS**, non iscrizione definitiva
 
-- [P-013: trovare le sei Pratiche 1%](P-013-PRATICHE-1PERCENTO-STAGING.md) — **staging P6**, dati locali e server separati, QA in corso
+- [P-013: trovare le sei Pratiche 1%](P-013-PRATICHE-1PERCENTO-STAGING.md) — **staging P6 42/42 PASS**, dati locali e server separati
+
+- [P-014: cosa funziona offline nella PWA](P-014-OFFLINE-COME-FUNZIONA-STAGING.md) — **14/14 PASS** Chromium offline, dati privati mai considerati salvati online
 
 ## Sezioni in attesa di collaudo
 Checkout PayPal, gestione disdetta, sblocco N+1 positivo, media originali, Branco e assistente AI con fonti: **non ancora certificati come disponibili**. Profilo e autovalutazioni sono solo in staging, non in produzione. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
