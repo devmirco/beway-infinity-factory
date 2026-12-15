@@ -1,0 +1,52 @@
+/* BEWAY 366 P3 - mobile-first botanical rainbow neon luxury catalog/calendar. */
+.p3-root{--p3-gold:#d4af37;--p3-bg:#10111b;color:#f5f0e9;display:block;max-width:100%;margin:12px 0 18px;font:inherit;line-height:1.55;isolation:isolate}
+.p3-root *{box-sizing:border-box}
+.p3-root .p3-shell{background:linear-gradient(140deg,#181625,#0b0d17 60%,#171307);border:1px solid #d4af3766;border-radius:20px;box-shadow:0 12px 34px #0007;padding:clamp(14px,3vw,26px);max-width:100%;overflow:hidden}
+.p3-root h2{color:#fff4ce;font-size:clamp(1.3rem,3vw,1.9rem);margin:2px 0 7px;line-height:1.23}
+.p3-root h3{color:#f7ecda;font-size:1.06rem;margin:7px 0;line-height:1.32}
+.p3-root p{font-size:.96rem;color:#ddd8d7;line-height:1.5;margin:6px 0}
+.p3-root .p3-eyebrow{display:block;color:#ffdd73;letter-spacing:.11em;font-size:.74rem;font-weight:800;text-transform:uppercase}
+.p3-root .p3-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.p3-root .p3-heading>div:first-child{min-width:0;flex:1}
+.p3-root .p3-counter{text-align:center;border-radius:18px;border:1px solid #d4af3777;background:#f5bf2412;padding:10px 12px;min-width:78px}
+.p3-root .p3-counter strong{display:block;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;color:#fff4ba;font-weight:820;font-variant-numeric:tabular-nums}
+.p3-root .p3-counter span{font-size:.72rem;color:#e0d4bc}
+.p3-root .p3-subtitle{max-width:57ch}
+.p3-root .p3-alert{border-left:3px solid #ff9100;border-radius:7px;background:#ff910010;color:#ffe9bf;padding:10px 13px;font-size:.92rem;margin:13px 0}
+.p3-root .p3-facts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 17px}
+.p3-root .p3-facts span{border:1px solid #73604d;border-radius:999px;color:#e7d8c4;font-size:.75rem;padding:4px 9px}
+.p3-root .p3-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ffffff25;padding-bottom:12px;margin:4px 0 14px}
+.p3-root .p3-tabs a,.p3-root .p3-link-cta,.p3-root .p3-load-more{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #d4af37aa;border-radius:11px;color:#fff2ba;padding:8px 13px;font-size:.92rem;font-weight:650;text-decoration:none;background:#d4af3715;cursor:pointer;font:inherit}
+.p3-root .p3-tabs a[aria-current=page]{color:#150e02;background:linear-gradient(105deg,#ffdf69,#d4af37);font-weight:780}
+.p3-root .p3-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.p3-root .p3-controls label{font-size:.88rem;color:#fff2df;display:flex;flex-direction:column;gap:5px;font-weight:650;min-width:0}
+.p3-root .p3-controls select,.p3-root .p3-controls input{font:inherit;font-size:1rem;color:#fff;background:#1a2131;border:1px solid #878099;border-radius:11px;width:100%;height:46px;min-width:0;padding:7px 10px;appearance:auto}
+.p3-root .p3-controls input::placeholder{color:#bcb2c5}
+.p3-root .p3-count{font-size:.87rem;color:#e5cf93;min-height:1.4rem;margin-bottom:9px}
+.p3-root .p3-volume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.p3-root .p3-volume{border:1px solid #ffffff2c;background:linear-gradient(120deg,#151b29aa,#11121e);border-radius:13px;padding:13px;min-width:0;overflow-wrap:anywhere}
+.p3-root .p3-volume-title{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.p3-root .p3-vol-num{font-size:.78rem;color:#ffda8b;font-weight:800;letter-spacing:.04em}
+.p3-root .p3-branch{display:inline-flex;align-items:center;border-left:3px solid var(--p3-color);padding:3px 8px;font-size:.74rem;border-radius:4px;background:color-mix(in srgb,var(--p3-color) 12%,transparent);color:#fff3ea;font-weight:760}
+.p3-root .p3-volume .p3-asset-state{color:#f9d59c;font-size:.79rem}
+.p3-root .p3-volume a{display:inline-flex;min-height:44px;align-items:center;color:#fff0a5;text-decoration:underline;text-underline-offset:3px}
+.p3-root .p3-load-more{margin-top:14px;width:100%;color:#0e100e;background:linear-gradient(120deg,#ffea00,#d4af37);font-weight:780}
+.p3-root .p3-empty{grid-column:1/-1;color:#e3dee4;min-height:48px}
+.p3-root .p3-source{color:#c3b9b3;font-size:.81rem;margin:13px 0 0}
+.p3-root .p3-weekdays,.p3-root .p3-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.p3-root .p3-weekdays{margin-bottom:5px}
+.p3-root .p3-weekdays span{text-align:center;color:#c9c1c6;font-size:.76rem;letter-spacing:.04em}
+.p3-root .p3-calendar-grid>a,.p3-root .p3-calendar-grid>span{display:flex;min-width:0;min-height:72px;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:11px}
+.p3-root .p3-calendar-grid .p3-date{color:#fff4e8;border:1px solid color-mix(in srgb,var(--p3-color) 60%,#333);background:linear-gradient(145deg,#191e31,#0f111c);text-decoration:none;position:relative}
+.p3-root .p3-calendar-grid .p3-date strong{font-size:1.14rem;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.p3-root .p3-calendar-grid .p3-date span{font-size:.75rem;color:#dfd3de}
+.p3-root .p3-calendar-grid .p3-date i{height:3px;width:25px;border-radius:3px;background:var(--p3-color);box-shadow:0 0 6px var(--p3-color)}
+.p3-root .p3-calendar-grid .p3-empty-date{color:#625f69;border:1px dashed #393945;background:#15151a;font-size:.85rem}
+.p3-root .p3-month-label{font-weight:730;font-size:1.03rem;color:#fff1b1;margin:13px 0 12px;text-transform:capitalize}
+.p3-root .p3-end-date{color:#f0d7b6;margin-top:12px}
+.p3-root .p3-guest{max-width:100%}
+.p3-root .p3-guest .p3-link-cta,.p3-root .p3-shell>button.p3-link-cta{margin-top:10px;color:#1d1706;background:linear-gradient(120deg,#ffe781,#d4af37);font-weight:800}
+.p3-root a:focus-visible,.p3-root button:focus-visible,.p3-root input:focus-visible,.p3-root select:focus-visible{outline:3px solid #00e676;outline-offset:3px}
+@media (max-width:620px){.p3-root .p3-volume-grid{grid-template-columns:1fr}.p3-root .p3-controls{grid-template-columns:1fr}.p3-root .p3-shell{border-radius:13px}.p3-root .p3-calendar-grid>a,.p3-root .p3-calendar-grid>span{min-height:58px}.p3-root .p3-calendar-grid{gap:3px}.p3-root .p3-counter{min-width:66px}.p3-root .p3-heading{align-items:flex-start}}
+@media (max-width:360px){.p3-root .p3-calendar-grid .p3-date strong{font-size:1rem}.p3-root .p3-calendar-grid .p3-date span{font-size:.65rem}.p3-root .p3-calendar-grid>a,.p3-root .p3-calendar-grid>span{min-height:51px}.p3-root .p3-volume{padding:10px}}
+@media (prefers-reduced-motion:reduce){.p3-root *{animation:none!important;transition:none!important}}
