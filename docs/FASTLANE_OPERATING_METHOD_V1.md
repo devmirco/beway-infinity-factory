@@ -10,11 +10,11 @@ The previous P1–P5 development loop repeated the same steps separately on each
 
 ## Implemented now
 
-- [Machine-readable task graph](../factory/BEWAY_FASTLANE_V1.json): 20 milestones linked to the canonical 81 modules, explicit dependencies and acceptance tests.
+- [Machine-readable task graph](../factory/BEWAY_FASTLANE_V1.json): 21 milestones linked to the canonical 81 modules, explicit dependencies and acceptance tests.
 - [Selection engine](../scripts/fastlane-plan.mjs): fail-closed checks for writer ownership, API baseline, circular dependencies, source-protection rules, evidence links and 405-step progress.
 - [Ten tests](../scripts/test-fastlane-plan.mjs): prevent fake progress, unsupported releases, noncanonical IDs, bad handoffs and unsafe task selection.
 - [FAST-LANE ONE PLAY workflow](https://github.com/devmirco/beway-infinity-factory/actions/workflows/fastlane-oneplay.yml): one workflow dispatch instead of manually opening many individual test runs.
-- The workflow produces **execution-packet JSON + Markdown artifacts** plus a **Gemini handoff DRAFT** to review and deposit; it runs current static quality and immutable hashes and can launch browser checks concurrently. The handoff file is NOT sent automatically. The browser smoke is read-only. Tests creating synthetic accounts require an explicit opt-in.
+- The workflow produces **execution-packet JSON + Markdown artifacts** plus a **Gemini handoff DRAFT** to review and deposit; it runs current static quality and immutable hashes and can launch browser checks concurrently. The handoff file is NOT sent automatically. The browser smoke is read-only and now runs P6 real public-only offline reload, including the versioned-query Service Worker repair. Tests creating synthetic accounts require an explicit opt-in.
 - The source of completion remains [81-module progress JSON](roadmap/BEWAY366_PROGRESS_V001.json). The generated packet never edits statuses or certifies modules on its own.
 
 ## Fast working method — no interference
@@ -58,3 +58,7 @@ Actual backend bottlenecks are: reconciled mapping 15, publishable original medi
 For the release candidate, require browser+backend E2E, 7 original 3D hashes, mobile real devices, privacy and two-user isolation, authorized media with original bytes/rights, server-signed subscription events, Hostinger install and restore, backups/rollback and two finalized manuals. Any hard gate failure remains **BLOCCATO**. Only Mirco can authorize production deployment and PayPal LIVE.
 
 **BEWAY · dal 2003 · Il passo che salti.**
+
+## Evidence from FAST-LANE batch P6 — 15 December 2026
+
+[Chromium P6 42/42 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) confirmed two modules integrated in one Worker, seven protected Bifröst/Tree assets unchanged and a real offline `page.reload()` with strict public cache. The test identified and led to correction of a real Service Worker cache-key defect for `app.js?v=...`; [full patch](../apps/beway366/staging/p6-public-sw.js) and [living P014 technical/user manuals](manuals/INDEX.md) preserve the resolution. **23.2% partial evidence, 76.8% missing, release blocked**. Multi-device onboarding, media and PayPal remain backend-dependent.
