@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 10:16 Europe/Rome",
+  "recorded_local": "2026-12-15 11:38 Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,18 +13,18 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 50,
-  "missing_atomic_gates": 355,
-  "done_pct": 12.3,
-  "missing_pct": 87.7,
+  "verified_atomic_gates": 56,
+  "missing_atomic_gates": 349,
+  "done_pct": 13.8,
+  "missing_pct": 86.2,
   "module_status_counts": {
-    "IN_CORSO": 13,
-    "DA_FARE": 46,
+    "IN_CORSO": 14,
+    "DA_FARE": 45,
     "BLOCCATO": 22
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p1-v022-staging.crabbyeco.workers.dev/366/#accesso",
+  "staging_frontend": "https://beway366-pwa-p2-v023-staging.crabbyeco.workers.dev/366/#oggi",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -96,15 +96,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -762,9 +762,9 @@
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": null,
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 2,
+      "confirmed_atomic_gates": 3,
       "blocker": null
     },
     {
@@ -1647,5 +1647,12 @@
       "confirmed_atomic_gates": 2,
       "blocker": null
     }
-  ]
+  ],
+  "last_verified_increment": {
+    "version": "P2 frontend v0.23.0",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452",
+    "delta_atomic_gates": 6,
+    "description": "OGGI native session/Journey UI, server-derived counts, authenticated route security, E2E and P005 manuals; progress manual evidence. No positive N+1, 81 modules still not production-approved.",
+    "production_unmodified": true
+  }
 }
