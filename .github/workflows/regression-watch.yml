@@ -3,9 +3,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/**'
+      - 'scripts/verify-live-3d.mjs'
+      - 'scripts/check-live-health.mjs'
+      - 'scripts/check-public-journey.mjs'
       - 'protection/**'
-      - '.github/workflows/**'
+      - '.github/workflows/regression-watch.yml'
   schedule:
     - cron: '37 * * * *'
   workflow_dispatch:
