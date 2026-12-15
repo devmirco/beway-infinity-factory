@@ -6,5 +6,7 @@ Le istruzioni in questa cartella si riferiscono soltanto a funzioni effettivamen
 - [P-001: esplorare il percorso delle 366 tappe](P-001-PERCORSO-366.md)
 - [P-003: stato del servizio di accesso personale](P-003-ACCESSO-API-STAGING.md) — solo API staging, non istruzioni definitive dell'app
 
+- [P-004: Prova accesso, percorso, diario, Ruota e Maslow](P-004-ACCOUNT-DIARIO-STAGING.md) — solo dati sintetici, UI staging collaudata
+
 ## Sezioni in attesa di collaudo
 Accesso, abbonamento, salvataggio server del giorno, sblocco N+1, media, diario privato, Branco e assistente AI: **non ancora certificati come disponibili**. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
