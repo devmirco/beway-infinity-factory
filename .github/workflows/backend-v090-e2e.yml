@@ -1,0 +1,48 @@
+name: BEWAY | Gemini v0.9.0 staging integration E2E
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/backend-v090-e2e.mjs'
+      - '.github/workflows/backend-v090-e2e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: beway-v090-backend-e2e
+  cancel-in-progress: false
+jobs:
+  staging-real-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test 2 independent users, persistence and fail-closed media
+        id: e2e
+        continue-on-error: true
+        run: node scripts/backend-v090-e2e.mjs
+      - name: Store factual staging test evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-backend-v090-${{ github.run_id }}
+          path: reports/backend-v090-e2e.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Raise one GitHub integration issue if tests fail
+        if: steps.e2e.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY v0.9.0 — backend staging two-user E2E failure'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Real Cloudflare backend staging E2E found a defect. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Synthetic accounts only; no secrets or production modifications. Gemini owns backend fixes."
+          fi
+      - name: Mark E2E failure accurately
+        if: steps.e2e.outcome == 'failure'
+        run: exit 1
