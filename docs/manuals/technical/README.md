@@ -4,9 +4,10 @@ Questa è la sorgente pubblicabile della futura guida tecnica completa. Tutti i 
 
 ## Capitoli stabilizzati
 - [P-001: Percorso 366 e asset 3D](P-001-PERCORSO-366.md)
+- [P-003: API multiutente v0.9.0 e proxy PWA staging](P-003-BACKEND-V090-STAGING.md) — verificato HTTP, UI non ancora integrata
 
 ## Capitoli futuri subordinati ai test
-- Autenticazione, sessioni e isolamento utenti: **BLOCCATO**
+- Autenticazione, sessioni e isolamento utenti: **VERIFICATO_API_STAGING**, **UI NON VERIFICATA**
 - Journey, evidenze, FATTO/NON_FATTO, N+1, persistenza: **BLOCCATO**
 - Diario, Ruota della Vita, Maslow: **BLOCCATO**
 - PayPal Subscriptions e consenso AI: **BLOCCATO**
