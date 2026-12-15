@@ -28,6 +28,12 @@
 
 | P-008 | Profilo, due prezzi ricorrenti da catalogo server, entitlement ed export privato esplicito | [Chromium P4 35/35 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49525288872) | VERIFICATO_BROWSER_P4_STAGING; **checkout PayPal e privacy DSAR BLOCCATI** | [Tecnica P-008](technical/P-008-PROFILO-BILLING-STAGING.md) | [Utente P-008](user/P-008-PROFILO-ABBONAMENTO-STAGING.md) |
 
+| P-009 | Academy: 7 rami, 70 volumi server e quiz 75% dichiarato ma disabilitato | [Chromium P5 32/32 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318) | VERIFICATO_BROWSER_P5_STAGING; **quiz originali/scoring backend assenti** | [Tecnica P-009](technical/P-009-ACADEMY-STAGING.md) | [Utente P-009](user/P-009-ACADEMY-STAGING.md) |
+
+| P-010 | Branco: bozza volontaria privata, ascolto/parola/compagnia, nessuna pubblicazione | [Chromium P5 32/32 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318) | VERIFICATO_BROWSER_P5_STAGING; **cerchi, moderazione e post backend non disponibili** | [Tecnica P-010](technical/P-010-BRANCO-PRIVATE-STAGING.md) | [Utente P-010](user/P-010-BRANCO-PRIVATE-STAGING.md) |
+
+| P-011 | PWA mobile, offline pubblico, focus e privacy CacheStorage | [Chromium P5 13/13 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735) | VERIFICATO_BROWSER_P5_STAGING; **device fisici/WCAG integrale da completare** | [Tecnica P-011](technical/P-011-PWA-A11Y-STAGING.md) | [Utente P-011](user/P-011-PWA-A11Y-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
 **Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
