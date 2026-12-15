@@ -10,8 +10,8 @@ const origin=process.env.BEWAY_P7_STAGING_ORIGIN||'https://beway366-pwa-p7-v028-
 const report={created_at:new Date().toISOString(),origin,scope:'P7 guest real API plus explicitly mocked schema and 7 SHA assets; no synthetic user or server writes',checks:[],status:'PASS'};
 async function check(name,callback){try{await callback();report.checks.push({name,status:'PASS'})}catch(e){report.status='FAIL';report.checks.push({name,status:'FAIL',reason:String(e).slice(0,480)})}}
 const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
-const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'it-IT',reducedMotion:'reduce'});
-const desktop=await browser.newContext({viewport:{width:1366,height:768},isMobile:false,hasTouch:false,locale:'it-IT',reducedMotion:'reduce'});
+const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'it-IT',reducedMotion:'reduce',serviceWorkers:'block'});
+const desktop=await browser.newContext({viewport:{width:1366,height:768},isMobile:false,hasTouch:false,locale:'it-IT',reducedMotion:'reduce',serviceWorkers:'block'});
 const a=await mobile.newPage(),b=await desktop.newPage(),errors=[];
 for(const p of [a,b])p.on('pageerror',e=>errors.push(String(e.message).slice(0,320)));
 async function go(p,route){const r=await p.goto(origin+'/366/#'+route,{waitUntil:'domcontentloaded',timeout:45000});if(r)assert.equal(r.status(),200);await p.locator('#app[data-route="'+route.split('/')[0]+'"]').waitFor({timeout:26000});}
