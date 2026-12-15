@@ -1,0 +1,42 @@
+/* BEWAY 366 P6 FAST-LANE: isolated accessible mobile-first onboarding and practices */
+.p6-root,.p6-entry{box-sizing:border-box;color:#f5f0e9;font:inherit;line-height:1.55;max-width:100%;isolation:isolate}
+.p6-root *,.p6-entry *{box-sizing:border-box}
+.p6-root{margin:12px 0 24px}
+.p6-root .p6-shell{background:radial-gradient(ellipse at 95% 0,#64395b29,transparent 58%),linear-gradient(145deg,#161625,#080c14 68%,#1d1507);border:1px solid #d4af3780;border-radius:20px;box-shadow:0 12px 35px #0008;padding:clamp(15px,3vw,27px);min-width:0}
+.p6-root .p6-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px}
+.p6-root .p6-head>div{flex:1;min-width:0}
+.p6-root h2{color:#fff3d4;font-size:clamp(1.35rem,4vw,2.1rem);line-height:1.2;margin:5px 0}
+.p6-root h3{color:#ffe7b0;font-size:clamp(1.16rem,3vw,1.52rem);line-height:1.28;margin:8px 0}
+.p6-root p,.p6-entry p{color:#dcd8de;font-size:clamp(.95rem,2.7vw,1rem);line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+.p6-root .p6-overline,.p6-entry .p6-entry-heading{color:#ffe392;letter-spacing:.11em;text-transform:uppercase;font-size:.73rem;font-weight:800;display:block}
+.p6-root .p6-stage{display:inline-flex;font-size:.75rem;font-weight:700;color:#fff4bb;border:1px solid #d4af3770;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.p6-root .p6-account-status{display:block;color:#daf7e8;border-left:3px solid #00e676;background:#00e67612;padding:9px 13px;border-radius:4px;margin:17px 0}
+.p6-root .p6-step-track{height:8px;display:block;border-radius:999px;overflow:hidden;background:#4b4851;margin:14px 0 21px}
+.p6-root .p6-step-fill{display:block;height:100%;background:linear-gradient(90deg,#ff1744,#ffea00,#00e676,#2979ff,#d500f9);border-radius:999px}
+.p6-root .p6-step{padding:clamp(13px,3vw,21px);border:1px solid #ffffff25;border-radius:15px;background:#ffffff08}
+.p6-root .p6-step p{max-width:72ch}
+.p6-root .p6-links{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 6px}
+.p6-root .p6-button,.p6-entry .p6-button{color:#fff3cd;background:#262436;border:1px solid #e8c67a88;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 15px;min-height:44px;font:inherit;font-weight:700;font-size:.94rem;text-decoration:none;cursor:pointer;line-height:1.3}
+.p6-root .p6-primary,.p6-entry .p6-primary{color:#12120f;background:linear-gradient(115deg,#ffea8b,#d4af37);border-color:#ffea8b}
+.p6-root .p6-button:hover:not(:disabled),.p6-entry .p6-button:hover{border-color:#00e676}
+.p6-root button:disabled{opacity:.45;cursor:not-allowed}
+.p6-root .p6-controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:18px;flex-wrap:wrap}
+.p6-root .p6-counter{color:#e4dae4;font-weight:700;white-space:nowrap}
+.p6-root .p6-disclaimer{font-size:.84rem;color:#cfc8ce;margin-top:19px}
+.p6-root .p6-warning{background:#ffea0010;color:#ffefb6;border:1px solid #d4af3766;border-radius:12px;padding:13px;margin:17px 0}
+.p6-root .p6-filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 19px}
+.p6-root .p6-filter{background:#ffffff09;color:#fff0dd;border:1px solid #f3eddb52;border-radius:999px;padding:9px 13px;min-height:44px;font:inherit;font-size:.94rem;cursor:pointer}
+.p6-root .p6-filter.is-selected{color:#14100a;background:#ffe5a0;border-color:#ffe5a0;font-weight:750}
+.p6-root .p6-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.p6-root .p6-practice-card{border:1px solid #ffffff35;border-top:3px solid var(--p6-accent,#d4af37);border-radius:14px;background:#181b27;padding:16px;min-width:0}
+.p6-root .p6-practice-card h3{margin:7px 0 9px}
+.p6-root .p6-practice-card .p6-overline{color:var(--p6-accent,#ffd700)}
+.p6-root .p6-practice-privacy{font-size:.83rem;color:#ccc8d5}
+.p6-root .p6-practice-card .p6-button{margin-top:10px;display:flex}
+.p6-entry{margin:15px 0;padding:16px;border:1px solid #d4af3769;border-left:4px solid #00e676;border-radius:13px;background:linear-gradient(110deg,#161526,#17100a);box-shadow:0 9px 24px #0004}
+.p6-entry .p6-entry-heading{margin-bottom:5px}
+.p6-entry .p6-button{margin-top:8px}
+.p6-root a:focus-visible,.p6-root button:focus-visible,.p6-entry a:focus-visible{outline:3px solid #00e676;outline-offset:3px}
+@media(max-width:700px){.p6-root .p6-practice-grid{grid-template-columns:1fr}.p6-root .p6-shell{border-radius:14px}}
+@media(max-width:390px){.p6-root .p6-controls{gap:7px}.p6-root .p6-controls .p6-button{padding:10px 11px}.p6-root .p6-counter{font-size:.83rem}.p6-root .p6-head{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.p6-root *,.p6-entry *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
