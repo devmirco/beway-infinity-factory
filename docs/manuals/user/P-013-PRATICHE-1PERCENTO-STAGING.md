@@ -12,4 +12,4 @@ La scelta del filtro non viene salvata. Nessun contenuto è spedito automaticame
 
 ## Limiti e problemi
 
-I vecchi strumenti locali non sono automaticamente sincronizzati fra dispositivi. Le funzioni server richiedono verifiche backend ulteriori; non considerare salvato online un dato finché non compare la conferma reale del servizio. Usa soltanto dati di prova nell'ambiente staging. La guida definitiva verrà consolidata con le schermate della release collaudata.
+I vecchi strumenti locali non sono automaticamente sincronizzati fra dispositivi. Le funzioni server richiedono verifiche backend ulteriori; non considerare salvato online un dato finché non compare la conferma reale del servizio. Usa soltanto dati di prova nell'ambiente staging. Il funzionamento della navigazione e il caricamento offline pubblico sono stati confermati da [42/42 test Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838); non equivalgono a verifiche backend complete. La guida definitiva verrà consolidata con le schermate della release collaudata.
