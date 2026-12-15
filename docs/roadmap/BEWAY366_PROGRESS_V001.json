@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 11:38 Europe/Rome",
+  "recorded_local": "2026-12-15 11:50 Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,18 +13,18 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 56,
-  "missing_atomic_gates": 349,
-  "done_pct": 13.8,
-  "missing_pct": 86.2,
+  "verified_atomic_gates": 70,
+  "missing_atomic_gates": 335,
+  "done_pct": 17.3,
+  "missing_pct": 82.7,
   "module_status_counts": {
-    "IN_CORSO": 14,
-    "DA_FARE": 45,
+    "IN_CORSO": 17,
+    "DA_FARE": 42,
     "BLOCCATO": 22
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p2-v023-staging.crabbyeco.workers.dev/366/#oggi",
+  "staging_frontend": "https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#biblioteca",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -136,16 +136,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "I 15 disallineamenti giorno-volume non sono ancora riconciliati con gli originali; API /calendar specifica incompleta"
     },
     {
       "id": 7,
@@ -176,16 +176,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "api": null,
-        "e2e": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 2,
+      "blocker": "Sette rami e 70 volumi visibili come indice P3; media originali, deep link completi e fonte canonica da verificare"
     },
     {
       "id": 9,
@@ -218,13 +218,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": "Inventario e diritti dei 70 volumi mancanti"
     },
     {
@@ -356,16 +356,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "Ricerca per metadati in memoria dal Journey; API indicizzazione catalogo/media autorizzati ancora mancante"
     },
     {
       "id": 18,
@@ -1649,10 +1649,10 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P2 frontend v0.23.0",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452",
-    "delta_atomic_gates": 6,
-    "description": "OGGI native session/Journey UI, server-derived counts, authenticated route security, E2E and P005 manuals; progress manual evidence. No positive N+1, 81 modules still not production-approved.",
+    "version": "P3 frontend v0.24.0",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
+    "delta_atomic_gates": 14,
+    "description": "70 volume metadata browser, 366-day calendar with extra Jan 1 2028, seven branch filter, read-only client, guest fail closed, malformed response rejected, 31/31 Chromium PASS and 7 protected 3D SHA. No original media rights, API search, approved 15 day mapping or positive N+1.",
     "production_unmodified": true
   }
 }
