@@ -1,0 +1,53 @@
+name: BEWAY | P2 native server UI v0.23.0 browser E2E
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/p2-native-browser-e2e.mjs'
+      - '.github/workflows/p2-native-browser-e2e.yml'
+      - 'apps/beway366/staging/p2-native.mjs'
+      - 'apps/beway366/staging/p2-native.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: beway-p2-native-e2e-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  mobile-desktop-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test OGGI GIORNO PERCORSO DIARIO P2 same-origin real D1
+        id: qa
+        continue-on-error: true
+        run: node scripts/p2-native-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p2-native-${{ github.run_id }}
+          path: reports/p2-native-e2e.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Raise deduplicated P2 defect issue
+        if: steps.qa.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY P2 v0.23.0 staging native integration E2E failure'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Real Cloudflare P2 staging browser E2E found a defect. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Synthetic accounts only; production and 3D untouched."
+          fi
+      - name: Preserve failure status
+        if: steps.qa.outcome == 'failure'
+        run: exit 1
