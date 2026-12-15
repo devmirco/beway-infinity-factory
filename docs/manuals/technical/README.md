@@ -16,11 +16,17 @@ Questa è la sorgente pubblicabile della futura guida tecnica completa. Tutti i 
 
 - [P-008: Profilo, catalogo commerciale e export parziale](P-008-PROFILO-BILLING-STAGING.md) — **35/35 PASS** Chromium P4, checkout e DSAR integrale ancora bloccati
 
+- [P-009: Academy 7 rami e quiz 75% disabilitato](P-009-ACADEMY-STAGING.md) — **32/32 PASS** Chromium P5, verifica finale ancora priva di endpoint e banca domande
+
+- [P-010: Branco bozza privata volontaria](P-010-BRANCO-PRIVATE-STAGING.md) — **32/32 PASS** Chromium P5, nessuna community server attiva
+
+- [P-011: privacy PWA, offline e accessibilità](P-011-PWA-A11Y-STAGING.md) — **13/13 PASS** Chromium P5, test dispositivi fisici da completare
+
 ## Capitoli futuri subordinati ai test
 - Autenticazione, sessioni e isolamento utenti: **VERIFICATO_API_STAGING**, **UI NON VERIFICATA**
 - Journey, evidenze, FATTO/NON_FATTO, N+1, persistenza: **BLOCCATO**
 - Ruota e Maslow P4: **VERIFICATO_BROWSER_STAGING**, **whitelist 8/5 backend BLOCCATA**
 - PayPal Subscriptions e consenso AI: **BLOCCATO**
-- Catalogo media pubblicabile, admin e Branco: da verificare
+- Catalogo media pubblicabile, admin e backend Community/Branco: da verificare
 
 Materiali privati e segreti rimangono fuori dal repository pubblico. Il backend è proprietà Gemini, che ne consegna contratti e test mediante handoff.
