@@ -17,6 +17,8 @@ Il modulo di registrazione e l'intero percorso giornaliero nell'interfaccia non 
 
 Quando il flusso mobile sarà davvero operativo, qui compariranno i passaggi illustrati con schermate autentiche di: creazione account, login, diario privato, recupero sessione, segno serale FATTO/NON_FATTO, media verificati, sblocco N+1 e gestione del profilo.
 
+La successiva [interfaccia P-004 di collaudo](P-004-ACCOUNT-DIARIO-STAGING.md) offre ora accesso, percorso e diario in una PWA staging verificata in Chromium. Il pilastro P-003 rimane la prova distinta del backend HTTP, non certifica un rilascio pubblico.
+
 ## Test di riferimento
 
-Le verifiche HTTP e cookie sono documentate nelle [prove tecniche P-003](../technical/P-003-BACKEND-V090-STAGING.md), non in screenshot della UI non ancora disponibile. Questa voce non equivale alla certificazione di tutta la MVP.
+Le verifiche HTTP e cookie sono documentate nelle [prove tecniche P-003](../technical/P-003-BACKEND-V090-STAGING.md) e nel [test backend con due utenti, 16/16 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047), non in screenshot della UI non ancora disponibile. Questa voce non equivale alla certificazione di tutta la MVP.
