@@ -20,6 +20,8 @@
 
 | P-004 | Area personale online v0.22.0: account sintetici, Journey, diario, Ruota, Maslow, consenso AI | [Chromium P1 UI 22/22](https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171) | VERIFICATO_BROWSER_P1_STAGING, **non** produzione/N+1 | [Tecnica P-004](technical/P-004-P1-UI-STAGING.md) | [Utente P-004](user/P-004-ACCOUNT-DIARIO-STAGING.md) |
 
+| P-005 | UI P2 nativa: OGGI, PERCORSO, GIORNO, DIARIO e progressi online | [Chromium P2 E2E](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) | IMPLEMENTATO_NON_VERIFICATO fino al test; **non** produzione/N+1 | [Tecnica P-005](technical/P-005-P2-NATIVE-STAGING.md) | [Utente P-005](user/P-005-OGGI-DIARIO-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
 **Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
