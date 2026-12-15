@@ -8,7 +8,7 @@ Questa è la sorgente pubblicabile della futura guida tecnica completa. Tutti i 
 
 - [P-004: Area personale staging v0.22.0](P-004-P1-UI-STAGING.md) — **22/22 PASS** browser mobile + desktop, senza promozione in produzione
 
-- [P-005: OGGI, PERCORSO, GIORNO e DIARIO online in staging v0.23.0](P-005-P2-NATIVE-STAGING.md) — **QA browser in corso**, non promuovere a produzione
+- [P-005: OGGI, PERCORSO, GIORNO e DIARIO online in staging v0.23.0](P-005-P2-NATIVE-STAGING.md) — **25/25 PASS** Chromium staging; non promuovere a produzione
 
 ## Capitoli futuri subordinati ai test
 - Autenticazione, sessioni e isolamento utenti: **VERIFICATO_API_STAGING**, **UI NON VERIFICATA**
