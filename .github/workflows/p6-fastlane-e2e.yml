@@ -1,0 +1,90 @@
+name: BEWAY | P6 FAST-LANE batch 1 browser QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/beway366/staging/p6-*.mjs'
+      - 'apps/beway366/staging/p6-*.css'
+      - 'apps/beway366/staging/SHA256SUMS_P6_V027.txt'
+      - 'scripts/p6-fastlane-*.mjs'
+      - '.github/workflows/p6-fastlane-e2e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beway-p6-fastlane-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lock P6 source integrity and syntax
+        run: |
+          sha256sum -c apps/beway366/staging/SHA256SUMS_P6_V027.txt
+          node --check apps/beway366/staging/p6-onboarding.mjs
+          node --check apps/beway366/staging/p6-practices.mjs
+          node --check scripts/p6-fastlane-browser-e2e.mjs
+          node --check scripts/p6-fastlane-a11y-e2e.mjs
+  browser-functional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real P6 onboarding and personal practices guest/fixture E2E
+        run: node scripts/p6-fastlane-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p6-onboarding-practices-${{ github.run_id }}
+          path: reports/p6-fastlane-browser-e2e.json
+          retention-days: 10
+          if-no-files-found: warn
+  browser-a11y:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real P6 mobile offline, keyboard and private cache regression
+        run: node scripts/p6-fastlane-a11y-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p6-pwa-accessibility-${{ github.run_id }}
+          path: reports/p6-fastlane-a11y-e2e.json
+          retention-days: 10
+          if-no-files-found: warn
+  gate:
+    if: always()
+    needs: [source,browser-functional,browser-a11y]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail closed if any specialist lane failed
+        env:
+          SRC: ${{ needs.source.result }}
+          FUNC: ${{ needs.browser-functional.result }}
+          A11Y: ${{ needs.browser-a11y.result }}
+        run: |
+          echo "P6 source=$SRC functional=$FUNC accessibility=$A11Y"
+          test "$SRC" = success
+          test "$FUNC" = success
+          test "$A11Y" = success
+          echo 'P6 staging passed all three gates; this is NOT production acceptance.'
