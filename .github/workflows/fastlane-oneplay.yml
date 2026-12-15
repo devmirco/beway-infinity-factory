@@ -50,6 +50,10 @@ jobs:
       - name: Lock P5 independent workstream source integrity
         run: |
           sha256sum -c apps/beway366/staging/SHA256SUMS_P5_V026.txt
+          sha256sum -c apps/beway366/staging/SHA256SUMS_P6_V027.txt
+          node --check apps/beway366/staging/p6-onboarding.mjs
+          node --check apps/beway366/staging/p6-practices.mjs
+          node --check apps/beway366/staging/p6-public-sw.js
           node --check apps/beway366/staging/p5-academy.mjs
           node --check apps/beway366/staging/p5-branco.mjs
           node --check scripts/p5-academy-branco-browser-e2e.mjs
@@ -78,12 +82,12 @@ jobs:
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Run read-only staging browser safety/accessibility
-        run: node scripts/p5-pwa-a11y-browser-e2e.mjs
+        run: node scripts/p6-fastlane-a11y-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: beway-fastlane-browser-${{ github.run_id }}
-          path: reports/p5-pwa-a11y-e2e.json
+          path: reports/p6-fastlane-a11y-e2e.json
           retention-days: 7
   synthetic:
     name: Explicit opt-in two-user staging E2E
