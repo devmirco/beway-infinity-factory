@@ -1,6 +1,6 @@
 # P-015 — Mappa personale delle 366 tappe
 
-**Versione:** P7 v0.28.0 staging. **Owner:** ChatGPT frontend/integration. **Stato:** IMPLEMENTATO_NON_VERIFICATO fino al risultato della [suite P7 browser](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374) e della [suite A/B Gemini](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546833829). Non è una release di produzione.
+**Versione:** P7 v0.28.1 staging. **Owner:** ChatGPT frontend/integration. **Stato:** VERIFICATO_BROWSER_P7_STAGING: [30/30 controlli funzionali PASS e 17/17 PWA/accessibilità PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675), più [16/16 E2E reali A/B PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121), **63/63** in totale. Non è una release di produzione.
 
 ## Architettura e responsabilità
 
@@ -14,7 +14,7 @@ La validazione client rifiuta qualsiasi payload che non abbia esattamente **366 
 
 ## Collaudo e sicurezza
 
-[QA Chromium reale](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374): ospite reale 401, fixture dichiarata per schema/XSS/negative test, filtri, 366 e 7 SHA-256 dei 3D originali. [QA A/B con due identità sintetiche](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546833829): sorgente di stato e date reali dal backend, privacy dei due account e test negativo della mappa alterata. Gli account QA devono essere rimossi dal solo database staging dopo il run.
+[QA Chromium reale 47/47 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675): ospite reale 401, fixture dichiarata per schema/XSS/negative test, filtri, 366 e 7 SHA-256 dei 3D originali. [QA A/B con due identità sintetiche 16/16 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121): sorgente di stato e date reali dal backend, privacy dei due account e test negativo della mappa alterata. Gli account QA di tre esecuzioni sono stati eliminati, con le righe figlie, dal **solo D1 staging**. Verifica post-cleanup: `remaining_p7=0`. I test negativi di schema/XSS sono stati isolati in fixture esplicitamente dichiarate, e non sono test su contenuti personali reali.
 
 ## Limiti
 
