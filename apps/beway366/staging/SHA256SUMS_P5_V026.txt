@@ -1,0 +1,5 @@
+6b337568b653912f5658d7e2694d8c68345aed264114df91495d3bbc5596dd66  apps/beway366/staging/p5-academy.mjs
+b187bbf172525fc0b02c008ec992a8cdae1180dfb0ba08a18e21042356abd10b  apps/beway366/staging/p5-branco.mjs
+7948a03a35af145450904b8388846f68cdc7d2bda6e38e1841088828822420b7  apps/beway366/staging/p5-panels.css
+2b14c6876a9102d90ba95d6a85d32288e52dba593c690b095affbfafab48e562  scripts/p5-academy-branco-browser-e2e.mjs
+bcb56798ebfa340143b9bcf5aadf3403d9aad43de31d786bcf2f4732029162d9  scripts/p5-pwa-a11y-browser-e2e.mjs
