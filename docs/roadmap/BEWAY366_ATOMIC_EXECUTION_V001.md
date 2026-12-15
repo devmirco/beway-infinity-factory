@@ -2,7 +2,7 @@
 
 **Versione:** 15/12/2026, Europe/Rome. **Obiettivo direzione:** 20/12/2026. **Fonte primaria:** [Master canonico 81 moduli](https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit).
 
-**Progresso verificato parziale:** **12.3% FATTO / 87.7% MANCANTE**, ossia 50/405 sottogate con evidenza. Questi non sono moduli completi: **0/81 moduli dichiarati production-ready; release BLOCCATA**. Il JSON è la fonte del conteggio: [BEWAY366_PROGRESS_V001.json](BEWAY366_PROGRESS_V001.json).
+**Progresso verificato parziale:** **13.8% FATTO / 86.2% MANCANTE**, ossia 56/405 sottogate con evidenza. Questi non sono moduli completi: **0/81 moduli dichiarati production-ready; release BLOCCATA**. Il JSON è la fonte del conteggio: [BEWAY366_PROGRESS_V001.json](BEWAY366_PROGRESS_V001.json).
 
 Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentazione. Le caselle spuntate in questo piano significano **soltanto una prova parziale nel settore**, mai accettazione integrale. I task e il test finale rimangono obbligatori. ChatGPT scrive frontend, integration, QA e manuali; Gemini scrive backend, database, OpenAPI, contenuti e billing. Niente interferenza. Repository GitHub pubblico: niente segreti, media senza diritti o dati personali.
 
@@ -48,13 +48,13 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per obiettivi e preferenze iniziali.
 - [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
-### 04. Oggi · P0 · DA_FARE
+### 04. Oggi · P0 · IN_CORSO
 
-- [ ] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per Oggi; verificare il flusso con dati reali.
-- [ ] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a Oggi; nessun payload inventato.
-- [ ] **Test di accettazione · ChatGPT:** OGGI mostra giorno e gesto 1% dal server con errore/offline. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
-- [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per Oggi.
-- [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
+- [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per Oggi; verificare il flusso con dati reali.
+- [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a Oggi; nessun payload inventato.
+- [x] **Test di accettazione · ChatGPT:** OGGI mostra giorno e gesto 1% dal server con errore/offline. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
+- [x] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per Oggi.
+- [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ### 05. percorso 366 · P0 · BLOCCATO
 
@@ -343,7 +343,7 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a Progressi; nessun payload inventato.
 - [ ] **Test di accettazione · ChatGPT:** Progressi correnti e N+1 atomico aggiornato su due device. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per Progressi.
-- [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
+- [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ### 38. XP · P1 · BLOCCATO
 
