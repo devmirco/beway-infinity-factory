@@ -1,6 +1,6 @@
 # P-006 — Biblioteca dei 70 volumi e Calendario 366 (P3)
 
-**Stato:** VERIFICATO_BROWSER_P3_STAGING — 31/31 controlli Chromium PASS su due utenti sintetici; non produzione. **Build:** [PWA v0.24.0 staging](https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#biblioteca). Non produzione.
+**Stato:** VERIFICATO_BROWSER_P3_STAGING — 31/31 controlli Chromium PASS su due utenti sintetici; non produzione. **Build:** [PWA v0.24.0 staging](https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#biblioteca).
 
 ## Implementazione reale e perimetro
 
@@ -23,5 +23,7 @@ Il modulo verifica 366 numeri distinti 001–366, 70 identificativi distinti di 
 - [GitHub Actions P3 Chromium 31/31 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443), script `scripts/p3-catalog-browser-e2e.mjs`: 366 giorni, 70 volumi, 7 rami, 13 mesi, extra giorno 366, calendario colori, filtri, guest/auth, risposta malformata e 7 hash 3D.
 - [Manifest e checksum P3](../../../apps/beway366/staging/INTEGRATION_V024_MANIFEST.md).
 - [P5 sessione e diario online](P-005-P2-NATIVE-STAGING.md) e [indice manuali](../INDEX.md).
+
+## Limiti e blocchi della release
 
 **Blocco per la release:** riconciliazione dei 15 scarti, acquisizione reale di originali e verifiche hash/diritti, API catalogo media, Range 206, prova server di fruizione e N+1, 81 moduli e checkout PayPal sandbox firmato. Queste funzionalità non risultano completate per il solo fatto che l'indice sia navigabile.
