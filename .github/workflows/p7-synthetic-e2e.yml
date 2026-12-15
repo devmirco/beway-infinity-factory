@@ -1,0 +1,40 @@
+name: BEWAY | P7 real Gemini A/B staging — one-shot opt-in
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'qa/P7_STAGING_AB_*.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beway-p7-real-ab-only-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  real-two-users:
+    name: 2 synthetic accounts against actual Gemini staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real A/B browser E2E; STAGING ONLY
+        run: node scripts/p7-real-two-user-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p7-real-ab-${{ github.run_id }}
+          path: reports/p7-real-two-user-browser-e2e.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Explicit cleanup requirement
+        if: always()
+        run: |
+          echo 'IMPORTANT: delete only this run synthetic @example.test users and child D1 STAGING records after inspecting result.'
+          echo 'A passed test is not a production release or permission to write backend source.'
