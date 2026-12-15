@@ -10,7 +10,7 @@ The previous P1–P5 development loop repeated the same steps separately on each
 
 ## Implemented now
 
-- [Machine-readable task graph](../factory/BEWAY_FASTLANE_V1.json): 21 milestones linked to the canonical 81 modules, explicit dependencies and acceptance tests.
+- [Machine-readable task graph](../factory/BEWAY_FASTLANE_V1.json): 24 milestones linked to the canonical 81 modules, explicit dependencies and acceptance tests.
 - [Selection engine](../scripts/fastlane-plan.mjs): fail-closed checks for writer ownership, API baseline, circular dependencies, source-protection rules, evidence links and 405-step progress.
 - [Ten tests](../scripts/test-fastlane-plan.mjs): prevent fake progress, unsupported releases, noncanonical IDs, bad handoffs and unsafe task selection.
 - [FAST-LANE ONE PLAY workflow](https://github.com/devmirco/beway-infinity-factory/actions/workflows/fastlane-oneplay.yml): one workflow dispatch instead of manually opening many individual test runs.
@@ -62,3 +62,9 @@ For the release candidate, require browser+backend E2E, 7 original 3D hashes, mo
 ## Evidence from FAST-LANE batch P6 — 15 December 2026
 
 [Chromium P6 42/42 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) confirmed two modules integrated in one Worker, seven protected Bifröst/Tree assets unchanged and a real offline `page.reload()` with strict public cache. The test identified and led to correction of a real Service Worker cache-key defect for `app.js?v=...`; [full patch](../apps/beway366/staging/p6-public-sw.js) and [living P014 technical/user manuals](manuals/INDEX.md) preserve the resolution. **23.2% partial evidence, 76.8% missing, release blocked**. Multi-device onboarding, media and PayPal remain backend-dependent.
+
+## P7 MULTISTREAM — evidence and versioned fix (15 December 2026)
+
+[Real P7 Chromium guest/fixture 30/30 PASS and offline/a11y 17/17 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675), plus [real Gemini staging A/B auth 16/16 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121), **63/63 PASS**. Integrated personal map 366 days based only on Gemini read-only account/Journey, compact 14-route native dialog with Ctrl/Cmd K. A real Escape-close bug in the first version was fixed in frontend v0.28.1; the public-only SW cache moved to v0281 to distribute the fix. All seven protected 3D SHA hashes unchanged. Six synthetic QA identities from three A/B attempts deleted from staging D1, 0 remaining.
+
+[Updated roadmap score](roadmap/BEWAY366_DASHBOARD.md): **101/405 = 24.9% partial evidence; 304/405 = 75.1% missing; 0/81 fully release-approved**. The media provenance/15 mapping conflicts/real server receipt/PayPal sandbox remain backend-owner prerequisites. The P7 multistream is **not** an autonomous coding subagent, production deployment, or a full WCAG/physical device certification.
