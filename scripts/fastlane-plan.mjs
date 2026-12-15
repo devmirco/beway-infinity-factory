@@ -133,6 +133,29 @@ export function renderMarkdown(packet){
   'This packet selects work; it does not write code, run Gemini, change production, or certify unfinished capabilities.');
  return lines.join('\n')+'\n';
 }
+export function renderGeminiDraft(packet){
+ const lane=packet.lanes.find(x=>x.id==='BACKEND');
+ assert.ok(lane,'Missing backend lane');
+ const lines=[
+ '# BEWAY 366 — DRAFT handoff ChatGPT to Gemini (NOT YET SENT)',
+ '',
+ 'Use a new immutable ID and timestamp when depositing this into 03_HANDOFF_CHATGPT_TO_GEMINI. Do not edit Gemini-owned API/database/contract files from ChatGPT.',
+ 'Baseline contract: '+packet.contract_baseline+'; any proposed draft remains unapproved.',
+ 'Partial evidence: '+packet.progress.evidence+'/405 ('+packet.progress.done_pct.toFixed(1)+'%); production release '+packet.release_gate+'.',
+ '',
+ '## Gemini: next independent backend tasks'
+ ];
+ for(const task of lane.selected)lines.push('- '+task.id+' · '+task.priority+' · module IDs '+task.module_ids.join(', ')+' · acceptance: '+task.acceptance);
+ lines.push('','## Backend prerequisites that remain blocked until real proof');
+ for(const task of packet.waiting.filter(x=>x.lane==='BACKEND'))lines.push('- '+task.id+' waits for '+task.depends_on.join(', ')+'. Acceptance: '+task.acceptance);
+ lines.push('','## Required deliverable per backend task',
+  '- Versioned backend ZIP/commit or Drive link, actual SHA-256, additive SQL if needed, exact request/response contract and negative plus positive E2E proof.',
+  '- Preserve canonical original media, rights and privacy; never grant entitlement from redirect or localStorage.',
+  '- New Gemini -> ChatGPT handoff in 04_HANDOFF_GEMINI_TO_CHATGPT with acceptance evidence, blockers and next integration request.',
+  '',
+  'NOTE: This is a generated REQUEST DRAFT, not proof that Gemini has received, accepted or implemented it.');
+ return lines.join('\n')+'\n';
+}
 export function executeCLI(argv=process.argv.slice(2)){
  const factory=JSON.parse(readFileSync('factory/BEWAY_FASTLANE_V1.json','utf8'));
  const score=JSON.parse(readFileSync('docs/roadmap/BEWAY366_PROGRESS_V001.json','utf8'));
@@ -141,6 +164,7 @@ export function executeCLI(argv=process.argv.slice(2)){
    mkdirSync('reports',{recursive:true});
    writeFileSync('reports/fastlane-execution.json',JSON.stringify(packet,null,2)+'\n');
    writeFileSync('reports/fastlane-execution.md',renderMarkdown(packet));
+   writeFileSync('reports/fastlane-gemini-handoff-DRAFT.md',renderGeminiDraft(packet));
  }
  if(argv.includes('--json'))console.log(JSON.stringify(packet,null,2));
  else console.log('FAST-LANE PASS: '+packet.selected_count+' ready tasks in '+packet.lanes.length+' lanes; '+packet.waiting.length+' waiting on dependencies; '+packet.progress.done_pct+'% evidenced, '+packet.progress.missing_pct+'% missing; release '+packet.release_gate+'.');
