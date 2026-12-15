@@ -22,9 +22,11 @@ Questa è la sorgente pubblicabile della futura guida tecnica completa. Tutti i 
 
 - [P-011: privacy PWA, offline e accessibilità](P-011-PWA-A11Y-STAGING.md) — **13/13 PASS** Chromium P5, test dispositivi fisici da completare
 
-- [P-012: onboarding e controllo read-only della sessione](P-012-ONBOARDING-STAGING.md) — **P6 staging**, QA browser in corso, nessuna registrazione o consenso fittizio
+- [P-012: onboarding e controllo read-only della sessione](P-012-ONBOARDING-STAGING.md) — **42/42 PASS** Chromium P6, senza registrazione o consenso fittizio
 
-- [P-013: Pratiche 1%, riuso dei sei strumenti esistenti](P-013-PRATICHE-1PERCENTO-STAGING.md) — **P6 staging**, QA browser e privacy offline in corso
+- [P-013: Pratiche 1%, riuso dei sei strumenti esistenti](P-013-PRATICHE-1PERCENTO-STAGING.md) — **42/42 PASS** Chromium P6, con dati locali e server separati
+
+- [P-014: PWA offline, query di versione e cache pubblica verificata](P-014-PWA-OFFLINE-QUERYFIX-STAGING.md) — **14/14 PASS** offline/accessibilità Chromium, dispositivi reali ancora da verificare
 
 ## Capitoli futuri subordinati ai test
 - Autenticazione, sessioni e isolamento utenti: **VERIFICATO_API_STAGING**, **UI NON VERIFICATA**
