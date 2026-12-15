@@ -8,4 +8,6 @@ Puoi anche digitare un numero da **1 a 366** nel campo **Vai al giorno** e preme
 
 Per chiudere usa **Escape** oppure **Chiudi**. La ricerca non viene salvata dopo la chiusura e non viene inviata a un motore esterno.
 
-**Limiti:** questa interfaccia è in fase di collaudo; non è una ricerca globale nei media originali, nei tuoi appunti o negli altri account. Le verifiche complete su screen reader e dispositivi fisici sono ancora necessarie.
+**Verifica P7 v0.28.1:** la chiusura con Escape, il focus e la ricerca sono stati confermati da [47/47 controlli browser PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675). I precedenti problemi di Escape sono stati corretti nella versione 0.28.1.
+
+**Limiti:** questa interfaccia è stata verificata solo in staging; non è una ricerca globale nei media originali, nei tuoi appunti o negli altri account. Le verifiche complete su screen reader e dispositivi fisici sono ancora necessarie.
