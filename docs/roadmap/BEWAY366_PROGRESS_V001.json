@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 12:12 Europe/Rome",
+  "recorded_local": "2026-12-15 Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,18 +13,20 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 77,
-  "missing_atomic_gates": 328,
-  "done_pct": 19,
-  "missing_pct": 81,
+  "verified_atomic_gates": 87,
+  "missing_atomic_gates": 318,
+  "done_pct": 21.5,
+  "missing_pct": 78.5,
   "module_status_counts": {
-    "IN_CORSO": 17,
-    "DA_FARE": 42,
+    "DA_FARE": 39,
+    "IN_CORSO": 20,
+    "IMPLEMENTATO_NON_VERIFICATO": 0,
+    "VERIFICATO": 0,
     "BLOCCATO": 22
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p4-v025-staging.crabbyeco.workers.dev/366/#profilo",
+  "staging_frontend": "https://beway366-pwa-p5-v026-staging.crabbyeco.workers.dev/366/#academy",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -576,16 +578,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
         "api": null,
-        "e2e": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 3,
+      "blocker": "Solo indice Academy dei 70 volumi con metadati server, NON lezioni, quiz, esercizi e progressi didattici completi; 15 scarti non riconciliati."
     },
     {
       "id": 29,
@@ -936,16 +938,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
         "api": null,
-        "e2e": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 3,
+      "blocker": "Branco P5 offre SOLTANTO bozza personale per preparazione volontaria. Community con utenti/cerchi/moderazione e API è ancora assente."
     },
     {
       "id": 47,
@@ -996,16 +998,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "Condivisione solo manuale via copia esplicita, senza server post o import automatico dal diario. Community, policy, moderazione e consenso di pubblicazione non disponibili."
     },
     {
       "id": 50,
@@ -1649,10 +1651,11 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P4 frontend v0.25.0",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-    "delta_atomic_gates": 7,
-    "description": "Two independent native tracks: 8/5 self-assessment POST/GET persistence and account/billing read-only catalog/export, 35/35 Chromium mobile and desktop twice, A/B isolation, tampered pricing fail-closed, 7 unchanged protected 3D SHA, four synthetic QA users cleaned. Server whitelist and PayPal checkout remain blocked; subgates are partial evidence, not production release.",
+    "version": "P5 frontend v0.26.0",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
+    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735",
+    "delta_atomic_gates": 10,
+    "description": "32/32 Academy/Branco and 13/13 PWA/offline/a11y Chromium PASS. Credits only partial UI/E2E/docs on Academy index and private preparation, plus privacy-only voluntary clipboard safety. No quiz, real community, or complete WCAG. Synthetic A/B accounts cleaned from staging EU D1 (zero remaining). Seven protected 3D SHA unchanged.",
     "production_unmodified": true
   }
 }
