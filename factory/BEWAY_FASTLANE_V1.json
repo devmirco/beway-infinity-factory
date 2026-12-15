@@ -1,6 +1,6 @@
 {
   "schema": "beway.fastlane/1.0",
-  "revision": "2026-12-15.2",
+  "revision": "2026-12-15.3",
   "project": "BEWAY366_INFINITY",
   "timezone": "Europe/Rome",
   "contract": {
@@ -133,12 +133,15 @@
         64
       ],
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "scope": "staging_only",
       "depends_on": [],
       "acceptance": "Onboarding on real server sessions, no fake progress or surprise data sharing, mobile E2E",
-      "evidence": [],
-      "unlock_weight": 3
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838"
+      ],
+      "unlock_weight": 3,
+      "implementation_note": "P6 public four-step orientation and read-only /me verified for guest and malformed cases. Server preference/consent and genuine authenticated onboarding remain pending."
     },
     {
       "id": "FE-ACCESSIBILITY-DEPTH",
@@ -149,12 +152,15 @@
         81
       ],
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "scope": "staging_only",
       "depends_on": [],
       "acceptance": "Keyboard/reduced motion/contrast and offline stress, physical mobile TODO separate, preserve 7 SHA",
-      "evidence": [],
-      "unlock_weight": 3
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838"
+      ],
+      "unlock_weight": 3,
+      "implementation_note": "P6 true offline page reload, 375px focus and cache privacy PASS; real mobile devices and complete WCAG still pending."
     },
     {
       "id": "FE-LAB-PERSONAL",
@@ -167,12 +173,15 @@
         27
       ],
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "scope": "staging_only",
       "depends_on": [],
       "acceptance": "Personal tools only with validated persistence contract; no therapeutic claims, prevent private cache",
-      "evidence": [],
-      "unlock_weight": 2
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838"
+      ],
+      "unlock_weight": 2,
+      "implementation_note": "P6 six existing practice deep links and filters tested; no cross-device CRUD, approval of local storage migration or backend data contract."
     },
     {
       "id": "BE-MAPPING-15",
@@ -450,7 +459,23 @@
       "acceptance": "All critical E2E/3D/media/security/billing/Hostinger and rollback plus PWA real device PASS, manuals full",
       "evidence": [],
       "unlock_weight": 1
+    },
+    {
+      "id": "P6-PUBLIC-OFFLINE-SW",
+      "lane": "QA",
+      "modules": [
+        81
+      ],
+      "priority": "P0",
+      "status": "VERIFICATO",
+      "scope": "staging_browser_only",
+      "depends_on": [],
+      "acceptance": "Real offline page.reload on Cloudflare with query-versioned app.js from public-only cache, API/media excluded, 375px focus and reduced motion, 7 unchanged protected 3D assets.",
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838"
+      ],
+      "unlock_weight": 1
     }
   ],
-  "baseline_evidence": "P5 32/32 Academy/Branco + 13/13 PWA/Accessibility verified, 87/405 partial microgates; no production readiness"
+  "baseline_evidence": "P6 v0.27.1, 28/28 functional and 14/14 full offline reload PASS; 94/405 partial microgates, 0/81 fully release-approved"
 }
