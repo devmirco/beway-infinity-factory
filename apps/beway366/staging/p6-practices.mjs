@@ -8,7 +8,7 @@
  const ROUTES=new Set(['pratiche','passo','microazioni']);
  const ITEMS=[
   {id:'obiettivi',title:'Il mio prossimo gesto 1%',text:'Scegli una microazione concreta da annotare nel tuo spazio personale.',time:'Al tuo ritmo',color:'#FFEA00',groups:['tutti','agire'],privacy:'La scheda originale conserva i dati su questo dispositivo.'},
-  {id:'abitudini',title:'Un abitudine da coltivare',text:'Annota una cosa che scegli di ripetere senza obblighi.',time:'Al tuo ritmo',color:'#FF9100',groups:['tutti','agire'],privacy:'La scheda originale conserva i dati su questo dispositivo.'},
+  {id:'abitudini',title:'Un’abitudine da coltivare',text:'Annota una cosa che scegli di ripetere senza obblighi.',time:'Al tuo ritmo',color:'#FF9100',groups:['tutti','agire'],privacy:'La scheda originale conserva i dati su questo dispositivo.'},
   {id:'relazioni',title:'Un gesto di attenzione',text:'Dedica una riflessione a una relazione, senza contattare automaticamente nessuno.',time:'Al tuo ritmo',color:'#2979FF',groups:['tutti','ascoltare'],privacy:'Non vengono inviati messaggi a terze persone.'},
   {id:'respiro',title:'60 secondi di respiro',text:'Un ritmo visivo di 4 secondi di inspirazione e 6 di espirazione, da interrompere quando vuoi.',time:'1 minuto',color:'#D500F9',groups:['tutti','ascoltare'],privacy:'Non registra la tua respirazione né attribuisce punti XP.'},
   {id:'ruota',title:'La Ruota della vita',text:'Valuta liberamente otto aree da zero a dieci sul modulo online dedicato.',time:'8 aree',color:'#00E676',groups:['tutti','osservare'],privacy:'Il modulo online richiede una sessione per salvare sul server; la verifica backend delle chiavi è ancora aperta.'},
@@ -23,7 +23,7 @@
   const head=mk('div','p6-head'),headMain=mk('div');
   headMain.append(mk('span','p6-overline','PRATICHE 1% · PERSONALI'));
   headMain.append(mk('h2','', 'Il tuo prossimo passo.'));
-  headMain.append(mk('p','', 'Sei strumenti già presenti nell app: scegli ciò che ti serve oggi. Le scelte di questo filtro restano solo nella pagina.'));
+  headMain.append(mk('p','', 'Sei strumenti già presenti nell’app: scegli ciò che ti serve oggi. Le scelte di questo filtro restano solo nella pagina.'));
   head.append(headMain,mk('span','p6-stage','STAGING'));box.append(head);
   const links=mk('nav','p6-links');links.setAttribute('aria-label','Raggiungi gli strumenti e il percorso');
   for(const [url,label] of [['#laboratorio','Laboratorio'],['#diario','Diario privato'],['#onboarding','Guida iniziale'],['#percorso','Bifröst 3D']]){const a=mk('a','p6-button',label);a.href=url;links.append(a)}box.append(links);
