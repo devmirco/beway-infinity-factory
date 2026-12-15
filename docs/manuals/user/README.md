@@ -1,0 +1,9 @@
+# BEWAY 366 — Manuale utente incrementale
+
+Le istruzioni in questa cartella si riferiscono soltanto a funzioni effettivamente verificate. Saranno poi impaginate in un manuale completo, con screenshot reali della release finale.
+
+## Capitolo disponibile
+- [P-001: esplorare il percorso delle 366 tappe](P-001-PERCORSO-366.md)
+
+## Sezioni in attesa di collaudo
+Accesso, abbonamento, salvataggio server del giorno, sblocco N+1, media, diario privato, Branco e assistente AI: **non ancora certificati come disponibili**. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
