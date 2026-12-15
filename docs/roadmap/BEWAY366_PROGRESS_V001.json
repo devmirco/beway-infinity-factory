@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 11:50 Europe/Rome",
+  "recorded_local": "2026-12-15 12:12 Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,10 +13,10 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 70,
-  "missing_atomic_gates": 335,
-  "done_pct": 17.3,
-  "missing_pct": 82.7,
+  "verified_atomic_gates": 77,
+  "missing_atomic_gates": 328,
+  "done_pct": 19,
+  "missing_pct": 81,
   "module_status_counts": {
     "IN_CORSO": 17,
     "DA_FARE": 42,
@@ -24,7 +24,7 @@
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p3-v024-staging.crabbyeco.workers.dev/366/#biblioteca",
+  "staging_frontend": "https://beway366-pwa-p4-v025-staging.crabbyeco.workers.dev/366/#profilo",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -438,14 +438,14 @@
       "priority": "P0",
       "status": "IN_CORSO",
       "evidence": {
-        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "safety": null,
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
       "confirmed_atomic_gates": 4,
-      "blocker": null
+      "blocker": "Backend v0.9.0 non applica whitelist esatta otto chiavi Ruota, nonostante input UI e POST/GET 0–10 verificati."
     },
     {
       "id": 22,
@@ -458,14 +458,14 @@
       "priority": "P0",
       "status": "IN_CORSO",
       "evidence": {
-        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "safety": null,
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
       "confirmed_atomic_gates": 4,
-      "blocker": null
+      "blocker": "Backend v0.9.0 non applica whitelist esatta cinque livelli Maslow, nonostante input UI e POST/GET 0–10 verificati."
     },
     {
       "id": 23,
@@ -1320,12 +1320,12 @@
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "GET /account/export esporta profilo, journey e diario ma non tutte le categorie GDPR; PATCH profilo, delete e conflitti multi-device ancora non verificati."
     },
     {
       "id": 66,
@@ -1340,12 +1340,12 @@
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
-      "blocker": null
+      "confirmed_atomic_gates": 5,
+      "blocker": "Presentazione commerciale UI e catalogo coerenti, ma checkout PayPal sandbox, entitlement live, privacy e disclosure legali devono essere collaudati."
     },
     {
       "id": 67,
@@ -1358,14 +1358,14 @@
       "priority": "P0",
       "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 2,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "Prezzi ricorrenti mensili UI verificati; pagamento PayPal sandbox e sicurezza endpoint checkout non ancora disponibili."
     },
     {
       "id": 68,
@@ -1378,14 +1378,14 @@
       "priority": "P0",
       "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 2,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "Prezzi ricorrenti annuali UI verificati; pagamento PayPal sandbox e rinnovo non ancora collaudati."
     },
     {
       "id": 69,
@@ -1649,10 +1649,10 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P3 frontend v0.24.0",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-    "delta_atomic_gates": 14,
-    "description": "70 volume metadata browser, 366-day calendar with extra Jan 1 2028, seven branch filter, read-only client, guest fail closed, malformed response rejected, 31/31 Chromium PASS and 7 protected 3D SHA. No original media rights, API search, approved 15 day mapping or positive N+1.",
+    "version": "P4 frontend v0.25.0",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
+    "delta_atomic_gates": 7,
+    "description": "Two independent native tracks: 8/5 self-assessment POST/GET persistence and account/billing read-only catalog/export, 35/35 Chromium mobile and desktop twice, A/B isolation, tampered pricing fail-closed, 7 unchanged protected 3D SHA, four synthetic QA users cleaned. Server whitelist and PayPal checkout remain blocked; subgates are partial evidence, not production release.",
     "production_unmodified": true
   }
 }
