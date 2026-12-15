@@ -1,6 +1,6 @@
 # BEWAY 366 — P2 native route integration v0.23.0
 
-**Version:** 2026-12-15. **Owner:** ChatGPT frontend/integration. **Environment:** Cloudflare staging only. **Release status:** IMPLEMENTATO_NON_VERIFICATO until the dedicated browser suite completes.
+**Version:** 2026-12-15. **Owner:** ChatGPT frontend/integration. **Environment:** Cloudflare staging only. **Release status:** VERIFICATO_BROWSER_P2_STAGING; 25/25 Chromium checks PASS, not production or positive N+1.
 
 New Worker: `beway366-pwa-p2-v023-staging`. Routes:
 - [OGGI](https://beway366-pwa-p2-v023-staging.crabbyeco.workers.dev/366/#oggi)
@@ -16,4 +16,4 @@ New Worker: `beway366-pwa-p2-v023-staging`. Routes:
 
 **Remaining blockers:** official media rights/hash, trustworthy playback receipt and positive 001→002 unlock, final approved OpenAPI, PayPal signed sandbox end-to-end, user privacy/DSAR policies, mobile physical WebGL QA, release gate and complete Hostinger bundle.
 
-**QA:** [GitHub Actions P2 native browser integration run](https://github.com/devmirco/beway-infinity-factory/actions/runs/49519993841) (do not mark PASS until the run actually concludes).
+**QA:** [GitHub Actions P2 native browser integration run](https://github.com/devmirco/beway-infinity-factory/actions/runs/49519993841) 25/25 PASS. The initial QA runner failed on SPA hash-only navigation being treated as an HTTP response; this was corrected in the test only and re-executed successfully in [run 49520566452](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452). Three synthetic test accounts cleaned from staging D1, residual 0.
