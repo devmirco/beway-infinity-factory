@@ -40,9 +40,9 @@
 
 | P-014 | Fix reale PWA offline: cache statica con URL versionati, reload effettivo e blocco API/media private | [P6 42/42 Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) | VERIFICATO_BROWSER_P6_STAGING; **iOS/Android fisici e WCAG integrale mancanti** | [Tecnica P-014](technical/P-014-PWA-OFFLINE-QUERYFIX-STAGING.md) | [Utente P-014](user/P-014-OFFLINE-COME-FUNZIONA-STAGING.md) |
 
-| P-015 | Mappa personale di 366 tappe e 7 rami, dati di progresso solo da GET /journey | [Chromium P7 — QA in corso](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374) | IMPLEMENTATO_NON_VERIFICATO; test A/B e negativi non ancora tutti PASS | [Tecnica P-015](technical/P-015-SENTIERO-366-STAGING.md) | [Utente P-015](user/P-015-MAPPA-366-STAGING.md) |
+| P-015 | Mappa personale di 366 tappe e 7 rami, dati di progresso solo da GET /journey | [P7 47/47 browser PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675) | VERIFICATO_BROWSER_P7_STAGING; **16/16 A/B reali PASS, originali e media ancora da verificare** | [Tecnica P-015](technical/P-015-SENTIERO-366-STAGING.md) | [Utente P-015](user/P-015-MAPPA-366-STAGING.md) |
 
-| P-016 | Navigazione rapida mobile/tastiera, 14 sezioni, ricerca non privata | [Chromium P7 — QA in corso](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374) | IMPLEMENTATO_NON_VERIFICATO; test accessibilità in aggiornamento | [Tecnica P-016](technical/P-016-NAVIGAZIONE-RAPIDA-STAGING.md) | [Utente P-016](user/P-016-NAVIGAZIONE-RAPIDA-STAGING.md) |
+| P-016 | Navigazione rapida mobile/tastiera, 14 sezioni, ricerca non privata | [P7 47/47 browser PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675) | VERIFICATO_BROWSER_P7_STAGING; **Escape corretto nella v0.28.1, test fisici ancora mancanti** | [Tecnica P-016](technical/P-016-NAVIGAZIONE-RAPIDA-STAGING.md) | [Utente P-016](user/P-016-NAVIGAZIONE-RAPIDA-STAGING.md) |
 
 ## Bloccati: non documentare come disponibili
 
