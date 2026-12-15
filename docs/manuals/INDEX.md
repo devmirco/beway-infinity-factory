@@ -20,7 +20,7 @@
 
 | P-004 | Area personale online v0.22.0: account sintetici, Journey, diario, Ruota, Maslow, consenso AI | [Chromium P1 UI 22/22](https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171) | VERIFICATO_BROWSER_P1_STAGING, **non** produzione/N+1 | [Tecnica P-004](technical/P-004-P1-UI-STAGING.md) | [Utente P-004](user/P-004-ACCOUNT-DIARIO-STAGING.md) |
 
-| P-005 | UI P2 nativa: OGGI, PERCORSO, GIORNO, DIARIO e progressi online | [Chromium P2 E2E](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) | IMPLEMENTATO_NON_VERIFICATO fino al test; **non** produzione/N+1 | [Tecnica P-005](technical/P-005-P2-NATIVE-STAGING.md) | [Utente P-005](user/P-005-OGGI-DIARIO-STAGING.md) |
+| P-005 | UI P2 nativa: OGGI, PERCORSO, GIORNO, DIARIO e progressi online | [Chromium P2 E2E 25/25 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) | VERIFICATO_BROWSER_P2_STAGING; **non** produzione/N+1 | [Tecnica P-005](technical/P-005-P2-NATIVE-STAGING.md) | [Utente P-005](user/P-005-OGGI-DIARIO-STAGING.md) |
 
 ## Bloccati: non documentare come disponibili
 
