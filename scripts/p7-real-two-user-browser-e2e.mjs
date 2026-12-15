@@ -10,7 +10,7 @@ const origin=process.env.BEWAY_P7_STAGING_ORIGIN||'https://beway366-pwa-p7-v028-
 const suffix=Date.now().toString(36)+'_'+randomBytes(4).toString('hex');
 const users=['qa_beway_p7_a_'+suffix+'@example.test','qa_beway_p7_b_'+suffix+'@example.test'];
 const password=randomBytes(22).toString('base64url')+'!A9';
-const report={created_at:new Date().toISOString(),origin,scope:'P7 real two synthetic accounts with server GET /me and 366-day GET /journey; no server writes apart from QA registration',checks:[],status:'PASS',synthetic_accounts:users};
+const report={created_at:new Date().toISOString(),origin,scope:'P7 real two synthetic accounts with server GET /me and 366-day GET /journey, A/B isolation; negative API fixtures covered separately; only QA registration writes to server',checks:[],status:'PASS',synthetic_accounts:users};
 async function check(name,callback){try{await callback();report.checks.push({name,status:'PASS'})}catch(e){report.status='FAIL';report.checks.push({name,status:'FAIL',reason:String(e).slice(0,480)})}}
 const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
 const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'it-IT',reducedMotion:'reduce',serviceWorkers:'block'});
@@ -31,8 +31,19 @@ try{
  await check('Synthetic B separately registers via Gemini staging',async()=>{await register(b,users[1],'P7 QA Desktop B');const cookie=(await desktop.cookies()).find(c=>c.name==='beway_session');assert.ok(cookie?.httpOnly&&cookie.secure);});
  await check('A and B remain distinct real backend identities',async()=>{const [ma,mb]=await Promise.all([a,b].map(p=>p.evaluate(async()=>{const r=await fetch('/366/api/v1/me',{credentials:'same-origin',cache:'no-store'});return r.json()})));assert.equal(ma.user.email,users[0]);assert.equal(mb.user.email,users[1]);assert.notEqual(ma.user.id,mb.user.id);});
  await check('B map renders actual backend in independent session',async()=>{await go(b,'sentiero');await b.locator('#beway-p7-sentiero[data-mode="authenticated"]').waitFor({timeout:24000});assert.equal(await b.locator('#p7-map-items [data-p7-day]').count(),24);});
- await check('B malformed API response fails closed only for its own session',async()=>{await b.route('**/366/api/v1/journey',async route=>{const response=await route.fetch();const data=await response.json();data.days[0].branch_id=99;await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});});await go(b,'sentiero');await b.locator('#beway-p7-sentiero[data-mode="error"]').waitFor({timeout:18000}).catch(async()=>{const p=b.locator('#beway-p7-sentiero');throw Error('Tampered response state '+await p.getAttribute('data-mode').catch(()=>'?')+': '+String(await p.textContent().catch(()=>'?')).slice(0,320))});assert.equal(await b.locator('#beway-p7-sentiero [data-p7-day]').count(),0);await b.unroute('**/366/api/v1/journey');});
- await check('A official backend identity still unaffected by B tampering',async()=>{await go(a,'sentiero');await a.locator('#beway-p7-sentiero[data-mode="authenticated"]').waitFor({timeout:23000});assert.equal(await a.locator('#p7-map-items [data-p7-day]').count(),24);});
+ await check('User B 366-day response is real and remains scoped to B',async()=>{
+   const r=await b.evaluate(async()=>{const x=await fetch('/366/api/v1/journey',{credentials:'same-origin',cache:'no-store'});return x.json()});
+   assert.equal(r.ok,true);assert.equal(r.days.length,366);assert.equal(r.days[365].title,'IL MARE');
+   const me=await b.evaluate(async()=>{const x=await fetch('/366/api/v1/me',{credentials:'same-origin',cache:'no-store'});return x.json()});
+   if(r.state?.user_id)assert.equal(r.state.user_id,me.user.id);
+   assert.equal(me.user.email,users[1]);
+ });
+ await check('A remains isolated while B independently browses its map',async()=>{
+   await go(a,'sentiero');await a.locator('#beway-p7-sentiero[data-mode="authenticated"]').waitFor({timeout:23000});
+   assert.equal(await a.locator('#p7-map-items [data-p7-day]').count(),24);
+   const me=await a.evaluate(async()=>{const x=await fetch('/366/api/v1/me',{credentials:'same-origin',cache:'no-store'});return x.json()});
+   assert.equal(me.user.email,users[0]);
+ });
  await check('No local storage of synthetic identity, session, or journey rows',async()=>{for(const p of [a,b]){const rows=await p.evaluate(()=>Object.entries(localStorage));assert.ok(rows.every(([k,v])=>!/(p7|beway_session|csrf|qa_beway_p7_)/i.test(k+' '+v)));}});
  await check('Map interactions are read-only; no journey POST requests',async()=>{for(const p of [a,b])p.on('request',req=>{if(req.method()!=='GET'&&req.url().includes('/api/v1/journey'))unexpectedWrites.push(req.url())});await go(a,'sentiero');await a.locator('[data-p7-branch="2"]').click();await a.locator('[data-p7-status-filter]').selectOption('open');assert.deepEqual(unexpectedWrites,[]);});
  await check('No JavaScript exceptions across two true staging account sessions',async()=>{assert.deepEqual(errors,[]);});
