@@ -12,5 +12,9 @@ Le istruzioni in questa cartella si riferiscono soltanto a funzioni effettivamen
 
 - [P-006: Cercare volumi e usare il calendario](P-006-BOOKS-CALENDAR-STAGING.md) — **staging 31/31 PASS**, originali/media ancora in verifica
 
+- [P-007: La Ruota della vita e Maslow online](P-007-RUOTA-MASLOW-STAGING.md) — **staging 35/35 PASS**, valori soggettivi salvati, non una diagnosi
+
+- [P-008: Profilo e abbonamento unico trasparente](P-008-PROFILO-ABBONAMENTO-STAGING.md) — **staging 35/35 PASS**, acquisto non disponibile
+
 ## Sezioni in attesa di collaudo
-Accesso, abbonamento, salvataggio server del giorno, sblocco N+1, media, diario privato, Branco e assistente AI: **non ancora certificati come disponibili**. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
+Checkout PayPal, gestione disdetta, sblocco N+1 positivo, media originali, Branco e assistente AI con fonti: **non ancora certificati come disponibili**. Profilo e autovalutazioni sono solo in staging, non in produzione. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
