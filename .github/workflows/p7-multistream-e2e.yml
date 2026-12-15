@@ -1,0 +1,95 @@
+name: BEWAY | P7 MULTISTREAM — Source / Browser / PWA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/beway366/staging/p7-*'
+      - 'apps/beway366/staging/SHA256SUMS_P7_V028.txt'
+      - 'scripts/p7-readonly-browser-e2e.mjs'
+      - 'scripts/p7-pwa-a11y-browser-e2e.mjs'
+      - '.github/workflows/p7-multistream-e2e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beway-p7-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source:
+    name: 7 immutable assets and syntax lock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lock P7 source SHA and JavaScript syntax
+        run: |
+          sha256sum -c apps/beway366/staging/SHA256SUMS_P7_V028.txt
+          node --check apps/beway366/staging/p7-sentiero.mjs
+          node --check apps/beway366/staging/p7-command.mjs
+          node --check scripts/p7-readonly-browser-e2e.mjs
+          node --check scripts/p7-real-two-user-browser-e2e.mjs
+          node --check scripts/p7-pwa-a11y-browser-e2e.mjs
+  browser-readonly:
+    name: Guest / fake-tampering / 7 real SHA Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Exercise actual P7 Cloudflare guest UI and explicit schema fixtures
+        run: node scripts/p7-readonly-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p7-guest-schema-${{ github.run_id }}
+          path: reports/p7-readonly-browser-e2e.json
+          if-no-files-found: warn
+          retention-days: 10
+  browser-a11y:
+    name: PWA privacy, offline and accessibility Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Exercise real offline reload, native dialog keyboard and public cache
+        run: node scripts/p7-pwa-a11y-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p7-offline-a11y-${{ github.run_id }}
+          path: reports/p7-pwa-a11y-browser-e2e.json
+          if-no-files-found: warn
+          retention-days: 10
+  gate:
+    if: always()
+    needs: [source,browser-readonly,browser-a11y]
+    name: Hard gate; no production deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Preserve failure and do not promote partial QA
+        env:
+          SRC: ${{ needs.source.result }}
+          READONLY: ${{ needs.browser-readonly.result }}
+          A11Y: ${{ needs.browser-a11y.result }}
+        run: |
+          echo "P7 source=$SRC guest=$READONLY offline=$A11Y"
+          test "$SRC" = success
+          test "$READONLY" = success
+          test "$A11Y" = success
+          echo 'P7 read-only staging controls passed; real A/B remains a distinct gate.'
