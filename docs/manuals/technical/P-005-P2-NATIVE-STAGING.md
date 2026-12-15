@@ -1,6 +1,6 @@
 # P-005 — OGGI, GIORNO, PERCORSO e DIARIO nativi su API v0.9.0
 
-**Stato:** IMPLEMENTATO_NON_VERIFICATO fino al risultato finale della suite Chromium P2. **Ambiente:** Cloudflare staging v0.23.0, non produzione.
+**Stato:** VERIFICATO_BROWSER_P2_STAGING (25/25 PASS), non produzione. **Ambiente:** Cloudflare staging v0.23.0, non produzione.
 
 ## Architettura e responsabilita
 
@@ -17,7 +17,7 @@ Il modulo aggiunge un host isolato dentro `#app` nelle rotte `#oggi`, `#percorso
 
 ## Evidenze e test
 
-- [GitHub Actions P2 browser E2E](https://github.com/devmirco/beway-infinity-factory/actions/runs/49519993841): test programmati su Chromium mobile e desktop, due account sintetici, isolamento diario, sessione, CSRF, sette SHA-256 3D, dati server e stato 001/002.
+- [GitHub Actions P2 browser E2E 25/25 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452): Chromium mobile e desktop, due account sintetici A/B, isolamento diario, logout, sessione, CSRF, sette SHA-256 3D, dati server e stato 001/002. Un primo test di hash navigation del runner era errato e ha fallito; correggendo il test senza alterare la PWA, la suite completa ha superato 25/25 verifiche. Tre account fixture dei due tentativi sono stati rimossi dal D1 staging (residui 0).
 - Preflight browser-rendering Cloudflare della rotta `#oggi` guest: HTTP 200, modulo P2 montato e richiesta login visualizzata.
 - Le impronte dei sorgenti sono state ricalcolate dopo il trasferimento GitHub e confrontate coi byte locali. [Manifest v0.23.0](../../../apps/beway366/staging/INTEGRATION_V023_MANIFEST.md).
 
