@@ -2,7 +2,7 @@
 
 **Versione:** 15/12/2026, Europe/Rome. **Obiettivo direzione:** 20/12/2026. **Fonte primaria:** [Master canonico 81 moduli](https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit).
 
-**Progresso verificato parziale:** **21.5% FATTO / 78.5% MANCANTE**, ossia 87/405 sottogate con evidenza. Questi non sono moduli completi: **0/81 moduli dichiarati production-ready; release BLOCCATA**. Il JSON è la fonte del conteggio: [BEWAY366_PROGRESS_V001.json](BEWAY366_PROGRESS_V001.json).
+**Progresso verificato parziale:** **23.2% FATTO / 76.8% MANCANTE**, ossia 94/405 sottogate con evidenza. Questi non sono moduli completi: **0/81 moduli dichiarati production-ready; release BLOCCATA**. Il JSON è la fonte del conteggio: [BEWAY366_PROGRESS_V001.json](BEWAY366_PROGRESS_V001.json).
 
 Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentazione. Le caselle spuntate in questo piano significano **soltanto una prova parziale nel settore**, mai accettazione integrale. I task e il test finale rimangono obbligatori. ChatGPT scrive frontend, integration, QA e manuali; Gemini scrive backend, database, OpenAPI, contenuti e billing. Niente interferenza. Repository GitHub pubblico: niente segreti, media senza diritti o dati personali.
 
@@ -32,13 +32,13 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per Splash e avvio.
 - [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
-### 02. onboarding · P0 · DA_FARE
+### 02. onboarding · P0 · IN_CORSO
 
-- [ ] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per onboarding; verificare il flusso con dati reali.
+- [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per onboarding; verificare il flusso con dati reali.
 - [ ] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a onboarding; nessun payload inventato.
-- [ ] **Test di accettazione · ChatGPT:** Tutorial 7 rami, skip, consenso e ripresa del primo accesso. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
+- [x] **Test di accettazione · ChatGPT:** Tutorial 7 rami, skip, consenso e ripresa del primo accesso. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per onboarding.
-- [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
+- [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ### 03. obiettivi e preferenze iniziali · P0 · DA_FARE
 
@@ -240,13 +240,13 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per abitudini.
 - [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
-### 26. obiettivi e microazioni 1% · P1 · DA_FARE
+### 26. obiettivi e microazioni 1% · P1 · IN_CORSO
 
-- [ ] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per obiettivi e microazioni 1%; verificare il flusso con dati reali.
+- [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per obiettivi e microazioni 1%; verificare il flusso con dati reali.
 - [ ] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a obiettivi e microazioni 1%; nessun payload inventato.
 - [ ] **Test di accettazione · ChatGPT:** Obiettivi e microazioni 1% con CRUD e ripresa tra dispositivi. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per obiettivi e microazioni 1%.
-- [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
+- [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ### 27. respiro guidato · P1 · DA_FARE
 
@@ -715,8 +715,8 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [ ] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per monitoraggio e sicurezza; verificare il flusso con dati reali.
 - [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a monitoraggio e sicurezza; nessun payload inventato.
 - [x] **Test di accettazione · ChatGPT:** Cron, CI, rate limiting, alert, log e prova recovery. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
-- [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per monitoraggio e sicurezza.
-- [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
+- [x] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per monitoraggio e sicurezza.
+- [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ## Gate trasversali finali (G0–G12)
 
