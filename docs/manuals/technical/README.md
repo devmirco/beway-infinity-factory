@@ -10,6 +10,8 @@ Questa è la sorgente pubblicabile della futura guida tecnica completa. Tutti i 
 
 - [P-005: OGGI, PERCORSO, GIORNO e DIARIO online in staging v0.23.0](P-005-P2-NATIVE-STAGING.md) — **25/25 PASS** Chromium staging; non promuovere a produzione
 
+- [P-006: Catalogo 70 volumi e Calendario 366](P-006-CATALOG-CALENDAR-STAGING.md) — **31/31 PASS** Chromium staging; non catalogo media pubblicabile
+
 ## Capitoli futuri subordinati ai test
 - Autenticazione, sessioni e isolamento utenti: **VERIFICATO_API_STAGING**, **UI NON VERIFICATA**
 - Journey, evidenze, FATTO/NON_FATTO, N+1, persistenza: **BLOCCATO**
