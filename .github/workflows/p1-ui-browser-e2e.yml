@@ -1,0 +1,53 @@
+name: BEWAY | P1 UI 0.22.0 mobile/desktop end-to-end
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/p1-ui-browser-e2e.mjs'
+      - '.github/workflows/p1-ui-browser-e2e.yml'
+      - 'apps/beway366/staging/p1-ui.mjs'
+      - 'apps/beway366/staging/p1-ui.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: beway-p1-ui-qa-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  p1-ui-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run real P1 UI browser E2E on Cloudflare staging
+        id: qa
+        continue-on-error: true
+        run: node scripts/p1-ui-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p1-ui-${{ github.run_id }}
+          path: reports/p1-ui-browser-e2e.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Raise deduplicated P1 UI defect
+        if: steps.qa.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY P1 UI v0.22.0 browser E2E regression'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Real Cloudflare staging P1 UI has a failing mobile/desktop browser check. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Synthetic accounts only; production and 3D untouched."
+          fi
+      - name: Mark P1 UI failure
+        if: steps.qa.outcome == 'failure'
+        run: exit 1
