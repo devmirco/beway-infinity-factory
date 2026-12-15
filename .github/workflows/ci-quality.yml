@@ -24,6 +24,7 @@ jobs:
           node --check scripts/test-release-gates.mjs
           node --check scripts/check-public-journey.mjs
           node --check scripts/check-factory-health.mjs
+          node --check scripts/pwa-browser-e2e.mjs
       - name: Verify blocked release gates (negative tests)
         run: node --test scripts/test-release-gates.mjs
       - name: Validate immutable 3D lock manifest
