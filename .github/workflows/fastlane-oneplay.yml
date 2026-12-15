@@ -1,0 +1,129 @@
+name: BEWAY | FAST-LANE ONE PLAY — dependency-aware production factory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'factory/**'
+      - 'scripts/fastlane-plan.mjs'
+      - 'scripts/test-fastlane-plan.mjs'
+      - 'docs/roadmap/BEWAY366_PROGRESS_V001.json'
+      - '.github/workflows/fastlane-oneplay.yml'
+  workflow_dispatch:
+    inputs:
+      browser_smoke:
+        description: 'Run P5 read-only Chromium PWA/offline checks'
+        type: boolean
+        required: false
+        default: true
+      synthetic_e2e:
+        description: 'Opt-in synthetic account creation; manual D1 QA-account cleanup REQUIRED'
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: beway-fastlane-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fast:
+    name: Plan + safety + source integrity, no external writes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate deterministic factory engine and all negative cases
+        run: |
+          node --check scripts/fastlane-plan.mjs
+          node --check scripts/test-fastlane-plan.mjs
+          node --test scripts/test-fastlane-plan.mjs
+          node scripts/fastlane-plan.mjs --write
+      - name: Enforce current 81 modules, 405 subgates and manual pillars
+        run: |
+          node scripts/check-roadmap-progress.mjs
+          node scripts/check-live-manuals.mjs
+          node scripts/verify-protection-manifest.mjs
+          node --test scripts/test-release-gates.mjs
+      - name: Lock P5 independent workstream source integrity
+        run: |
+          sha256sum -c apps/beway366/staging/SHA256SUMS_P5_V026.txt
+          node --check apps/beway366/staging/p5-academy.mjs
+          node --check apps/beway366/staging/p5-branco.mjs
+          node --check scripts/p5-academy-branco-browser-e2e.mjs
+          node --check scripts/p5-pwa-a11y-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beway-fastlane-execution-${{ github.run_id }}
+          path: |
+            reports/fastlane-execution.json
+            reports/fastlane-execution.md
+          retention-days: 14
+          if-no-files-found: error
+  browser:
+    name: Read-only PWA/mobile/privacy smoke
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.browser_smoke }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run read-only staging browser safety/accessibility
+        run: node scripts/p5-pwa-a11y-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-fastlane-browser-${{ github.run_id }}
+          path: reports/p5-pwa-a11y-e2e.json
+          retention-days: 7
+  synthetic:
+    name: Explicit opt-in two-user staging E2E
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.synthetic_e2e }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test synthetic A/B accounts and fail-closed features
+        run: node scripts/p5-academy-branco-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-fastlane-synthetic-${{ github.run_id }}
+          path: reports/p5-academy-branco-e2e.json
+          retention-days: 7
+      - name: Require deliberate staging fixture cleanup before release
+        if: always()
+        run: echo 'QA users listed in the artifact must be removed from STAGING D1 before closure; do not touch production.'
+  gate:
+    name: Batch evidence gate (NO automatic production deploy)
+    if: always()
+    needs: [fast, browser, synthetic]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      FAST: ${{ needs.fast.result }}
+      BROWSER: ${{ needs.browser.result }}
+      SYNTHETIC: ${{ needs.synthetic.result }}
+    steps:
+      - name: Fail closed if any requested validation failed
+        run: |
+          echo "FAST-LANE quality results: fast=$FAST browser=$BROWSER synthetic=$SYNTHETIC"
+          test "$FAST" = success
+          test "$BROWSER" = success -o "$BROWSER" = skipped
+          test "$SYNTHETIC" = success -o "$SYNTHETIC" = skipped
+          echo 'Execution packet created. No production deploy and no automatic progress-gate promotion.'
