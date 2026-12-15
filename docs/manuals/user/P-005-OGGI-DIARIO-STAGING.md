@@ -28,4 +28,4 @@ Se il modulo mostra **SERVIZIO IN VERIFICA**, scegli **Riprova**. Se sei stato d
 
 ## Stato della guida
 
-Queste procedure verranno confermate definitivamente solo al PASS dei [test browser P2](https://github.com/devmirco/beway-infinity-factory/actions/runs/49519993841). Per tutti i limiti e i dettagli di implementazione consulta la [guida tecnica P-005](../technical/P-005-P2-NATIVE-STAGING.md).
+Queste procedure dell'interfaccia staging sono state confermate da [25/25 test Chromium P2 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) su mobile e desktop con account fittizi. Non equivalgono a una release definitiva: media, sblocco positivo e pagamenti restano in verifica. Per tutti i limiti e i dettagli di implementazione consulta la [guida tecnica P-005](../technical/P-005-P2-NATIVE-STAGING.md).
