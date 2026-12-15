@@ -1,0 +1,53 @@
+name: BEWAY | Browser E2E mobile and desktop
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/pwa-browser-e2e.mjs'
+      - '.github/workflows/browser-e2e.yml'
+  schedule:
+    - cron: '11 */4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: beway-browser-e2e-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test PWA BEWAY366 in mobile and desktop Chromium
+        id: qa
+        continue-on-error: true
+        run: node scripts/pwa-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-browser-e2e-${{ github.run_id }}
+          path: reports/pwa-browser-e2e.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Open deduplicated visual/functional regression ticket
+        if: steps.qa.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY PWA BROWSER E2E — functional regression'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Two-viewport public PWA Chromium test FAIL: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. 3D original hashes must remain unchanged; do not touch production."
+          fi
+      - name: Fail on browser regression
+        if: steps.qa.outcome == 'failure'
+        run: exit 1
