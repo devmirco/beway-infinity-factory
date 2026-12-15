@@ -18,6 +18,8 @@
 
 | P-003 | Backend Cloudflare v0.9.0, sessione con cookie e proxy PWA staging | [E2E backend 16/16](https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047), [proxy 17/17](https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609) | VERIFICATO_API_STAGING + VERIFICATO_PROXY_HTTP, **non** UI/P1 N+1 | [Tecnica P-003](technical/P-003-BACKEND-V090-STAGING.md) | [Stato utente P-003](user/P-003-ACCESSO-API-STAGING.md) |
 
+| P-004 | Area personale online v0.22.0: account sintetici, Journey, diario, Ruota, Maslow, consenso AI | [Chromium P1 UI 22/22](https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171) | VERIFICATO_BROWSER_P1_STAGING, **non** produzione/N+1 | [Tecnica P-004](technical/P-004-P1-UI-STAGING.md) | [Utente P-004](user/P-004-ACCOUNT-DIARIO-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
 **Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
