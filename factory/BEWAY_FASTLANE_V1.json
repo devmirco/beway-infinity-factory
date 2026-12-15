@@ -1,6 +1,6 @@
 {
   "schema": "beway.fastlane/1.0",
-  "revision": "2026-12-15.1",
+  "revision": "2026-12-15.2",
   "project": "BEWAY366_INFINITY",
   "timezone": "Europe/Rome",
   "contract": {
@@ -451,5 +451,6 @@
       "evidence": [],
       "unlock_weight": 1
     }
-  ]
+  ],
+  "baseline_evidence": "P5 32/32 Academy/Branco + 13/13 PWA/Accessibility verified, 87/405 partial microgates; no production readiness"
 }
