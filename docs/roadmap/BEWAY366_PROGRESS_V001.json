@@ -13,18 +13,18 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 94,
-  "missing_atomic_gates": 311,
-  "done_pct": 23.2,
-  "missing_pct": 76.8,
+  "verified_atomic_gates": 101,
+  "missing_atomic_gates": 304,
+  "done_pct": 24.9,
+  "missing_pct": 75.1,
   "module_status_counts": {
-    "IN_CORSO": 22,
-    "DA_FARE": 37,
+    "IN_CORSO": 23,
+    "DA_FARE": 36,
     "BLOCCATO": 22
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p6-v027-staging.crabbyeco.workers.dev/366/#onboarding",
+  "staging_frontend": "https://beway366-pwa-p7-v028-staging.crabbyeco.workers.dev/366/#sentiero",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -182,10 +182,10 @@
         "api": null,
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 2,
-      "blocker": "Sette rami e 70 volumi visibili come indice P3; media originali, deep link completi e fonte canonica da verificare"
+      "confirmed_atomic_gates": 3,
+      "blocker": "P7 visualizza 7 rami da API con 10 volumi per ramo; i 15 scarti giorno-volume restano da riconciliare su originali canonici."
     },
     {
       "id": 9,
@@ -202,10 +202,10 @@
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
-      "blocker": "Giorno 365→366 e contenuti IL MARE originali da collaudare"
+      "confirmed_atomic_gates": 4,
+      "blocker": "P7 documenta IL MARE come giorno 366; conferma editoriale originale, fruizione e sblocco positive ancora BLOCCATI."
     },
     {
       "id": 10,
@@ -760,12 +760,12 @@
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "e2e": null,
-        "safety": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
-      "blocker": null
+      "confirmed_atomic_gates": 5,
+      "blocker": "P7 mappa personale /me e /journey lettura-only verificata con due account staging reali, 30/30 fixture schema+XSS e 17/17 PWA. Restano aperti progressi N+1 positivo, ricevuta media firmata e prove produzione."
     },
     {
       "id": 38,
@@ -916,16 +916,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
         "api": null,
-        "e2e": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 3,
+      "blocker": "P7 riepilogo personale da stato server, filtri rami e 366 tappe reali. NON è riepilogo finale dell'intero percorso con tutti i media, badge e cross-device."
     },
     {
       "id": 46,
@@ -1649,10 +1649,11 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P6 FAST-LANE v0.27.1",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
+    "version": "P7 MULTISTREAM v0.28.1",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
+    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121",
     "delta_atomic_gates": 7,
-    "description": "Two independent frontend modules: 4-step onboarding with real guest /me fail-closed and fixture positive, six existing practice links, 28/28 Chromium functional PASS, 14/14 offline/a11y PASS on real page.reload; fixed query-parameter public SW cache without private API/media and preserved seven 3D SHA. Onboarding consent, synced goals, full WCAG/physical device unverified.",
+    "description": "Two independent frontend streams: server-sourced 366-day map and compact native keyboard/mobile navigation, source-lock/negative-fixture/7 protected 3D 30/30 PASS, PWA/offline/a11y 17/17 PASS, real Gemini A/B staging 16/16 PASS = 63/63; Escape dialog bug fixed and query-safe public SW v0281. Six QA synthetic accounts across three runs cleaned from staging D1; remaining_p7=0. Media/receipt/15-mapping/PayPal/physical devices unverified.",
     "production_unmodified": true
   }
 }
