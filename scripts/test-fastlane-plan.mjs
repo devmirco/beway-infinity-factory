@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {planWave, validateFactory,renderMarkdown} from './fastlane-plan.mjs';
+import {planWave, validateFactory,renderMarkdown,renderGeminiDraft} from './fastlane-plan.mjs';
 
 const factory=JSON.parse(readFileSync('factory/BEWAY_FASTLANE_V1.json','utf8'));
 const score=JSON.parse(readFileSync('docs/roadmap/BEWAY366_PROGRESS_V001.json','utf8'));
@@ -70,4 +70,13 @@ test('execution packet is a self-contained actionable queue without false claims
   assert.match(doc,/Gemini/);
   assert.match(doc,/BLOCCATO/);
   assert.match(doc,/75%|API|media/i);
+});
+
+test('Gemini draft is generated but never claims external delivery',()=>{
+ const p=planWave(factory,score),draft=renderGeminiDraft(p);
+ assert.match(draft,/NOT YET SENT/);
+ assert.match(draft,/BE-MEDIA-RIGHTS/);
+ assert.match(draft,/BE-PAYPAL-SANDBOX/);
+ assert.match(draft,/04_HANDOFF_GEMINI_TO_CHATGPT/);
+ assert.doesNotMatch(draft,/Gemini has acknowledged/);
 });
