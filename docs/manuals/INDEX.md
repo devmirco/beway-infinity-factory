@@ -22,6 +22,8 @@
 
 | P-005 | UI P2 nativa: OGGI, PERCORSO, GIORNO, DIARIO e progressi online | [Chromium P2 E2E 25/25 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49520566452) | VERIFICATO_BROWSER_P2_STAGING; **non** produzione/N+1 | [Tecnica P-005](technical/P-005-P2-NATIVE-STAGING.md) | [Utente P-005](user/P-005-OGGI-DIARIO-STAGING.md) |
 
+| P-006 | Biblioteca 70 volumi, filtri per ramo e calendario 366 da Journey server | [Chromium P3 31/31 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443) | VERIFICATO_BROWSER_P3_STAGING, **mappatura/media/N+1 non pubblicabili** | [Tecnica P-006](technical/P-006-CATALOG-CALENDAR-STAGING.md) | [Utente P-006](user/P-006-BOOKS-CALENDAR-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
 **Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
