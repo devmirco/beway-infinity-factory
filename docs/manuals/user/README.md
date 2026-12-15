@@ -10,5 +10,7 @@ Le istruzioni in questa cartella si riferiscono soltanto a funzioni effettivamen
 
 - [P-005: Uso del nuovo OGGI e diario online](P-005-OGGI-DIARIO-STAGING.md) — **solo staging, 25/25 PASS**, dati fittizi; non versione definitiva
 
+- [P-006: Cercare volumi e usare il calendario](P-006-BOOKS-CALENDAR-STAGING.md) — **staging 31/31 PASS**, originali/media ancora in verifica
+
 ## Sezioni in attesa di collaudo
 Accesso, abbonamento, salvataggio server del giorno, sblocco N+1, media, diario privato, Branco e assistente AI: **non ancora certificati come disponibili**. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
