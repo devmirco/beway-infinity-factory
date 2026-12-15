@@ -46,6 +46,11 @@ jobs:
           node --check apps/beway366/staging/p6-public-sw.js
           node --check scripts/p6-fastlane-browser-e2e.mjs
           node --check scripts/p6-fastlane-a11y-e2e.mjs
+          node --check apps/beway366/staging/p7-sentiero.mjs
+          node --check apps/beway366/staging/p7-command.mjs
+          node --check scripts/p7-readonly-browser-e2e.mjs
+          node --check scripts/p7-real-two-user-browser-e2e.mjs
+          node --check scripts/p7-pwa-a11y-browser-e2e.mjs
           node --check scripts/check-roadmap-progress.mjs
       - name: Verify blocked release gates (negative tests)
         run: node --test scripts/test-release-gates.mjs
@@ -65,6 +70,8 @@ jobs:
           node scripts/fastlane-plan.mjs --check
       - name: Lock P6 FAST-LANE onboarding, practices and public-only SW integrity
         run: sha256sum -c apps/beway366/staging/SHA256SUMS_P6_V027.txt
+      - name: Lock P7 multistream source SHA, negative-browser fixtures and keyboard navigation
+        run: sha256sum -c apps/beway366/staging/SHA256SUMS_P7_V028.txt
       - name: Validate atomic roadmap percentages and status integrity
         run: node scripts/check-roadmap-progress.mjs
       - name: Validate living manual pillar pairs
