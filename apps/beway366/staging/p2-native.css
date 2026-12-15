@@ -1,0 +1,43 @@
+/* BEWAY 366 INFINITY: isolated P2 live server panels on existing routes. */
+.p2-native{--p2-gold:#d4af37;--p2-bg:#0d0e18;--p2-line:rgba(212,175,55,.36);display:block;margin:10px 0 18px;font:inherit;color:#f6f1e8;line-height:1.55;max-width:100%;isolation:isolate}
+.p2-native *{box-sizing:border-box}
+.p2-native .p2-card{padding:clamp(13px,3vw,23px);border:1px solid var(--p2-line);border-radius:18px;background:linear-gradient(125deg,#131426,#0a0c15 68%,#13110b);box-shadow:0 12px 30px #0006;min-width:0}
+.p2-native .p2-compact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.p2-native .p2-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.p2-native .p2-label{color:#e8c66c;font-size:.73rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase;display:block}
+.p2-native .p2-badge{border-radius:999px;border:1px solid;font-size:.78rem;padding:5px 10px;display:inline-flex;font-weight:700;max-width:100%}
+.p2-native .p2-yes{color:#a8f3d7;border-color:#00e67678;background:#00e67617}
+.p2-native .p2-pending{color:#ffdc94;border-color:#ff910073;background:#ff910014}
+.p2-native h2{color:#fff3ca;font-size:clamp(1.13rem,2.4vw,1.58rem);line-height:1.25;margin:4px 0 9px;font-weight:760}
+.p2-native strong{color:#fff1c9;font-weight:720}
+.p2-native p{color:#e0dce1;margin:7px 0;font-size:.93rem;line-height:1.55}
+.p2-native .p2-hint{color:#beb9c4;font-size:.83rem;margin:10px 0 0}
+.p2-native .p2-summary,.p2-native .p2-diary-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
+.p2-native .p2-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:15px 0}
+.p2-native .p2-metrics>div{border:1px solid #44435b88;border-radius:12px;background:#ffffff06;padding:9px 10px;min-width:0}
+.p2-native .p2-metrics small{font-size:.64rem;letter-spacing:.06em;color:#d4bac7;display:block;min-height:1.3em}
+.p2-native .p2-metrics strong{font-size:clamp(1.12rem,2.4vw,1.7rem);font-weight:850;font-variant-numeric:tabular-nums;line-height:1.3}
+.p2-native .p2-metrics strong span{font-size:.74rem;color:#c2b9ae;font-weight:500}
+.p2-native .p2-track{width:100%;height:7px;background:#25242b;border-radius:999px;overflow:hidden}
+.p2-native .p2-track>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff1744,#ff9100,#ffea00,#00e676,#2979ff,#651fff,#d500f9)}
+.p2-native .p2-path-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.p2-native .p2-path-line strong{margin-right:auto}
+.p2-native .p2-path-line span{font-size:.82rem;color:#e3dfed}
+.p2-native a{color:#ffd86f;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.p2-native .p2-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 2px}
+.p2-native .p2-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:linear-gradient(105deg,#ffd700,#d4af37);border:1px solid #f7dd87;border-radius:11px;color:#120c02!important;padding:9px 14px;font:inherit;font-weight:800;font-size:.89rem;cursor:pointer;text-decoration:none}
+.p2-native .p2-small-btn{min-height:36px;font-size:.82rem}
+.p2-native .p2-outline{background:#171d29;color:#f2e8d8!important;border-color:#8f82a9}
+.p2-native .p2-button:disabled{opacity:.5;cursor:progress}
+.p2-native .p2-form{display:grid;gap:11px;margin:14px 0}
+.p2-native .p2-form label{display:grid;gap:6px;color:#faf4ea;font-size:.95rem;font-weight:550}
+.p2-native .p2-form label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px}
+.p2-native .p2-form input[type=checkbox]{width:21px;height:21px;accent-color:#00e676;flex:none}
+.p2-native .p2-form select,.p2-native .p2-form textarea,.p2-native .p2-form input[type=number]{background:#171b28!important;color:#fff!important;border:1px solid #75728f!important;border-radius:10px!important;min-height:44px;padding:10px 12px!important;font:inherit!important;max-width:100%}
+.p2-native .p2-form textarea{min-height:100px;resize:vertical}
+.p2-native .p2-journal{max-width:740px}
+.p2-native .p2-message{min-height:1em;font-size:.89rem;color:#acf2d4}
+.p2-native .p2-loading{color:#e3dcbf;font-size:.91rem}
+.p2-native a:focus-visible,.p2-native button:focus-visible,.p2-native input:focus-visible,.p2-native select:focus-visible,.p2-native textarea:focus-visible{outline:3px solid #ffea00;outline-offset:3px}
+@media (max-width:460px){.p2-native .p2-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.p2-native .p2-metrics>div{padding:8px 6px}.p2-native .p2-metrics small{font-size:.58rem}.p2-native .p2-compact .p2-button{width:100%}.p2-native .p2-card{border-radius:13px}}
+@media (prefers-reduced-motion:reduce){.p2-native *{animation:none!important;transition:none!important}}
