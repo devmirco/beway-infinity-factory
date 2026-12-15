@@ -22,9 +22,9 @@ Le istruzioni in questa cartella si riferiscono soltanto a funzioni effettivamen
 
 - [P-014: cosa funziona offline nella PWA](P-014-OFFLINE-COME-FUNZIONA-STAGING.md) — **14/14 PASS** Chromium offline, dati privati mai considerati salvati online
 
-- [P-015: consultare la mappa del Sentiero 366](P-015-MAPPA-366-STAGING.md) — **P7 staging**, stati letti dal server, non conferimento di progressi
+- [P-015: consultare la mappa del Sentiero 366](P-015-MAPPA-366-STAGING.md) — **P7 staging 63/63 PASS**, stati letti dal server, non conferimento di progressi
 
-- [P-016: navigare rapidamente con tastiera o touch](P-016-NAVIGAZIONE-RAPIDA-STAGING.md) — **P7 staging**, ricerca soltanto nelle sezioni predefinite
+- [P-016: navigare rapidamente con tastiera o touch](P-016-NAVIGAZIONE-RAPIDA-STAGING.md) — **P7 staging 47/47 PASS**, ricerca soltanto nelle sezioni predefinite
 
 ## Sezioni in attesa di collaudo
 Checkout PayPal, gestione disdetta, sblocco N+1 positivo, media originali, Branco e assistente AI con fonti: **non ancora certificati come disponibili**. Profilo e autovalutazioni sono solo in staging, non in produzione. Non seguire istruzioni di un prototipo come se fossero una funzione operativa.
