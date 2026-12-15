@@ -1,0 +1,8 @@
+P7 REAL A/B STAGING QA — FINAL ONE-SHOT RUN
+Date: 2026-12-15 Europe/Rome
+Target: beway366-pwa-p7-v028-staging build v0.28.1; Gemini API v0.9.0; staging D1 ONLY.
+Scope: two distinct synthetic user accounts, live GET /me and 366-day GET /journey with own state, A/B isolation and read-only map.
+Negative malformed-schema tests are independently verified in P7 fixture browser suite, not by altering genuine users.
+No production, PayPal, original media or live content writes.
+After run: read exact generated account labels and delete these two synthetic accounts and all related staging D1 rows. Verify remaining_p7=0.
+Do not replay this marker as a recurring job.
