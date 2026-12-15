@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 Europe/Rome",
+  "recorded_local": "2026-12-15 · Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,20 +13,18 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 87,
-  "missing_atomic_gates": 318,
-  "done_pct": 21.5,
-  "missing_pct": 78.5,
+  "verified_atomic_gates": 94,
+  "missing_atomic_gates": 311,
+  "done_pct": 23.2,
+  "missing_pct": 76.8,
   "module_status_counts": {
-    "DA_FARE": 39,
-    "IN_CORSO": 20,
-    "IMPLEMENTATO_NON_VERIFICATO": 0,
-    "VERIFICATO": 0,
+    "IN_CORSO": 22,
+    "DA_FARE": 37,
     "BLOCCATO": 22
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p5-v026-staging.crabbyeco.workers.dev/366/#academy",
+  "staging_frontend": "https://beway366-pwa-p6-v027-staging.crabbyeco.workers.dev/366/#onboarding",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -58,16 +56,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "api": null,
-        "e2e": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 3,
+      "blocker": "Guida orientativa quattro passi verificata su guest e fixture; manca onboarding completo di consenso, preferenze, prima sessione reale e ripresa cross-device. E2E e manuali sono prove parziali, non accettazione del workflow intero."
     },
     {
       "id": 3,
@@ -538,16 +536,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "api": null,
         "e2e": null,
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": null
+      "confirmed_atomic_gates": 2,
+      "blocker": "Pratiche 1% riusa Obiettivi e microazioni locali, senza aggiungere CRUD multiutente e ripresa tra dispositivi. Navigazione testata; API e accettazione positiva restano BLOCCATE."
     },
     {
       "id": 27,
@@ -1643,19 +1641,18 @@
         "ui": null,
         "api": "https://beway-infinity-factory-oneplay.crabbyeco.workers.dev/",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
-        "safety": null,
-        "docs": null
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 2,
-      "blocker": null
+      "confirmed_atomic_gates": 4,
+      "blocker": "SW offline cache pubblica con query versione verificata con reload vero e 14/14 Chromium; security/rate-limit, recupero, backup, WAF e mobile fisico non certificati."
     }
   ],
   "last_verified_increment": {
-    "version": "P5 frontend v0.26.0",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
-    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735",
-    "delta_atomic_gates": 10,
-    "description": "32/32 Academy/Branco and 13/13 PWA/offline/a11y Chromium PASS. Credits only partial UI/E2E/docs on Academy index and private preparation, plus privacy-only voluntary clipboard safety. No quiz, real community, or complete WCAG. Synthetic A/B accounts cleaned from staging EU D1 (zero remaining). Seven protected 3D SHA unchanged.",
+    "version": "P6 FAST-LANE v0.27.1",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
+    "delta_atomic_gates": 7,
+    "description": "Two independent frontend modules: 4-step onboarding with real guest /me fail-closed and fixture positive, six existing practice links, 28/28 Chromium functional PASS, 14/14 offline/a11y PASS on real page.reload; fixed query-parameter public SW cache without private API/media and preserved seven 3D SHA. Onboarding consent, synced goals, full WCAG/physical device unverified.",
     "production_unmodified": true
   }
 }
