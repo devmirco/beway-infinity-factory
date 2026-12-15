@@ -10,7 +10,7 @@
   {kicker:'01 / IL TUO INIZIO',title:'Un passo alla volta.',body:'BEWAY 366 attraversa sette rami e 366 tappe, dal 1 gennaio 2027 al 1 gennaio 2028. Ogni giorno si apre secondo lo stato confermato dal server, non per il semplice tocco sullo schermo.',links:[['#percorso','Esplora il Bifröst 3D'],['#calendario','Calendario 366']]},
   {kicker:'02 / TUTELA DEL TUO SPAZIO',title:'Privato significa scelto da te.',body:'Il Diario online richiede una sessione personale. Alcuni strumenti precedenti salvano invece solo sul dispositivo: la dicitura di salvataggio indica sempre quale modalità usano. Nulla viene inviato al Branco automaticamente.',links:[['#diario','Il mio Diario'],['#laboratorio','Laboratorio personale']]},
   {kicker:'03 / IL PROSSIMO GESTO',title:'Non serve fare tutto.',body:'Puoi osservare come ti senti, scegliere una microazione, dare attenzione a una relazione oppure usare un minuto di respiro guidato. Queste pratiche non assegnano XP e non sostituiscono le verifiche di percorso.',links:[['#pratiche','Esplora le Pratiche 1%'],['#respiro','Respiro guidato']]},
-  {kicker:'04 / INSIEME, LIBERAMENTE',title:'Il Branco è una scelta.',body:'La community non è ancora attiva sul server: puoi preparare una bozza privata, ma non pubblicare. L abbonamento prevede accesso unico mensile o annuale e il checkout resta disabilitato finché non sarà verificato.',links:[['#branco','Uno spazio di ascolto'],['#abbonamento','Piani e condizioni']]}
+  {kicker:'04 / INSIEME, LIBERAMENTE',title:'Il Branco è una scelta.',body:'La community non è ancora attiva sul server: puoi preparare una bozza privata, ma non pubblicare. L’abbonamento prevede accesso unico mensile o annuale e il checkout resta disabilitato finché non sarà verificato.',links:[['#branco','Uno spazio di ascolto'],['#abbonamento','Piani e condizioni']]}
  ];
  let index=0,loadId=0;
  const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -41,7 +41,7 @@
   content.append(links);wrap.append(content);
   const controls=mk('div','p6-controls');
   const prev=mk('button','p6-button','Indietro');prev.type='button';prev.dataset.p6Onboard='prev';prev.disabled=index===0;
-  const next=mk('button','p6-button p6-primary',index===STEPS.length-1?'Ricominica la guida':'Prosegui');next.type='button';next.dataset.p6Onboard='next';
+  const next=mk('button','p6-button p6-primary',index===STEPS.length-1?'Ricomincia la guida':'Prosegui');next.type='button';next.dataset.p6Onboard='next';
   controls.append(prev,mk('span','p6-counter',(index+1)+' di 4'),next);wrap.append(controls);
   const note=mk('p','p6-disclaimer','La guida non modifica il tuo account, non avvia pagamenti e non autorizza accessi. Solo i servizi server confermano i diritti e i progressi.');
   wrap.append(note);host.append(wrap);
