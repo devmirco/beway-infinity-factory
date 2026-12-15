@@ -1,6 +1,6 @@
 {
   "schema": "beway.fastlane/1.0",
-  "revision": "2026-12-15.4",
+  "revision": "2026-12-15.5",
   "project": "BEWAY366_INFINITY",
   "timezone": "Europe/Rome",
   "contract": {
@@ -484,11 +484,14 @@
         45
       ],
       "priority": "P1",
-      "status": "IN_CORSO",
-      "scope": "staging_only",
+      "status": "VERIFICATO",
+      "scope": "staging_browser_only",
       "depends_on": [],
       "acceptance": "Real GET /me and 366-day GET /journey with strict 7x10, no invented XP or completion, 15 mapping gaps disclosed, browser two-user and malformed-schema rejection, living technical+user manual.",
-      "evidence": [],
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121"
+      ],
       "unlock_weight": 2
     },
     {
@@ -500,11 +503,13 @@
         7
       ],
       "priority": "P1",
-      "status": "IN_CORSO",
-      "scope": "staging_only",
+      "status": "VERIFICATO",
+      "scope": "staging_browser_only",
       "depends_on": [],
       "acceptance": "Compact native dialog only in header, Ctrl/Meta K and Escape, 14 fixed real routes and validated 1..366 day navigation, no private search storage, 375px accessibility, preserve seven 3D SHA.",
-      "evidence": [],
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675"
+      ],
       "unlock_weight": 1
     },
     {
@@ -514,13 +519,15 @@
         81
       ],
       "priority": "P0",
-      "status": "IN_CORSO",
+      "status": "VERIFICATO",
       "scope": "staging_browser_only",
       "depends_on": [],
       "acceptance": "Independent Chromium PWA/offline public-only cache, 375px touch/focus/reduced motion and no private data; real A/B staging QA synthetic identities deleted after use.",
-      "evidence": [],
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675"
+      ],
       "unlock_weight": 1
     }
   ],
-  "baseline_evidence": "P6 94/405 partial gates; P7 staging v0.28.0 deployed; browser and actual A/B tests IN_CORSO and uncredited until PASS"
+  "baseline_evidence": "P7 v0.28.1 30/30 fixture and real browser, 17/17 PWA/offline/a11y, 16/16 real Gemini A/B staging = 63/63 PASS; 101/405 partial microgates; 0/81 fully release-approved, 7/7 3D SHA unchanged"
 }
