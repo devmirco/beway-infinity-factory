@@ -22,4 +22,4 @@ La selezione di una data NON sblocca un giorno ancora bloccato. Lo stato ufficia
 
 Il catalogo legge il percorso con una sessione personale sicura. Nessuna nota del tuo diario viene condivisa con la Biblioteca o il calendario. I media in attesa di hash e diritti non si possono riprodurre da questa schermata. La regola di sblocco successivo dipende da media autentici e da una conferma server non ancora certificata.
 
-Il capitolo sarà promosso da collaudo a **verificato staging** solo dopo il risultato della [suite browser P3](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443). I capitoli dei player arriveranno soltanto quando i file originali saranno effettivamente pubblicabili.
+Il capitolo descrive funzioni **verificate su staging** da [31/31 test Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443); non certifica la pubblicazione degli asset editoriali o lo sblocco positivo N+1. I capitoli dei player arriveranno soltanto quando i file originali saranno effettivamente pubblicabili.
