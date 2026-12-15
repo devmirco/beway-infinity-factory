@@ -40,6 +40,10 @@
 
 | P-014 | Fix reale PWA offline: cache statica con URL versionati, reload effettivo e blocco API/media private | [P6 42/42 Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) | VERIFICATO_BROWSER_P6_STAGING; **iOS/Android fisici e WCAG integrale mancanti** | [Tecnica P-014](technical/P-014-PWA-OFFLINE-QUERYFIX-STAGING.md) | [Utente P-014](user/P-014-OFFLINE-COME-FUNZIONA-STAGING.md) |
 
+| P-015 | Mappa personale di 366 tappe e 7 rami, dati di progresso solo da GET /journey | [Chromium P7 — QA in corso](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374) | IMPLEMENTATO_NON_VERIFICATO; test A/B e negativi non ancora tutti PASS | [Tecnica P-015](technical/P-015-SENTIERO-366-STAGING.md) | [Utente P-015](user/P-015-MAPPA-366-STAGING.md) |
+
+| P-016 | Navigazione rapida mobile/tastiera, 14 sezioni, ricerca non privata | [Chromium P7 — QA in corso](https://github.com/devmirco/beway-infinity-factory/actions/runs/49546744374) | IMPLEMENTATO_NON_VERIFICATO; test accessibilità in aggiornamento | [Tecnica P-016](technical/P-016-NAVIGAZIONE-RAPIDA-STAGING.md) | [Utente P-016](user/P-016-NAVIGAZIONE-RAPIDA-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
 **Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
