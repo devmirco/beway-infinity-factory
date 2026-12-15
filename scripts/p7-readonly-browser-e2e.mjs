@@ -52,7 +52,18 @@ try{
  await check('Day 366 only navigates to existing protected day route',async()=>{await b.locator('#p7-map-items [data-p7-day="366"] a').click();await b.waitForURL(/#giorno\/366$/,{timeout:14000});});
  await check('Short /journey response fails closed and clears existing map',async()=>{await b.unroute('**/366/api/v1/journey');const data=fixture();data.days.pop();await b.route('**/366/api/v1/journey',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)}));await go(b,'sentiero');await b.locator('#beway-p7-sentiero[data-mode="error"]').waitFor({timeout:22000});assert.equal(await b.locator('#beway-p7-sentiero [data-p7-day]').count(),0);});
  await check('Invalid server confirmation value fails closed',async()=>{await b.unroute('**/366/api/v1/journey');const data=fixture();data.days[0].server_confirmed='yes';await b.route('**/366/api/v1/journey',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)}));await go(b,'sentiero');await b.locator('#beway-p7-sentiero[data-mode="error"]').waitFor({timeout:22000});});
- await check('Day metadata XSS is always rendered as text, never HTML',async()=>{await b.unroute('**/366/api/v1/journey');const data=fixture();data.days[0].title='<img src=x onerror=alert(1)>';await b.route('**/366/api/v1/journey',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)}));await go(b,'sentiero');await b.locator('#beway-p7-sentiero[data-mode="authenticated"]').waitFor({timeout:18000}).catch(async()=>{const p=b.locator('#beway-p7-sentiero'),mode=await p.getAttribute('data-mode').catch(()=>'?'),body=await p.textContent().catch(()=>'?');throw Error('XSS QA state '+mode+': '+String(body).slice(0,320))});assert.equal(await b.locator('#beway-p7-sentiero img').count(),0);assert.ok((await b.locator('#beway-p7-sentiero [data-p7-day="1"]').textContent()).includes('<img src=x'));});
+ await check('Day metadata XSS is always rendered as text, never HTML',async()=>{
+  const xssPage=await desktop.newPage();xssPage.on('pageerror',e=>errors.push(String(e.message).slice(0,320)));
+  try{
+   const data=fixture();data.days[0].title='<img src=x onerror=alert(1)>';
+   await routeFixture(xssPage,data);await go(xssPage,'sentiero');
+   await xssPage.locator('#beway-p7-sentiero[data-mode="authenticated"]').waitFor({timeout:22000}).catch(async()=>{
+    const p=xssPage.locator('#beway-p7-sentiero');throw Error('Fresh XSS fixture state '+await p.getAttribute('data-mode').catch(()=>'?')+': '+String(await p.textContent().catch(()=>'?')).slice(0,280))
+   });
+   assert.equal(await xssPage.locator('#beway-p7-sentiero img').count(),0);
+   assert.ok((await xssPage.locator('#beway-p7-sentiero [data-p7-day="1"]').textContent()).includes('<img src=x'));
+  }finally{await removeFixture(xssPage);await xssPage.close();}
+ });
  await check('No P7 localStorage persistence or fetch POST',async()=>{const entries=await b.evaluate(()=>Object.entries(localStorage).filter(([k,v])=>/p7|qa-fixture/.test(k+' '+v)));assert.deepEqual(entries,[]);});
  await check('No page errors in guest/mobile, fixture/desktop and navigation palette',async()=>{assert.deepEqual(errors,[]);});
  const lock=JSON.parse(readFileSync('protection/PROTECTED_LIVE_3D.json','utf8'));
