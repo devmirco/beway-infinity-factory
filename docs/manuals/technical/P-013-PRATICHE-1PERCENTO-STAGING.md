@@ -11,6 +11,8 @@ Il file [p6-practices.mjs](../../../apps/beway366/staging/p6-practices.mjs) è u
 
 I pulsanti filtrano `Tutti`, `Agire`, `Ascoltare`, `Osservare` in memoria DOM; non si salvano né vengono trasferite preferenze. La pagina non acquisisce credenziali, non chiama API, non trasferisce note dal Diario e non attribuisce alcun completamento. Le route `#oggi` e `#laboratorio` espongono solo un collegamento di avvio.
 
+**Prima prova realmente eseguita:** [GitHub Actions P6 run 49539227230](https://github.com/devmirco/beway-infinity-factory/actions/runs/49539227230) — browser funzionale 28/28 PASS; offline 13/14 con errore del test di navigazione solo hash. Corretto il test per un vero reload offline, nuova suite in corso. **Non dichiarare tutto PASS fino alla seconda run.**
+
 ## Test e sicurezza
 
 [Suite P6 real Chromium](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml): sei route esistenti, filtri 2/2/2, zero API POST, respiro originale, nessuna memorizzazione preferenze, tastiera e schermo 375–390px, CSS focus e `prefers-reduced-motion`; suite separata per Service Worker privacy/offline. Nessun content marketing può essere interpretato come certificazione terapeutica.
