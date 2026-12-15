@@ -1,0 +1,53 @@
+name: BEWAY | P3 calendar and 70-volume browser E2E
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/p3-catalog-browser-e2e.mjs'
+      - '.github/workflows/p3-catalog-browser-e2e.yml'
+      - 'apps/beway366/staging/p3-catalog.mjs'
+      - 'apps/beway366/staging/p3-catalog.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: beway-p3-browser-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  p3-staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test P3 366-day calendar and 70-volume catalog on real staging
+        id: qa
+        continue-on-error: true
+        run: node scripts/p3-catalog-browser-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beway-p3-catalog-${{ github.run_id }}
+          path: reports/p3-catalog-e2e.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Raise deduplicated P3 regression issue
+        if: steps.qa.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='BEWAY P3 catalog and calendar browser E2E regression'
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "Real Cloudflare P3 staging browser QA has failed. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Synthetic accounts only; production and 3D untouched."
+          fi
+      - name: Preserve P3 failure status
+        if: steps.qa.outcome == 'failure'
+        run: exit 1
