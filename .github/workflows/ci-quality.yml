@@ -30,6 +30,8 @@ jobs:
           node --check scripts/p1-ui-browser-e2e.mjs
           node --check apps/beway366/staging/p2-native.mjs
           node --check scripts/p2-native-browser-e2e.mjs
+          node --check apps/beway366/staging/p3-catalog.mjs
+          node --check scripts/p3-catalog-browser-e2e.mjs
           node --check scripts/check-roadmap-progress.mjs
       - name: Verify blocked release gates (negative tests)
         run: node --test scripts/test-release-gates.mjs
@@ -37,6 +39,8 @@ jobs:
         run: sha256sum -c apps/beway366/staging/SHA256SUMS_P1_V022.txt
       - name: Lock P2 native-route frontend byte integrity
         run: sha256sum -c apps/beway366/staging/SHA256SUMS_P2_V023.txt
+      - name: Lock P3 366-day catalog source integrity
+        run: sha256sum -c apps/beway366/staging/SHA256SUMS_P3_V024.txt
       - name: Validate atomic roadmap percentages and status integrity
         run: node scripts/check-roadmap-progress.mjs
       - name: Validate living manual pillar pairs
