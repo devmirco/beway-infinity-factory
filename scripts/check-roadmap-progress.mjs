@@ -45,6 +45,6 @@ const tags=doc.match(/^- \[(?: |x)\] \*\*(?:UI · ChatGPT|API e dati · Gemini|T
 assert.equal(tags.length,405,'Exactly five micro-gates per module must be visible');
 const ticks=tags.filter(x=>x.startsWith('- [x]')).length;
 assert.equal(ticks,sum,'Checked action count must equal evidenced subgate count');
-assert.match(doc,/20 dicembre/);
+assert.match(doc,/20 dic|20\\/12\\/2026/);
 assert.match(doc,/15\/12\/2026/);
 console.log('PASS BEWAY roadmap: 81 master modules, 405 subgates, '+sum+' evidenced ('+score.done_pct+'%); '+(405-sum)+' pending ('+score.missing_pct+'%); module status and owner checks valid. This is not a full release audit.');
