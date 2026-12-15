@@ -13,7 +13,7 @@ permissions:
   contents: read
 concurrency:
   group: beway-p7-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   source:
     name: 7 immutable assets and syntax lock
