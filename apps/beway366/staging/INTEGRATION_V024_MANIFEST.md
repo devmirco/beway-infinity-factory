@@ -10,6 +10,6 @@
 
 **Privacy:** P3 calls only `GET /me` and `GET /journey` with HttpOnly cookie, no-store, same-origin. Guest gets login card, malformed payload fails closed, no user data in localStorage. Existing P2 journal remains separate. No server write, no new DB tables, no PayPal live.
 
-**Hashes and tests:** `SHA256SUMS_P3_V024.txt` records SHA256 for `p3-catalog.mjs`, `p3-catalog.css` and `p3-catalog-browser-e2e.mjs`. [GitHub Actions P3 Chromium](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443), tests of 366, 70, 7, 13 months, mobile/desktop users, fail-closed, 7 SHA-256 protected assets. Do not mark the P3 browser suite PASS before the run concludes.
+**Hashes and tests:** `SHA256SUMS_P3_V024.txt` records SHA256 for `p3-catalog.mjs`, `p3-catalog.css` and `p3-catalog-browser-e2e.mjs`. [GitHub Actions P3 Chromium](https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443), tests of 366, 70, 7, 13 months, mobile/desktop users, fail-closed, 7 SHA-256 protected assets. **31/31 PASS** on 15/12/2026. Two synthetic test accounts were removed from staging D1 after the test, with zero remaining. No production modification.
 
 **Blocking:** 15 canonical mismatches; original editorial media rights, hash and acquisition inventory; positive server-proof N+1, 75% quiz, provider-signed PayPal sandbox, community moderation, admin, Hostinger and final release gates.
