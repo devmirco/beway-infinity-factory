@@ -34,9 +34,11 @@
 
 | P-011 | PWA mobile, offline pubblico, focus e privacy CacheStorage | [Chromium P5 13/13 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735) | VERIFICATO_BROWSER_P5_STAGING; **device fisici/WCAG integrale da completare** | [Tecnica P-011](technical/P-011-PWA-A11Y-STAGING.md) | [Utente P-011](user/P-011-PWA-A11Y-STAGING.md) |
 
-| P-012 | Onboarding pubblico in quattro passaggi con stato sessione GET /me, senza dati o consensi fittizi | [Browser P6 — QA](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml) | IMPLEMENTATO_NON_VERIFICATO finché E2E e accessibilità non sono PASS | [Tecnica P-012](technical/P-012-ONBOARDING-STAGING.md) | [Utente P-012](user/P-012-GUIDA-INIZIALE-STAGING.md) |
+| P-012 | Onboarding pubblico in quattro passaggi con stato sessione GET /me, senza dati o consensi fittizi | [P6 42/42 Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) | VERIFICATO_BROWSER_P6_STAGING; **registrazione, consenso e preferenze server non completati** | [Tecnica P-012](technical/P-012-ONBOARDING-STAGING.md) | [Utente P-012](user/P-012-GUIDA-INIZIALE-STAGING.md) |
 
-| P-013 | Hub Pratiche 1% con sei strumenti realmente presenti e filtri senza persistenza | [Browser P6 — QA](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml) | IMPLEMENTATO_NON_VERIFICATO finché E2E e privacy non sono PASS | [Tecnica P-013](technical/P-013-PRATICHE-1PERCENTO-STAGING.md) | [Utente P-013](user/P-013-PRATICHE-1PERCENTO-STAGING.md) |
+| P-013 | Hub Pratiche 1% con sei strumenti realmente presenti e filtri senza persistenza | [P6 42/42 Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) | VERIFICATO_BROWSER_P6_STAGING; **CRUD e sync fra device non completati** | [Tecnica P-013](technical/P-013-PRATICHE-1PERCENTO-STAGING.md) | [Utente P-013](user/P-013-PRATICHE-1PERCENTO-STAGING.md) |
+
+| P-014 | Fix reale PWA offline: cache statica con URL versionati, reload effettivo e blocco API/media private | [P6 42/42 Chromium PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) | VERIFICATO_BROWSER_P6_STAGING; **iOS/Android fisici e WCAG integrale mancanti** | [Tecnica P-014](technical/P-014-PWA-OFFLINE-QUERYFIX-STAGING.md) | [Utente P-014](user/P-014-OFFLINE-COME-FUNZIONA-STAGING.md) |
 
 ## Bloccati: non documentare come disponibili
 
