@@ -12,6 +12,8 @@ La sola API usata è `GET /366/api/v1/me`, same-origin con cookie HttpOnly, Acce
 
 Testo di guida statico, collegamenti a route realmente presenti, nessuna preferenza inviata al server. Navigazione tramite pulsanti di 44px o più, progressbar `aria-valuenow` 1–4, `role=status` per l'esito sessione, focus visibile, layout smartphone e riduzione delle animazioni. La navigazione per hash non cambia lo stato Journey, XP, media o 366 giorni. Gli asset 3D sono byte-identici.
 
+**Prima prova realmente eseguita:** [GitHub Actions P6 run 49539227230](https://github.com/devmirco/beway-infinity-factory/actions/runs/49539227230) — browser funzionale 28/28 PASS; offline 13/14 con errore del test di navigazione solo hash. Corretto il test per un vero reload offline, nuova suite in corso. **Non dichiarare tutto PASS fino alla seconda run.**
+
 ## Test e accettazione
 
 [Browser P6](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml): accesso ospite reale, quattro passi, regressione link, invalid response fail-closed, branch con utente simulato e *esplicitamente dichiarato fixture*, desktop/mobile, zero storage personale. Test autenticato basato su fixture **non** significa che il flusso di registrazione e consenso backend sia verificato.
