@@ -18,7 +18,7 @@ const a=await ca.newPage(),b=await cb.newPage();
 const errorsA=[],errorsB=[];
 a.on('pageerror',e=>errorsA.push(String(e.message).slice(0,200)));
 b.on('pageerror',e=>errorsB.push(String(e.message).slice(0,200)));
-async function go(page,hash){const r=await page.goto(origin+'/366/#'+hash,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(r.status(),200);}
+async function go(page,hash){const r=await page.goto(origin+'/366/#'+hash,{waitUntil:'domcontentloaded',timeout:45000});if(r)assert.equal(r.status(),200);else assert.equal(new URL(page.url()).hash,'#'+hash);await page.locator('#app[data-route="'+hash.split('/')[0]+'"]').waitFor({timeout:25000});}
 async function native(page,mode){await page.locator('#beway-native-server-p2').waitFor({timeout:30000});await page.locator('#beway-native-server-p2[data-mode="'+mode+'"]').waitFor({timeout:25000});}
 async function register(page,email,name){
  await go(page,'accesso');
@@ -50,7 +50,8 @@ try {
  });
  await check('OGGI navigates to GIORNO with original native page intact',async()=>{
   await a.locator('#beway-native-server-p2 a[href="#giorno/1"]').click();
-  await native(a,'authenticated');
+  await a.locator('#app[data-route="giorno"]').waitFor({timeout:25000});
+  await a.locator('#beway-native-server-p2[data-route="giorno"][data-mode="authenticated"]').waitFor({timeout:25000});
   assert.equal(new URL(a.url()).hash,'#giorno/1');
   const panel=a.locator('#beway-native-server-p2');
   assert.ok((await panel.textContent()).includes('Giorno'));
