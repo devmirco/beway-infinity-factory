@@ -35,6 +35,12 @@ jobs:
           node --check apps/beway366/staging/p4-laboratory.mjs
           node --check apps/beway366/staging/p4-commercial.mjs
           node --check scripts/p4-multitask-browser-e2e.mjs
+          node --check scripts/fastlane-plan.mjs
+          node --check scripts/test-fastlane-plan.mjs
+          node --check apps/beway366/staging/p5-academy.mjs
+          node --check apps/beway366/staging/p5-branco.mjs
+          node --check scripts/p5-academy-branco-browser-e2e.mjs
+          node --check scripts/p5-pwa-a11y-browser-e2e.mjs
           node --check scripts/check-roadmap-progress.mjs
       - name: Verify blocked release gates (negative tests)
         run: node --test scripts/test-release-gates.mjs
@@ -46,6 +52,12 @@ jobs:
         run: sha256sum -c apps/beway366/staging/SHA256SUMS_P3_V024.txt
       - name: Lock P4 multitask frontend source integrity
         run: sha256sum -c apps/beway366/staging/SHA256SUMS_P4_V025.txt
+      - name: Lock P5 independent Academy, Branco and A11y source integrity
+        run: sha256sum -c apps/beway366/staging/SHA256SUMS_P5_V026.txt
+      - name: Validate FAST-LANE dependency graph and nine negative safeguards
+        run: |
+          node --test scripts/test-fastlane-plan.mjs
+          node scripts/fastlane-plan.mjs --check
       - name: Validate atomic roadmap percentages and status integrity
         run: node scripts/check-roadmap-progress.mjs
       - name: Validate living manual pillar pairs
