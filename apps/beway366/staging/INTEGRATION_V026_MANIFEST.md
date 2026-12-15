@@ -15,9 +15,9 @@
 ### Source of truth, SHA-256 and tests
 
 - [Source SHA-256 manifest](SHA256SUMS_P5_V026.txt): contains the 3 new assets and 2 independent E2E scripts.
-- [Academy/Branco browser E2E run](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318) — in progress at manifest creation; do not mark PASS until completed.
-- [PWA accessibility browser E2E run](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735) — in progress at manifest creation; do not mark PASS until completed.
-- [Master progress / 405 sub-gates](../../docs/roadmap/BEWAY366_PROGRESS_V001.json): baseline 77/405 = 19.0% BEFORE P5 QA. Do not count untested features.
+- [Academy/Branco browser E2E run](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318) — **32/32 PASS** in real Chromium mobile and desktop with synthetic A/B users; two accounts were deleted from staging D1, zero residuals.
+- [PWA accessibility browser E2E run](https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735) — **13/13 PASS**, read-only offline/cache/privacy/accessibility tests.
+- [Master progress / 405 sub-gates](../../docs/roadmap/BEWAY366_PROGRESS_V001.json): updated 87/405 = 21.5% documented partial evidence AFTER P5 QA (not completion). Do not count untested features.
 
 ### Release blockers
 
