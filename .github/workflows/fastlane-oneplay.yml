@@ -60,6 +60,7 @@ jobs:
           path: |
             reports/fastlane-execution.json
             reports/fastlane-execution.md
+            reports/fastlane-gemini-handoff-DRAFT.md
           retention-days: 14
           if-no-files-found: error
   browser:
