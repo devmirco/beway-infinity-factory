@@ -1,0 +1,79 @@
+/* BEWAY 366 P7 — BOTANICAL RAINBOW NEON LUXURY ATELIER.
+ * Isolated progress route and compact global navigation; no change to 3D scene.
+ */
+.p7-root,.p7-entry{box-sizing:border-box;display:block;color:#f8f2e7;font:inherit;line-height:1.55;max-width:100%;isolation:isolate}
+.p7-root *,.p7-entry *,.p7-command-dialog *{box-sizing:border-box}
+.p7-root{margin:12px 0 24px}
+.p7-root .p7-shell{border-radius:20px;border:1px solid #d4af3780;background:radial-gradient(ellipse at 90% 0,#651fff22,transparent 58%),linear-gradient(145deg,#191428,#0b0e18 65%,#211808);box-shadow:0 12px 35px #0008;padding:clamp(15px,3vw,26px);max-width:100%;min-width:0}
+.p7-root .p7-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px}
+.p7-root .p7-head>div{flex:1;min-width:0}
+.p7-root .p7-overline,.p7-entry .p7-overline{display:block;color:#ffdd85;font-size:.73rem;letter-spacing:.11em;font-weight:800;text-transform:uppercase}
+.p7-root h2{color:#fff3d4;font-size:clamp(1.38rem,4vw,2.1rem);line-height:1.2;margin:5px 0 8px}
+.p7-root h3{color:#ffe0a6;font-size:clamp(1.12rem,3vw,1.42rem);margin:7px 0 12px}
+.p7-root h4{color:#fff2dc;font-size:1.02rem;line-height:1.35;margin:5px 0 9px;overflow-wrap:anywhere}
+.p7-root p,.p7-entry p{color:#dcd8df;font-size:clamp(.94rem,2.5vw,1rem);line-height:1.55;margin:7px 0;overflow-wrap:anywhere}
+.p7-root .p7-stage{font-size:.76rem;white-space:nowrap;color:#ffe9a4;border:1px solid #d4af3770;padding:7px 11px;border-radius:20px}
+.p7-root .p7-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.p7-root .p7-button,.p7-entry .p7-button,.p7-command-dialog .p7-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 13px;border-radius:10px;border:1px solid #d4af3790;background:#252336;color:#fff4d8;text-decoration:none;font:inherit;font-weight:670;line-height:1.25;cursor:pointer;font-size:.9rem}
+.p7-root .p7-primary,.p7-entry .p7-primary,.p7-command-dialog .p7-primary{background:linear-gradient(115deg,#ffe493,#d4af37);color:#17130a;border-color:#ffe493}
+.p7-root .p7-button:disabled{opacity:.45;cursor:not-allowed}
+.p7-root .p7-warning{border:1px solid #ffea0066;background:#ffea0010;padding:12px 14px;border-radius:12px;margin:12px 0}
+.p7-root .p7-warning strong{color:#ffebac}
+.p7-root .p7-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0 10px}
+.p7-root .p7-metric{background:#ffffff09;border:1px solid #fff3d62c;border-radius:12px;padding:14px;min-width:0}
+.p7-root .p7-metric span{display:block;font-size:.83rem;color:#cfc8d0}
+.p7-root .p7-metric strong{display:block;margin:4px 0;color:#ffe6a3;font-size:clamp(1.13rem,3vw,1.5rem);font-variant-numeric:tabular-nums}
+.p7-root .p7-overall-track{height:9px;border-radius:100px;overflow:hidden;background:#474254;margin:8px 0 25px}
+.p7-root .p7-overall-fill{display:block;height:100%;background:linear-gradient(90deg,#ff1744,#ffea00,#00e676,#2979ff,#d500f9);border-radius:100px}
+.p7-root .p7-controls{padding:10px 0}
+.p7-root .p7-branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.p7-root .p7-branch{min-height:48px;display:flex;align-items:center;justify-content:center;min-width:0;gap:6px;border-radius:11px;border:1px solid var(--p7-accent,#d4af37);background:#ffffff07;color:#fff4e4;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;overflow-wrap:anywhere;padding:8px 6px}
+.p7-root .p7-branch.is-active{background:var(--p7-accent,#d4af37);color:#0d0a12}
+.p7-root .p7-tools{display:flex;flex-wrap:wrap;gap:13px;align-items:end;margin:16px 0}
+.p7-root .p7-select-label,.p7-root .p7-jump label{display:block;color:#f5e1b5;font-size:.86rem;font-weight:700}
+.p7-root .p7-select,.p7-root .p7-jump input{display:block;margin-top:6px;min-height:44px;background:#1a2030;color:#fff;border:1px solid #b5a7a5;border-radius:10px;padding:9px 10px;font:inherit;max-width:100%}
+.p7-root .p7-select-label{flex:1;min-width:180px}
+.p7-root .p7-select{width:100%}
+.p7-root .p7-jump{display:flex;gap:8px;align-items:end;flex:1;min-width:190px}
+.p7-root .p7-jump input{width:112px}
+.p7-root .p7-result-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#ffe2aa;font-size:.86rem;font-weight:700;margin:14px 0}
+.p7-root .p7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.p7-root .p7-day{border:1px solid #e6dec22b;border-left:4px solid var(--p7-accent,#d4af37);border-radius:11px;padding:14px;background:#181b28;min-width:0}
+.p7-root .p7-day-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.p7-root .p7-day-no{font-size:.8rem;color:var(--p7-accent);font-weight:800;letter-spacing:.06em}
+.p7-root .p7-day-state{font-size:.77rem;color:#e8e1e4}
+.p7-root .p7-day p{font-size:.84rem;color:#c9c4d2}
+.p7-root .p7-extra{display:block;font-size:.74rem;letter-spacing:.06em;color:#ffea7f;font-weight:750;margin:8px 0}
+.p7-root .p7-day-warning{font-size:.78rem;color:#e2cbc0;display:block;margin:8px 0}
+.p7-root .p7-day-link{display:inline-flex;min-height:44px;align-items:center;color:#fff0a6;text-underline-offset:3px;font-size:.9rem}
+.p7-root .p7-pager{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:15px 0}
+.p7-root .p7-foot,.p7-root .p7-empty{font-size:.83rem;color:#c9c0ca}
+.p7-entry{border:1px solid #d4af377a;border-left:4px solid #00e676;border-radius:13px;background:linear-gradient(110deg,#161725,#241707);padding:15px;margin:15px 0}
+.p7-entry .p7-button{margin-top:7px}
+/* Command palette: only a compact control in header, no obstructive floating overlay. */
+.p7-command-trigger{height:38px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:12px;border:1px solid #d4af377b;background:#141420;color:#fff2cc;cursor:pointer;font:inherit;font-size:.8rem;font-weight:800;letter-spacing:.035em}
+.p7-command-icon{font-size:1.45rem;line-height:1}
+.p7-command-dialog{position:fixed;inset:0;margin:auto;max-height:min(89dvh,800px);width:min(92vw,600px);padding:0;border:1px solid #d4af37a8;border-radius:18px;color:#f6f0e5;background:#0d101c;box-shadow:0 25px 90px #000d;overflow:auto;overscroll-behavior:contain}
+.p7-command-dialog::backdrop{background:#020309de;backdrop-filter:blur(4px)}
+.p7-command-shell{padding:clamp(14px,3vw,25px)}
+.p7-command-head{display:flex;gap:10px;justify-content:space-between;align-items:start}
+.p7-command-kicker{display:block;color:#ffdd85;font-size:.73rem;letter-spacing:.1em;font-weight:780}
+.p7-command-dialog h2{font-size:clamp(1.22rem,4vw,1.65rem);color:#fff0bb;margin:6px 0 13px}
+.p7-command-close{min-height:44px;border:1px solid #d4af37b8;border-radius:10px;background:#272030;color:#fff;font:inherit;padding:9px;cursor:pointer}
+.p7-command-label{display:block;color:#e2d9be;font-weight:700;font-size:.86rem;margin:14px 0 7px}
+.p7-command-input{min-height:49px;display:block;width:100%;color:#fff;font:inherit;font-size:1rem;background:#1e2735;border:1px solid #b7abae;border-radius:12px;padding:10px 13px}
+.p7-command-input::placeholder{color:#bebcc4}
+.p7-command-status{font-size:.82rem;color:#e8d18f;margin:10px 0}
+.p7-command-results{display:grid;gap:6px;max-height:min(36dvh,320px);overflow-y:auto;overscroll-behavior:contain}
+.p7-command-item{min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;border:1px solid #ffffff25;border-radius:10px;padding:10px 12px;background:#ffffff08}
+.p7-command-item strong{color:#ffecb8;font-size:.9rem}
+.p7-command-item span{color:#ddd5dc;font-size:.81rem}
+.p7-command-empty{font-size:.87rem;color:#ddd5dc}
+.p7-command-jump{border-top:1px solid #ffffff2c;margin-top:15px;padding-top:15px;display:flex;flex-wrap:wrap;align-items:end;gap:9px}
+.p7-command-jump label{font-size:.87rem;color:#e8d49c}
+.p7-command-jump input{display:block;min-height:44px;margin-top:6px;max-width:125px;background:#1f2936;border:1px solid #b7acb4;border-radius:10px;color:#fff;padding:9px;font:inherit}
+.p7-command-foot{font-size:.8rem;line-height:1.5;color:#c8c0c9;margin:15px 0 0}
+.p7-root :is(a,button,input,select):focus-visible,.p7-entry a:focus-visible,.p7-command-trigger:focus-visible,.p7-command-dialog :is(a,button,input):focus-visible{outline:3px solid #00e676;outline-offset:3px}
+@media(max-width:720px){.p7-root .p7-grid{grid-template-columns:1fr}.p7-root .p7-metrics{grid-template-columns:1fr 1fr}.p7-root .p7-branches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.p7-root .p7-metrics{grid-template-columns:1fr}.p7-root .p7-shell{border-radius:13px}.p7-root .p7-jump{flex-wrap:wrap}.p7-command-trigger{width:39px;height:39px;padding:0;justify-content:center}.p7-command-trigger-text{display:none}.p7-command-dialog{width:96vw;max-height:92dvh}}
+@media(prefers-reduced-motion:reduce){.p7-root *,.p7-entry *,.p7-command-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
