@@ -1,14 +1,12 @@
 name: BEWAY | P5 Academy/Branco browser E2E
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/p5-academy-branco-browser-e2e.mjs'
-      - '.github/workflows/p5-academy-branco-browser-e2e.yml'
-      - 'apps/beway366/staging/p5-academy.mjs'
-      - 'apps/beway366/staging/p5-branco.mjs'
-      - 'apps/beway366/staging/p5-panels.css'
   workflow_dispatch:
+    inputs:
+      confirm_synthetic_accounts:
+        description: 'I authorize two synthetic @example.test staging accounts and post-test manual cleanup'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
   issues: write
@@ -17,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   staging-browser:
+    if: ${{ inputs.confirm_synthetic_accounts }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
