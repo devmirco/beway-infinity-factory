@@ -1,6 +1,6 @@
 # P-013 — Hub Pratiche 1%: riuso degli strumenti esistenti
 
-**Owner:** ChatGPT frontend/integration. **Build:** [Pratiche P6 staging](https://beway366-pwa-p6-v027-staging.crabbyeco.workers.dev/366/#pratiche). **Stato:** IMPLEMENTATO_NON_VERIFICATO fino ai test Chromium P6. Non produzione.
+**Owner:** ChatGPT frontend/integration. **Build:** [Pratiche P6 staging](https://beway366-pwa-p6-v027-staging.crabbyeco.workers.dev/366/#pratiche). **Stato:** VERIFICATO_BROWSER_P6_STAGING, **42/42 Chromium PASS** (28 funzionali + 14 offline/accessibilità), non produzione. Non produzione.
 
 ## Architettura e origine delle funzioni
 
@@ -11,11 +11,11 @@ Il file [p6-practices.mjs](../../../apps/beway366/staging/p6-practices.mjs) è u
 
 I pulsanti filtrano `Tutti`, `Agire`, `Ascoltare`, `Osservare` in memoria DOM; non si salvano né vengono trasferite preferenze. La pagina non acquisisce credenziali, non chiama API, non trasferisce note dal Diario e non attribuisce alcun completamento. Le route `#oggi` e `#laboratorio` espongono solo un collegamento di avvio.
 
-**Prima prova realmente eseguita:** [GitHub Actions P6 run 49539227230](https://github.com/devmirco/beway-infinity-factory/actions/runs/49539227230) — browser funzionale 28/28 PASS; offline 13/14 con errore del test di navigazione solo hash. Corretto il test per un vero reload offline, nuova suite in corso. **Non dichiarare tutto PASS fino alla seconda run.**
+**Prima prova realmente eseguita:** [GitHub Actions P6 run 49539227230](https://github.com/devmirco/beway-infinity-factory/actions/runs/49539227230) — browser funzionale 28/28 PASS; offline 13/14 con errore del test di navigazione solo hash. Corretto il test per un vero reload offline; la [suite finale 49540182838](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838) è **42/42 PASS**, inclusi filtri Pratiche e sette SHA del 3D. Patch offline descritta in P-014.
 
 ## Test e sicurezza
 
-[Suite P6 real Chromium](https://github.com/devmirco/beway-infinity-factory/actions/workflows/p6-fastlane-e2e.yml): sei route esistenti, filtri 2/2/2, zero API POST, respiro originale, nessuna memorizzazione preferenze, tastiera e schermo 375–390px, CSS focus e `prefers-reduced-motion`; suite separata per Service Worker privacy/offline. Nessun content marketing può essere interpretato come certificazione terapeutica.
+[Suite P6 real Chromium 42/42 PASS](https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838): sei route esistenti, filtri 2/2/2, zero API POST, respiro originale, nessuna memorizzazione preferenze, tastiera e schermo 375–390px, CSS focus e `prefers-reduced-motion`; suite separata per Service Worker privacy/offline. Nessun content marketing può essere interpretato come certificazione terapeutica.
 
 ## Limiti e blocchi
 
