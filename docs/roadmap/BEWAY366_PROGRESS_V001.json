@@ -1,0 +1,1651 @@
+{
+  "schema": "beway366-progress-v1",
+  "recorded_local": "2026-12-15 10:16 Europe/Rome",
+  "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
+  "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
+  "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
+  "gate_names": [
+    "ui",
+    "api",
+    "e2e",
+    "safety",
+    "docs"
+  ],
+  "total_modules": 81,
+  "total_atomic_gates": 405,
+  "verified_atomic_gates": 50,
+  "missing_atomic_gates": 355,
+  "done_pct": 12.3,
+  "missing_pct": 87.7,
+  "module_status_counts": {
+    "IN_CORSO": 13,
+    "DA_FARE": 46,
+    "BLOCCATO": 22
+  },
+  "full_production_modules_verified": 0,
+  "release_gate": "BLOCCATO",
+  "staging_frontend": "https://beway366-pwa-p1-v022-staging.crabbyeco.workers.dev/366/#accesso",
+  "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
+  "modules": [
+    {
+      "id": 1,
+      "title": "Splash e avvio",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 2,
+      "blocker": null
+    },
+    {
+      "id": 2,
+      "title": "onboarding",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 3,
+      "title": "obiettivi e preferenze iniziali",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 4,
+      "title": "Oggi",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 5,
+      "title": "percorso 366",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 5,
+      "blocker": "N+1 positivo non collaudato, 15 mapping canonici e media pending_hash"
+    },
+    {
+      "id": 6,
+      "title": "calendario",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 7,
+      "title": "albero 3D",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": null,
+        "e2e": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/blob/main/protection/PROTECTED_LIVE_3D.json",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 3,
+      "blocker": null
+    },
+    {
+      "id": 8,
+      "title": "sette rami",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 9,
+      "title": "giorno aggiuntivo",
+      "group": "A",
+      "group_title": "Accesso e percorso",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 3,
+      "blocker": "Giorno 365→366 e contenuti IL MARE originali da collaudare"
+    },
+    {
+      "id": 10,
+      "title": "Biblioteca settanta volumi",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Inventario e diritti dei 70 volumi mancanti"
+    },
+    {
+      "id": 11,
+      "title": "lettore",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Documenti e lettori autorizzati senza condivisione privata"
+    },
+    {
+      "id": 12,
+      "title": "audio",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Audio pubblicabili e ricevute server di fruizione"
+    },
+    {
+      "id": 13,
+      "title": "video",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Video pubblicabili e media progress anti-spoof lato server"
+    },
+    {
+      "id": 14,
+      "title": "infografiche",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "280 infografiche attese da inventariare e verificare"
+    },
+    {
+      "id": 15,
+      "title": "slide",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "70 presentazioni attese, diritti e MIME da verificare"
+    },
+    {
+      "id": 16,
+      "title": "mappe mentali",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "70 mindmap attese, diritti e alternativa accessibile"
+    },
+    {
+      "id": 17,
+      "title": "ricerca catalogo",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 18,
+      "title": "preferiti, segnalibri e annotazioni",
+      "group": "B",
+      "group_title": "Biblioteca e media",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 19,
+      "title": "Diario",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 5,
+      "blocker": null
+    },
+    {
+      "id": 20,
+      "title": "sette workbook",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Sette workbook originali da acquisire/verificare"
+    },
+    {
+      "id": 21,
+      "title": "ruota della vita con otto aree e valori 0–10",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": null,
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 4,
+      "blocker": null
+    },
+    {
+      "id": 22,
+      "title": "piramide di Maslow con cinque livelli e valori 0–10",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": null,
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 4,
+      "blocker": null
+    },
+    {
+      "id": 23,
+      "title": "emozioni",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 24,
+      "title": "relazioni",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 25,
+      "title": "abitudini",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 26,
+      "title": "obiettivi e microazioni 1%",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 27,
+      "title": "respiro guidato",
+      "group": "C",
+      "group_title": "Laboratorio personale",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 28,
+      "title": "Apprendimento quotidiano",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 29,
+      "title": "esercizi",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 30,
+      "title": "flashcard",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 31,
+      "title": "ripassi",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 32,
+      "title": "quiz di volume",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Banca quiz per i 70 volumi e relative risposte verificata"
+    },
+    {
+      "id": 33,
+      "title": "quiz di ramo",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Sette quiz di ramo e rispettive fonti"
+    },
+    {
+      "id": 34,
+      "title": "soglia di superamento 75%",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 35,
+      "title": "quiz finale",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Quiz finale e progressi prerequisiti dal server"
+    },
+    {
+      "id": 36,
+      "title": "riepilogo o attestazione di completamento senza qualifiche professionali inventate",
+      "group": "D",
+      "group_title": "Academy",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 37,
+      "title": "Progressi",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 2,
+      "blocker": null
+    },
+    {
+      "id": 38,
+      "title": "XP",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "XP positivo deve derivare da completamento reale con receipt"
+    },
+    {
+      "id": 39,
+      "title": "badge",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 40,
+      "title": "traguardi",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 41,
+      "title": "missioni quotidiane",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 42,
+      "title": "proposte settimanali",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 43,
+      "title": "crescita dell'albero",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Feedback 3D vincolato a XP server e progressi veri"
+    },
+    {
+      "id": 44,
+      "title": "riconoscimenti simbolici",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 45,
+      "title": "riepilogo del percorso",
+      "group": "E",
+      "group_title": "Avanzamento",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 46,
+      "title": "Comunità tra pari",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 47,
+      "title": "cerchi",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 48,
+      "title": "discussioni moderate",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 49,
+      "title": "condivisione volontaria",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 50,
+      "title": "gruppi",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 51,
+      "title": "calendario incontri",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 52,
+      "title": "iniziative ecologico-sociali",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 53,
+      "title": "collaborazione",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 54,
+      "title": "segnalazioni e moderazione",
+      "group": "F",
+      "group_title": "Branco e comunità",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 55,
+      "title": "Assistente con fonti",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 56,
+      "title": "ricerca semantica",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 57,
+      "title": "suggerimenti contestuali",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 58,
+      "title": "sintesi dichiarate",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 59,
+      "title": "collegamenti tra volumi",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 60,
+      "title": "esercizi integrativi distinguibili dagli originali",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 61,
+      "title": "tutor di ripasso",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 62,
+      "title": "navigazione vocale dove supportata",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 63,
+      "title": "preferenze e disattivazione delle raccomandazioni",
+      "group": "G",
+      "group_title": "Assistenza e conoscenza",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 64,
+      "title": "Autenticazione",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 5,
+      "blocker": null
+    },
+    {
+      "id": 65,
+      "title": "profilo",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 3,
+      "blocker": null
+    },
+    {
+      "id": 66,
+      "title": "presentazione dell'offerta unica",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 3,
+      "blocker": null
+    },
+    {
+      "id": 67,
+      "title": "periodicità mensile 36 € ricorrenti",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 2,
+      "blocker": null
+    },
+    {
+      "id": 68,
+      "title": "periodicità annuale 366 € ricorrenti",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 2,
+      "blocker": null
+    },
+    {
+      "id": 69,
+      "title": "checkout",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Flusso PayPal Subscriptions sandbox completo non collaudato"
+    },
+    {
+      "id": 70,
+      "title": "transazioni e rinnovi",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Webhook PayPal firmato con evento reale e riconciliazione non collaudati"
+    },
+    {
+      "id": 71,
+      "title": "gestione abbonamento e assistenza",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Cancellazione e stato di accesso residuo PayPal non collaudati"
+    },
+    {
+      "id": 72,
+      "title": "amministrazione commerciale",
+      "group": "H",
+      "group_title": "Account e abbonamenti",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 73,
+      "title": "Superadmin",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 74,
+      "title": "CMS per metadati e contenuti autorizzati",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "CMS solo su asset derivati con diritti approvati"
+    },
+    {
+      "id": 75,
+      "title": "importazione e sincronizzazione Drive",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Import Drive/NotebookLM e manifest originali da validare"
+    },
+    {
+      "id": 76,
+      "title": "integrità e hash",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Integrità editoriale 70 volumi e diritti non dimostrati, solo 3D hash test"
+    },
+    {
+      "id": 77,
+      "title": "ruoli e permessi",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 78,
+      "title": "analytics reali",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P1",
+      "status": "DA_FARE",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": null
+    },
+    {
+      "id": 79,
+      "title": "privacy e consensi",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
+      },
+      "confirmed_atomic_gates": 5,
+      "blocker": null
+    },
+    {
+      "id": 80,
+      "title": "backup, esportazione e ripristino",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "BLOCCATO",
+      "evidence": {
+        "ui": null,
+        "api": null,
+        "e2e": null,
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 0,
+      "blocker": "Hostinger runtime, migrazioni e restore indipendente non collaudati"
+    },
+    {
+      "id": 81,
+      "title": "monitoraggio e sicurezza",
+      "group": "I",
+      "group_title": "Amministrazione e operazioni",
+      "owner_frontend": "ChatGPT",
+      "owner_backend": "Gemini",
+      "owner_integration": "ChatGPT",
+      "priority": "P0",
+      "status": "IN_CORSO",
+      "evidence": {
+        "ui": null,
+        "api": "https://beway-infinity-factory-oneplay.crabbyeco.workers.dev/",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
+        "safety": null,
+        "docs": null
+      },
+      "confirmed_atomic_gates": 2,
+      "blocker": null
+    }
+  ]
+}
