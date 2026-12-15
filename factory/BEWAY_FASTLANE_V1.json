@@ -1,0 +1,455 @@
+{
+  "schema": "beway.fastlane/1.0",
+  "revision": "2026-12-15.1",
+  "project": "BEWAY366_INFINITY",
+  "timezone": "Europe/Rome",
+  "contract": {
+    "operative": "1.0.0",
+    "draft": "1.2.0-draft",
+    "draft_approved": false
+  },
+  "policy": {
+    "production_deploy": false,
+    "update_gates_from_ci_automatically": false,
+    "require_3d_sha_lock": true,
+    "require_synthetic_cleanup": true,
+    "require_user_consent_for_live_billing": true,
+    "preserve_originals": true,
+    "writer_one_owner": true
+  },
+  "lanes": [
+    {
+      "id": "FRONTEND",
+      "owner": "ChatGPT",
+      "max_parallel": 2,
+      "scope": [
+        "01_CHATGPT_FRONTEND",
+        "05_INTEGRATION_RELEASES"
+      ],
+      "work": "UI, PWA, 3D, client API; never edit original media or Gemini backend"
+    },
+    {
+      "id": "BACKEND",
+      "owner": "Gemini",
+      "max_parallel": 2,
+      "scope": [
+        "02_GEMINI_BACKEND_DATA",
+        "00_SHARED_CONTRACTS/owned_api"
+      ],
+      "work": "server, DB, PayPal sandbox, media provenance, authoritative schemas; handoff for frontend needs"
+    },
+    {
+      "id": "QA",
+      "owner": "ChatGPT",
+      "max_parallel": 1,
+      "scope": [
+        "05_INTEGRATION_RELEASES",
+        "03_HANDOFF_CHATGPT_TO_GEMINI"
+      ],
+      "work": "mobile/desktop E2E, SHA, security, manual pillars, staging, release gates"
+    }
+  ],
+  "definitions": {
+    "status": [
+      "DA_FARE",
+      "IN_CORSO",
+      "VERIFICATO",
+      "BLOCCATO"
+    ],
+    "priority": [
+      "P0",
+      "P1"
+    ],
+    "completion": "Only VERIFICATO with real evidence URL and defined test acceptance",
+    "flow": "select independent tasks -> work in parallel -> integrate one staging candidate -> QA matrix -> record evidence -> living manuals -> one immutable handoff"
+  },
+  "blockers": [
+    "15 day-volume source conflicts",
+    "publishable editorial media / SHA / rights",
+    "server-trusted media receipt and positive 001-to-002",
+    "server-side exact 8/5 assessment keysets",
+    "quiz content and server grading at 75%",
+    "moderated community and consent",
+    "PayPal Subscriptions signed sandbox lifecycle",
+    "complete privacy export and deletion",
+    "Hostinger full-stack verified restore and rollback"
+  ],
+  "tasks": [
+    {
+      "id": "P5-ACADEMY-INDEX",
+      "lane": "FRONTEND",
+      "modules": [
+        28
+      ],
+      "priority": "P1",
+      "status": "VERIFICATO",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "70 server-sourced volumes, 7 x 10, guest fail-closed, no imaginary quiz",
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318"
+      ],
+      "unlock_weight": 1
+    },
+    {
+      "id": "P5-BRANCO-PRIVATE",
+      "lane": "FRONTEND",
+      "modules": [
+        46,
+        49
+      ],
+      "priority": "P1",
+      "status": "VERIFICATO",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "Private voluntary draft with no publishing, no community API calls, no localStorage",
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318"
+      ],
+      "unlock_weight": 1
+    },
+    {
+      "id": "P5-PWA-A11Y",
+      "lane": "QA",
+      "modules": [
+        81
+      ],
+      "priority": "P0",
+      "status": "VERIFICATO",
+      "scope": "staging_browser_only",
+      "depends_on": [],
+      "acceptance": "13/13 Chromium PWA/offline/cache/accessibility checks, excludes physical devices and full WCAG",
+      "evidence": [
+        "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528529735"
+      ],
+      "unlock_weight": 2
+    },
+    {
+      "id": "FE-ONBOARDING",
+      "lane": "FRONTEND",
+      "modules": [
+        2,
+        3,
+        64
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "Onboarding on real server sessions, no fake progress or surprise data sharing, mobile E2E",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "FE-ACCESSIBILITY-DEPTH",
+      "lane": "QA",
+      "modules": [
+        1,
+        7,
+        81
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "Keyboard/reduced motion/contrast and offline stress, physical mobile TODO separate, preserve 7 SHA",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "FE-LAB-PERSONAL",
+      "lane": "FRONTEND",
+      "modules": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "priority": "P1",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [],
+      "acceptance": "Personal tools only with validated persistence contract; no therapeutic claims, prevent private cache",
+      "evidence": [],
+      "unlock_weight": 2
+    },
+    {
+      "id": "BE-MAPPING-15",
+      "lane": "BACKEND",
+      "modules": [
+        5,
+        9,
+        10
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [],
+      "acceptance": "15 conflicts resolved from bytes/revisions of canonical sources, proposed schema reviewed",
+      "evidence": [],
+      "unlock_weight": 6
+    },
+    {
+      "id": "BE-MEDIA-RIGHTS",
+      "lane": "BACKEND",
+      "modules": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        20,
+        76
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [],
+      "acceptance": "Verifiable original SHA, rights, actual 70x8 media slots plus global levels, authorized R2 stream",
+      "evidence": [],
+      "unlock_weight": 9
+    },
+    {
+      "id": "BE-ASSESSMENT-WHITELIST",
+      "lane": "BACKEND",
+      "modules": [
+        21,
+        22,
+        79
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [],
+      "acceptance": "Exact 8/5 server keysets, integer 0..10, 400 on extra/missing/fraction, no mutation",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "BE-DSAR",
+      "lane": "BACKEND",
+      "modules": [
+        65,
+        79,
+        80
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [],
+      "acceptance": "Full private-data inventory and server-side export/delete/retention, A/B tests",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "BE-PAYPAL-SANDBOX",
+      "lane": "BACKEND",
+      "modules": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [],
+      "acceptance": "One product, monthly/yearly recurring; provider signed webhook, renewal/cancel/reconcile, server entitlement",
+      "evidence": [],
+      "unlock_weight": 7
+    },
+    {
+      "id": "BE-COMMUNITY-API",
+      "lane": "BACKEND",
+      "modules": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        77
+      ],
+      "priority": "P1",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [],
+      "acceptance": "Consent, A/B identity segregation, moderation, reports, RBAC and audit",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "BE-QUIZ-API",
+      "lane": "BACKEND",
+      "modules": [
+        28,
+        32,
+        33,
+        34,
+        35
+      ],
+      "priority": "P1",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [
+        "BE-MEDIA-RIGHTS"
+      ],
+      "acceptance": "Approved questions and answers, server 75% threshold (74 fail/75 pass), no false badges",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "BE-SERVER-RECEIPT",
+      "lane": "BACKEND",
+      "modules": [
+        4,
+        5,
+        11,
+        38,
+        76
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [
+        "BE-MAPPING-15",
+        "BE-MEDIA-RIGHTS"
+      ],
+      "acceptance": "Genuine media fruizione verified server side, idempotent 001→002, concurrent anti-replay, no XP double credit",
+      "evidence": [],
+      "unlock_weight": 10
+    },
+    {
+      "id": "FE-MEDIA-PLAYER",
+      "lane": "FRONTEND",
+      "modules": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [
+        "BE-MEDIA-RIGHTS",
+        "BE-SERVER-RECEIPT"
+      ],
+      "acceptance": "Authorized player, HTTP Range and entitlement verified, offline private cache blocked, A/B E2E",
+      "evidence": [],
+      "unlock_weight": 5
+    },
+    {
+      "id": "FE-QUIZ-INTERACTION",
+      "lane": "FRONTEND",
+      "modules": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "priority": "P1",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [
+        "BE-QUIZ-API"
+      ],
+      "acceptance": "Real quiz answer submission, 74/75 boundaries, no local certificate",
+      "evidence": [],
+      "unlock_weight": 1
+    },
+    {
+      "id": "FE-COMMUNITY-INTERACTION",
+      "lane": "FRONTEND",
+      "modules": [
+        46,
+        49,
+        54
+      ],
+      "priority": "P1",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [
+        "BE-COMMUNITY-API"
+      ],
+      "acceptance": "Voluntary publishing, privacy A/B, reports/moderation with server rights; no invented users",
+      "evidence": [],
+      "unlock_weight": 1
+    },
+    {
+      "id": "FE-BILLING-INTERACTION",
+      "lane": "FRONTEND",
+      "modules": [
+        69,
+        70,
+        71
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "staging_only",
+      "depends_on": [
+        "BE-PAYPAL-SANDBOX"
+      ],
+      "acceptance": "Only authenticated sandbox checkout, verified entitlement, manage renewal/cancel",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "BE-HOSTINGER-RUNTIME",
+      "lane": "BACKEND",
+      "modules": [
+        74,
+        75,
+        80
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "backend_only",
+      "depends_on": [
+        "BE-MEDIA-RIGHTS",
+        "BE-PAYPAL-SANDBOX"
+      ],
+      "acceptance": "Supported runtime and DB verified with migrations, backup and restore, secrets excluded",
+      "evidence": [],
+      "unlock_weight": 3
+    },
+    {
+      "id": "QA-RELEASE-GATE",
+      "lane": "QA",
+      "modules": [
+        76,
+        77,
+        79,
+        80,
+        81
+      ],
+      "priority": "P0",
+      "status": "DA_FARE",
+      "scope": "full_release",
+      "depends_on": [
+        "BE-SERVER-RECEIPT",
+        "BE-PAYPAL-SANDBOX",
+        "BE-ASSESSMENT-WHITELIST",
+        "BE-DSAR",
+        "BE-HOSTINGER-RUNTIME",
+        "FE-MEDIA-PLAYER",
+        "FE-QUIZ-INTERACTION",
+        "FE-COMMUNITY-INTERACTION",
+        "FE-BILLING-INTERACTION"
+      ],
+      "acceptance": "All critical E2E/3D/media/security/billing/Hostinger and rollback plus PWA real device PASS, manuals full",
+      "evidence": [],
+      "unlock_weight": 1
+    }
+  ]
+}
