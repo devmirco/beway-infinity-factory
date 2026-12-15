@@ -16,9 +16,11 @@
 | P-001 | Navigazione visiva pubblica delle 366 tappe, titolo BEWAY366, fallback accessibile | [Chromium E2E: 22/22](https://github.com/devmirco/beway-infinity-factory/actions/runs/49494761850) | VERIFICATO_BROWSER_UI, **non** backend | [Tecnica P-001](technical/P-001-PERCORSO-366.md) | [Utente P-001](user/P-001-PERCORSO-366.md) |
 | P-002 | Byte e impronte degli asset 3D approvati | [SHA-256 pubblicati](../../protection/PROTECTED_LIVE_3D.json), Cloudflare Factory run 54: 7/7 | VERIFICATO_INTEGRITA_ASSET, **non** collaudo WebGL fisico | [Tecnica P-001](technical/P-001-PERCORSO-366.md) | [Utente P-001](user/P-001-PERCORSO-366.md) |
 
+| P-003 | Backend Cloudflare v0.9.0, sessione con cookie e proxy PWA staging | [E2E backend 16/16](https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047), [proxy 17/17](https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609) | VERIFICATO_API_STAGING + VERIFICATO_PROXY_HTTP, **non** UI/P1 N+1 | [Tecnica P-003](technical/P-003-BACKEND-V090-STAGING.md) | [Stato utente P-003](user/P-003-ACCESSO-API-STAGING.md) |
+
 ## Bloccati: non documentare come disponibili
 
-**Backend** v0.8.0: solo `GET /api/v1/health` e webhook sandbox sperimentale; auth/session/Journey/diario/progressi mancanti nel Worker consegnato. I test di un prototipo locale non dimostrano l'integrazione HTTP. La Factory ha registrato **11/12 PASS, 1 BLOCKED** al run 54. Billing live non attivato. Non descrivere il flusso 001→002 come completo.
+**Backend v0.9.0:** registrazione, login, 366 Journey, diario, Ruota e Maslow implementati e verificati su API staging (**16/16 + 17/17 PASS**). Non ancora disponibile come UI completa; il media è `pending_hash`, quindi **N+1 positivo non collaudato**. Factory **12/13 PASS** run 57. Nessun PayPal live. Non descrivere il flusso 001→002 come completo.
 
 ## Chiusura editoriale della release
 
