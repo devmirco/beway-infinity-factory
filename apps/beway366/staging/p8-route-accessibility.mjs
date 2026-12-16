@@ -6,18 +6,15 @@ let previous='';
 function install(){
  const app=document.getElementById('app');
  if(!app)return;
- if(!document.getElementById('beway-skip-link')){
-  const a=document.createElement('a');a.id='beway-skip-link';a.href='#beway-main-region';a.textContent='Vai al contenuto principale';
-  a.style.cssText='position:fixed;left:8px;top:-100px;z-index:99999;background:#171421;color:#ffea00;padding:12px;border:2px solid #ffea00;border-radius:8px';
-  a.addEventListener('focus',()=>a.style.top='8px');a.addEventListener('blur',()=>a.style.top='-100px');
-  document.body.prepend(a);
+ const skip=document.querySelector('a.skip-link');
+ if(skip&&!skip.dataset.bwFixed){
+  skip.dataset.bwFixed='true';
+  skip.addEventListener('click',event=>{
+   event.preventDefault();
+   const main=document.getElementById('main-content')||app;
+   main.tabIndex=-1;main.focus();main.scrollIntoView({block:'start'});
+  });
  }
- app.id=app.id||'app';
- app.setAttribute('role','main');
- app.setAttribute('aria-label','Contenuto BEWAY 366');
- const region=document.getElementById('beway-main-region')||document.createElement('span');
- region.id='beway-main-region';region.tabIndex=-1;region.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
- if(!region.isConnected)app.prepend(region);
  if(!document.getElementById('beway-route-status')){
   const status=document.createElement('div');status.id='beway-route-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
   status.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';

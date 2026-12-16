@@ -3,7 +3,7 @@ export function validateMediaDescriptor(input){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('Descrittore mancante');
  if(input.media_integrity_status!=='verified'||input.rights_status!=='approved')throw new Error('Media non pubblicabile');
  if(!['audio','video','pdf','image'].includes(input.kind))throw new Error('Formato non supportato');
- if(typeof input.stream_url!=='string'||!input.stream_url.startsWith('/366/api/v1/media/'))throw new Error('URL media non autorizzato');
+ if(typeof input.stream_url!=='string'||!/^[/]366[/]api[/]v1[/]media[/][a-zA-Z0-9_-]+(?:[/.][a-zA-Z0-9_-]+)*$/.test(input.stream_url))throw new Error('URL media non autorizzato');
  if(typeof input.sha256!=='string'||!/^[a-f0-9]{64}$/i.test(input.sha256))throw new Error('Hash non valido');
  return Object.freeze({kind:input.kind,stream_url:input.stream_url,sha256:input.sha256,title:String(input.title||'Media BEWAY').slice(0,200)});
 }
