@@ -19,8 +19,9 @@ with sync_playwright() as pw:
   p.locator('.skip-link').focus()
   p.keyboard.press('Enter')
   assert p.url.endswith('#oggi')
+  p.locator('#bw17-entry summary').click()
   for i in range(8):
-   p.locator('#bw17-entry button').nth(i).tap()
+   p.locator('[data-tool='+['date','passi','soglia','bozza','consenso-prova','prezzi','ruolo','media'][i]+']').tap()
    dlg=p.locator('#bw17[open]')
    dlg.wait_for()
    if i==0:
@@ -39,7 +40,8 @@ with sync_playwright() as pw:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
   p.context.set_offline(True)
   p.reload()
-  p.locator("#bw17-entry button").first.click()
+  p.locator("#bw17-entry summary").click()
+  p.locator("[data-tool=date]").click()
   assert p.locator("#bw17 time").get_attribute("datetime")=="2027-01-01"
   assert p.evaluate("caches.keys().then(async names=>(await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).every(r=>!r.url.includes('/api/'))))).every(Boolean))")
   print("offline PASS")

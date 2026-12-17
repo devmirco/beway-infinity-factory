@@ -1,0 +1,22 @@
+P36 Creazione di schede personali con domanda e risposta
+P36 Assegnazione facoltativa a uno dei 70 volumi dal catalogo
+P36 Rifiuto delle domande duplicate e degli spazi vuoti
+P36 Ricerca in domande, risposte e titoli
+P36 Filtro dei sette rami
+P36 Modifica con azzeramento del ripasso se cambia il testo
+P36 Cancellazione con conferma esplicita
+P36 Gestione di errore di scrittura senza perdere il testo inserito
+P37 Quiz sulle schede filtrate, una domanda alla volta
+P37 Verifica delle risposte normalizzando spazi e maiuscole
+P37 Correzione immediata con confronto della risposta personale
+P37 Calcolo percentuale e confronto con la soglia del 75%
+P37 Ripetizione mirata delle domande errate
+P38 Elenco dei ripassi in scadenza ordinato per data
+P38 Rivelazione volontaria della risposta sul retro
+P38 Intervalli di 1, 3, 7, 14, 30 e 60 giorni
+P38 Riprogrammazione in giornata delle schede da rivedere
+P39 Obiettivo di ripasso giornaliero da 1 a 100
+P39 Conteggio dei ripassi per data Europe/Rome
+P39 Indicatore di avanzamento accessibile
+P39 Salvataggio facoltativo degli ultimi 30 esiti personali
+P39 Cancellazione confermata dello storico

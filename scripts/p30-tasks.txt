@@ -1,0 +1,32 @@
+P34 Creare un'abitudine e indicare quando praticarla
+P34 Registrare il completamento di oggi
+P34 Annullare la spunta di oggi
+P34 Calcolare la frequenza su sette giorni locali
+P34 Modificare un'abitudine mantenendo le date
+P33 Annotare un'emozione e il contesto
+P33 Scegliere l'intensità da 0 a 10
+P33 Rileggere l'intensità nello storico
+P33 Correggere una voce emotiva
+P33 Pianificare un gesto con un soprannome
+P33 Impostare la data di ricontatto
+P33 Contrassegnare le scadenze trascorse
+P33 Segnare il contatto avvenuto
+P33 Riaprire un contatto
+P35 Guidare il respiro in fasi da quattro e sei secondi
+P35 Mettere in pausa e riprendere il timer
+P35 Fermare il timer quando la scheda è nascosta
+P35 Azzerare il timer della sessione
+P35 Salvare la durata su richiesta
+P35 Sommare sessioni, secondi e cicli completi
+P30 Scrivere una riflessione con titolo
+P30 Cercare per titolo e testo
+P30 Correggere e annullare una modifica
+P30 Eliminare una voce con conferma
+P30 Rifiutare i soli spazi
+P30 Segnalare salvataggi non riusciti
+P31 Regolare le otto aree della Ruota
+P31 Aggiornare il grafico radiale e la descrizione accessibile
+P32 Regolare i cinque livelli della piramide
+P32 Aggiornare la piramide accessibile
+P32 Conservare fotografie successive delle autovalutazioni
+P32 Confrontare i valori con la fotografia precedente
