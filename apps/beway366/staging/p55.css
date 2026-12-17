@@ -1,0 +1,6 @@
+#bw17 .bw-switch,.bw54 button,.bw54 a{border:1px solid #ac9257;border-radius:12px;padding:.65rem;background:#1a1524;color:#ffdf80;min-height:44px;font:inherit;max-width:100%;display:inline-block;box-sizing:border-box}
+#bw17 .bw-switch{width:100%;margin-bottom:.75rem}
+.bw54{padding:.75rem;margin:.75rem 0;border:1px solid #a48b55;border-radius:14px}
+.bw54 button:disabled{opacity:.6}
+.bw54 button[hidden]{display:none}
+.bw54 button:focus-visible,.bw54 a:focus-visible{outline:2px solid #68ffdc}

@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 · Europe/Rome",
+  "recorded_local": "2026-12-17 · Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,18 +13,18 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 101,
-  "missing_atomic_gates": 304,
-  "done_pct": 24.9,
-  "missing_pct": 75.1,
+  "verified_atomic_gates": 119,
+  "missing_atomic_gates": 286,
+  "done_pct": 29.4,
+  "missing_pct": 70.6,
   "module_status_counts": {
-    "IN_CORSO": 23,
-    "DA_FARE": 36,
-    "BLOCCATO": 22
+    "IN_CORSO": 39,
+    "BLOCCATO": 22,
+    "DA_FARE": 20
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p7-v028-staging.crabbyeco.workers.dev/366/#sentiero",
+  "staging_frontend": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -76,15 +76,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/preferenze",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -238,13 +238,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": "Documenti e lettori autorizzati senza condivisione privata"
     },
     {
@@ -376,15 +376,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/volumi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -476,15 +476,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/spazio",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -496,15 +496,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/spazio",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -516,15 +516,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p17-v029-staging.crabbyeco.workers.dev/366/#oggi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -556,15 +556,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p17-v029-staging.crabbyeco.workers.dev/366/#oggi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -596,15 +596,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/esercizi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -616,15 +616,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/studio",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -636,15 +636,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/studio",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -696,15 +696,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p17-v029-staging.crabbyeco.workers.dev/366/#oggi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -956,15 +956,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/cerchi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1036,15 +1036,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/incontri",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1056,15 +1056,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/cerchi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1096,15 +1096,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/incontri",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1196,15 +1196,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1216,15 +1216,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/esercizi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1618,13 +1618,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/spazio",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": "Hostinger runtime, migrazioni e restore indipendente non collaudati"
     },
     {
@@ -1649,11 +1649,11 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P7 MULTISTREAM v0.28.1",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
-    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121",
-    "delta_atomic_gates": 7,
-    "description": "Two independent frontend streams: server-sourced 366-day map and compact native keyboard/mobile navigation, source-lock/negative-fixture/7 protected 3D 30/30 PASS, PWA/offline/a11y 17/17 PASS, real Gemini A/B staging 16/16 PASS = 63/63; Escape dialog bug fixed and query-safe public SW v0281. Six QA synthetic accounts across three runs cleaned from staging D1; remaining_p7=0. Media/receipt/15-mapping/PayPal/physical devices unverified.",
+    "version": "P55 v0.31.0 staging",
+    "evidence": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi",
+    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/pull/7",
+    "delta_atomic_gates": 6,
+    "description": "UI locale parziale 11, 29, 47, 52, 59, 60. Lettore schede, esercizi derivati dal catalogo e piano iniziative privato. Test p51, p52, p53 e p55.",
     "production_unmodified": true
   }
 }

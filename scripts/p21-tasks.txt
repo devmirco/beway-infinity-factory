@@ -1,0 +1,14 @@
+P21 Selezione dei tredici mesi da gennaio 2027 al giorno extra di gennaio 2028.
+P21 Navigazione al mese precedente e successivo con blocco ai limiti.
+P21 Vista di tutte le 366 tappe in ordine cronologico.
+P21 Paginazione di 31 tappe con spostamento del focus al primo nuovo risultato.
+P21 Collegamenti alle 366 schede #giorno/N attivabili da tastiera.
+P21 Indicazione separata del ritmo settimanale a colori e del ramo editoriale.
+P22 Ricerca puntuale per numero di tappa con o senza zeri iniziali.
+P22 Ricerca per data italiana o ISO.
+P22 Ricerca per parole nel titolo senza distinzione di accenti e maiuscole.
+P22 Filtro del ritmo settimanale da SENTI a SII.
+P22 Filtro per codice e titolo del volume combinabile con giorno e mese.
+P22 Confronto delle due fonti e filtro dei 15 conflitti senza presentare associazioni incerte.
+P22 Annuncio accessibile del conteggio e dello stato senza risultati.
+P22 Azzeramento simultaneo dei filtri con ripristino del focus sulla ricerca.

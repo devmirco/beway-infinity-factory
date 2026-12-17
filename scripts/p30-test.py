@@ -1,0 +1,97 @@
+"""Private laboratory browser checks with stub in-memory vault."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROME','/workspace/scratch/9161c61556d9/chrome'),args=['--no-sandbox'])
+    p=browser.new_page(viewport={'width':320,'height':650})
+    p.set_default_timeout(2200)
+    p.on('dialog',lambda d:d.accept())
+    p.on('pageerror',lambda e:print(e))
+    def route(r):
+        file=r.request.url.split('/')[-1]
+        if not file:return r.fulfill(body='<main></main><script type=module>import {mount} from "./p30-personal.mjs";window.openPanel=()=>window.dispose=mount(document.querySelector("main"));openPanel()</script>',content_type='text/html')
+        if file=='favicon.ico':return r.abort()
+        txt="const db={};export const vault={get:(k,d)=>db[k]??d,set:async(k,v)=>{if(window.fail)throw Error();db[k]=v}}" if file=='p47-vault.mjs' else Path('local/366',file).read_text()
+        r.fulfill(body=txt,content_type='text/javascript')
+    p.route('https://localhost/**',route)
+    p.goto('https://localhost/')
+    click=lambda text:p.get_by_role('button',name=text,exact=True).click()
+    choose=lambda index:p.locator('select').select_option(str(index))
+    for i in [0,1,2,4]:
+        choose(i)
+        p.locator('[type=text]').fill('   ')
+        p.locator('textarea').fill('<img src=x>')
+        click('Salva')
+        assert not p.locator('article').count()
+        p.locator('[type=text]').fill('Voce')
+        p.evaluate('window.fail=true')
+        click('Salva')
+        assert not p.locator('article').count()
+        p.evaluate('window.fail=false')
+        click('Salva')
+        assert not p.locator('img').count()
+        click('Modifica')
+        p.locator('[type=text]').fill('Correzione')
+        click('Salva')
+        assert p.locator('h4').inner_text()=='Correzione'
+        p.locator('[type=search]').fill('zzz')
+        assert p.locator('article').is_hidden()
+        p.locator('[type=search]').fill('')
+        if i==0:
+            click('Fatto oggi')
+            p.evaluate('dispose(); openPanel(); true')
+            assert '1/7' in p.locator('article').inner_text()
+            click('Annulla oggi')
+            assert '0/7' in p.locator('article').inner_text()
+        if i==1:assert '5/10' in p.locator('article').inner_text()
+        if i==2:
+            click('Contatto avvenuto')
+            click('Riapri')
+        click('Elimina')
+        assert not p.locator('article').count()
+        print('PASS',i)
+    choose(3)
+    click('Avvia')
+    p.wait_for_timeout(1200)
+    click('Pausa')
+    click('Riprendi')
+    click('Concludi e salva')
+    assert 'Sessioni 1' in p.locator('main').inner_text()
+    click('Azzera')
+    print('PASS breathing')
+    for i,n in [(5,8),(6,5)]:
+        choose(i)
+        assert p.locator('input').count()==n
+        for direction in ['Home','End']:
+            p.locator('input').first.press(direction)
+            click('Salva fotografia')
+        assert '+10' in p.locator('article').first.inner_text()
+        assert '10 su 10' in p.locator('svg').get_attribute('aria-label')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        print('PASS chart',i)
+    p.evaluate('dispose()')
+    assert not p.locator('.bw30').count()
+    p=browser.new_page(viewport={'width':320,'height':650})
+    def actual(r):
+        file=r.request.url.split('/')[-1]
+        if not file:return r.fulfill(body='<main></main><script type=module>import {mount} from "./p30-personal.mjs";import {unlock} from "./p47-vault.mjs";unlock(document.querySelector("main"),mount)</script>',content_type='text/html')
+        if file=='favicon.ico':return r.abort()
+        r.fulfill(body=Path('local/366',file).read_text(),content_type='text/javascript')
+    p.route('https://localhost/**',actual)
+    p.set_default_timeout(4000)
+    p.goto('https://localhost/')
+    p.locator('[name=secret]').fill('browser test only')
+    p.locator('[name=repeat]').fill('browser test only')
+    click('Crea archivio')
+    p.locator('[type=text]').fill('FixtureCritto')
+    p.locator('textarea').fill('Solo prova')
+    click('Salva')
+    assert p.locator('h4').inner_text()=='FixtureCritto'
+    assert 'FixtureCritto' not in p.evaluate('JSON.stringify(localStorage)')
+    p.reload()
+    p.locator('[name=secret]').fill('browser test only')
+    click('Sblocca')
+    assert p.locator('h4').inner_text()=='FixtureCritto'
+    print('PASS P47 vault actual encrypted persistence after reload')
+    browser.close()

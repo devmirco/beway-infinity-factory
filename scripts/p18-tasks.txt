@@ -1,0 +1,21 @@
+P18 Navigazione diretta per strumento da #oggi/apri/…
+P18 Chiusura e blocco al cambio sezione
+P18 Accessi contestuali da Diario, Academy, Biblioteca e Branco
+P18 Conservazione dei comandi P17 nel menu espandibile
+P19 Scelta iniziale delle scorciatoie da onboarding
+P19 Limite di tre e possibilità di nasconderle tutte
+P19 Ripristino della selezione iniziale
+P20 Home compatta con scorciatoie locali
+P20 Sincronizzazione delle scorciatoie fra schede
+P23 Cache della nuova shell e dei moduli
+P23 Riapertura offline dell'archivio privato
+P46 Verifica delle otto larghezze in Chromium
+P46 Controllo regressioni delle otto finestre P17
+P46 Prova di recupero con copia cifrata e rifiuto della frase errata
+P47 Creazione di archivi locali distinti
+P47 Derivazione della chiave con sale casuale e PBKDF2
+P47 Cifratura autenticata dei contenuti tramite AES-GCM
+P47 Verifica delle modifiche concorrenti prima del salvataggio
+P47 Esportazione del backup cifrato
+P47 Ripristino senza sovrascrivere l'archivio originale
+P47 Blocco esplicito e alla chiusura del pannello

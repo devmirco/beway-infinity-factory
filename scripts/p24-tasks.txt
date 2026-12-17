@@ -1,0 +1,28 @@
+P24 Catalogo da metadati originali di 70 volumi
+P24 Sezioni RADICI e TRONCO
+P24 Materiali aggiuntivi dei sette rami
+P24 Scheda con codice, titolo e sottotitolo
+P24 Paginazione accessibile e ritorno al risultato
+P25 Ricerca per titolo e sottotitolo senza distinzione di accenti
+P25 Ricerca per codice e numero
+P25 Ricerca nel titolo dei materiali
+P25 Ricerca nelle note personali sbloccate
+P25 Selezione per ramo e sezione
+P25 Ordinamento alfabetico nelle due direzioni
+P25 Filtro per formato e raccolta
+P25 Conteggi dinamici e stato vuoto
+P25 Azzeramento filtri e ripristino del focus
+P26 Selezione audio e video con indicazione della dimensione
+P26 Rifiuto apertura senza descrittore verificato e diritti approvati
+P26 Collegamento al player P10 per i descrittori idonei
+P27 Filtro e schede per le slide
+P27 Filtro e schede per manuale e diario
+P28 Ricerca separata delle mappe mentali
+P28 Elenco infografiche per volume
+P28 Espansione dei risultati al resto della scheda
+P29 Aggiunta e rimozione preferiti
+P29 Segnalibri per singolo materiale
+P29 Creazione modifica e rimozione con conferma delle note
+P29 Lettura e salvataggio tramite archivio cifrato locale
+P29 Gestione scrittura fallita e tentativo successivo
+P29 Rendering delle note come testo

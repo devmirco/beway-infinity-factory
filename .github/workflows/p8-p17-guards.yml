@@ -1,0 +1,43 @@
+name: BEWAY | P8-P17 isolated safety checks
+on:
+  pull_request:
+    paths:
+      - 'apps/beway366/staging/p8-route-accessibility.mjs'
+      - 'apps/beway366/staging/p9-journey-calendar-check.mjs'
+      - 'apps/beway366/staging/p10-verified-player.mjs'
+      - 'apps/beway366/staging/p11-assessment-check.mjs'
+      - 'apps/beway366/staging/p12-quiz-preview.mjs'
+      - 'apps/beway366/staging/p13-voluntary-share.mjs'
+      - 'apps/beway366/staging/p14-consent-guard.mjs'
+      - 'apps/beway366/staging/p15-billing-presentation.mjs'
+      - 'apps/beway366/staging/p16-admin-guard.mjs'
+      - 'scripts/p8-p17-contract-unit.test.mjs'
+      - '.github/workflows/p8-p17-guards.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax checks all new modules
+        run: |
+          for f in apps/beway366/staging/p{8,9,10,11,12,13,14,15,16}-*.mjs; do
+            node --check "$f"
+          done
+          node --check scripts/p8-p17-contract-unit.test.mjs
+      - name: Verify isolated contract guards
+        run: node --test scripts/p8-p17-contract-unit.test.mjs
+
+      - name: P62 one-time staging acceptance
+        if: github.event.pull_request.number == 7 && github.event.before == '4eec161e9fc7835c5f2cd9c595149f4b32522f84' && github.run_attempt == 1
+        env:
+          BW_QA_RUN: qa62_81aaa01396d7
+        run: |
+          npm install --prefix .qa-run --no-save --ignore-scripts playwright@1.58.2
+          cp scripts/p62-live.mjs .qa-run/
+          CHROME_BIN=$(command -v google-chrome) node .qa-run/p62-live.mjs
