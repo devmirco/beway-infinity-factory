@@ -13,14 +13,14 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 113,
-  "missing_atomic_gates": 292,
-  "done_pct": 27.9,
-  "missing_pct": 72.1,
+  "verified_atomic_gates": 119,
+  "missing_atomic_gates": 286,
+  "done_pct": 29.4,
+  "missing_pct": 70.6,
   "module_status_counts": {
-    "IN_CORSO": 34,
+    "IN_CORSO": 39,
     "BLOCCATO": 22,
-    "DA_FARE": 25
+    "DA_FARE": 20
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
@@ -238,13 +238,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": "Documenti e lettori autorizzati senza condivisione privata"
     },
     {
@@ -596,15 +596,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/esercizi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -956,15 +956,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/cerchi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1056,15 +1056,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/cerchi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1196,15 +1196,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1216,15 +1216,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/esercizi",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 1,
       "blocker": null
     },
     {
@@ -1649,11 +1649,11 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P47 v0.30.0 staging",
+    "version": "P55 v0.31.0 staging",
     "evidence": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi",
     "other_evidence": "https://github.com/devmirco/beway-infinity-factory/pull/7",
-    "delta_atomic_gates": 9,
-    "description": "UI locale parziale 3, 18, 23, 24, 30, 31, 51, 54, 80. Nessuna estensione del backend. Prova di ripristino limitata al nuovo archivio privato.",
+    "delta_atomic_gates": 6,
+    "description": "UI locale parziale 11, 29, 47, 52, 59, 60. Lettore schede, esercizi derivati dal catalogo e piano iniziative privato. Test p51, p52, p53 e p55.",
     "production_unmodified": true
   }
 }
