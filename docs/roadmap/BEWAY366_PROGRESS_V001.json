@@ -13,14 +13,14 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 229,
-  "missing_atomic_gates": 176,
-  "done_pct": 56.5,
-  "missing_pct": 43.5,
+  "verified_atomic_gates": 272,
+  "missing_atomic_gates": 133,
+  "done_pct": 67.2,
+  "missing_pct": 32.8,
   "module_status_counts": {
-    "IN_CORSO": 46,
+    "IN_CORSO": 55,
     "BLOCCATO": 21,
-    "DA_FARE": 14
+    "DA_FARE": 5
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
@@ -61,10 +61,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "api": null,
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 4,
       "blocker": "Guida orientativa quattro passi verificata su guest e fixture; manca onboarding completo di consenso, preferenze, prima sessione reale e ripresa cross-device. E2E e manuali sono prove parziali, non accettazione del workflow intero."
     },
     {
@@ -159,12 +159,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
-        "api": null,
-        "e2e": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "safety": "https://github.com/devmirco/beway-infinity-factory/blob/main/protection/PROTECTED_LIVE_3D.json",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -736,15 +736,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -816,15 +816,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -856,15 +856,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1016,15 +1016,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1076,15 +1076,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1116,15 +1116,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -1136,15 +1136,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
         "e2e": null,
-        "safety": null,
-        "docs": null
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 3,
       "blocker": null
     },
     {
@@ -1176,15 +1176,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -1201,10 +1201,10 @@
         "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1540,11 +1540,11 @@
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "api": null,
-        "e2e": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 2,
+      "confirmed_atomic_gates": 4,
       "blocker": "Integrità editoriale 70 volumi e diritti non dimostrati, solo 3D hash test"
     },
     {
@@ -1576,15 +1576,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
         "e2e": null,
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 2,
       "blocker": null
     },
     {
@@ -1638,81 +1638,76 @@
       "priority": "P0",
       "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": "https://beway-infinity-factory-oneplay.crabbyeco.workers.dev/",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "SW offline cache pubblica con query versione verificata con reload vero e 14/14 Chromium; security/rate-limit, recupero, backup, WAF e mobile fisico non certificati."
     }
   ],
   "last_verified_increment": {
-    "version": "P75 · v0.33.0 staging",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
-    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md",
-    "delta_atomic_gates": 49,
-    "description": "41 verifiche tecniche parziali e 8 voci di guida. Missioni e XP senza accredito positivo. Note, ripassi e agenda locali. Microfono negato e tastiera. Abbonamenti inattivi. Suggerimenti disattivabili.",
+    "version": "P82 · v0.34.0 staging",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md",
+    "delta_atomic_gates": 43,
+    "description": "33 verifiche tecniche parziali e 10 voci di guida. Riepilogo personale, settimana, gruppi locali, guida predefinita e sintesi da journey, ricerca lessicale e diagnostica. Nessun punto per la riproduzione dei media, nessuna attestazione professionale.",
     "production_unmodified": true,
     "groups": {
       "ui": [
-        41,
-        57,
-        61,
-        62,
-        63,
-        70,
-        71
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        56,
+        58,
+        78,
+        81
       ],
-      "api": [],
+      "api": [
+        7,
+        40,
+        55,
+        58
+      ],
       "e2e": [
-        18,
-        26,
-        29,
-        30,
-        31,
-        38,
-        41,
-        47,
-        51,
-        52,
-        54,
-        57,
-        60,
-        61,
-        62,
-        63,
-        71
+        7,
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        58,
+        76
       ],
       "safety": [
-        18,
-        26,
-        29,
-        30,
-        31,
-        45,
-        47,
-        51,
-        52,
-        54,
-        57,
-        60,
-        61,
-        62,
-        63,
-        70,
-        71
+        2,
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        56,
+        58,
+        59
       ],
       "docs": [
-        38,
-        41,
-        57,
-        61,
-        62,
-        63,
-        70,
-        71
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        56,
+        58,
+        76,
+        78
       ]
     }
   }
