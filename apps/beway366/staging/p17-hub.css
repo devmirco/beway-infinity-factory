@@ -1,0 +1,12 @@
+#bw17-entry,#bw17{box-sizing:border-box;color:#fff9eb;background:linear-gradient(125deg,#20192b,#0d1016 72%);border:1px solid #735b32;border-radius:20px;padding:1rem;font:1rem/1.45 system-ui;overflow-wrap:anywhere}
+#bw17-entry{max-width:100%;margin:1rem auto;width:42rem}
+#bw17-entry>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem}
+#bw17-entry h2,#bw17 h2{color:#ffdc81;font-size:1.2rem;margin:0 0 .6rem}
+#bw17{width:min(94vw,38rem);max-height:88dvh;margin:auto;overscroll-behavior:contain}
+#bw17::backdrop{background:#04040adb;backdrop-filter:blur(5px)}
+body:has(#bw17[open]){overflow:hidden}
+#bw17>header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;position:sticky;top:-1rem;background:#17141f;z-index:3;padding:.5rem 0}
+#bw17-entry button,#bw17 button,#bw17 input[type=number]{font:inherit;color:#fff7de;min-height:44px;background:#282333;border:1px solid #a68e61;border-radius:12px;padding:.55rem;cursor:pointer;white-space:normal;max-width:100%;box-sizing:border-box}
+#bw17 input[type=number]{display:block;width:100%;margin:.3rem 0 1rem}
+#bw17-entry button:hover,#bw17 button:hover{border-color:#ffdc81}
+#bw17-entry :focus-visible,#bw17 :focus-visible{outline:3px solid #61ffcf;outline-offset:2px}

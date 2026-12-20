@@ -1,0 +1,17 @@
+P42 Selezione della guida tra Bussola, GOD e Digital Twin.
+P42 Blocco Digital Twin in assenza di conferma della sessione.
+P42 Attivazione volontaria con consenso esplicito e diario escluso.
+P42 Revoca con controllo della conferma del server.
+P42 Invio manuale di domande da 1 a 600 caratteri.
+P42 Visualizzazione delle risposte come testo e pulizia dei campi.
+P43 Stato ospite e collegamento all'accesso su HTTP 401.
+P43 Controllo della sessione e del token CSRF prima di ogni invio.
+P43 Interruzione delle richieste e rimozione dei dati quando si nasconde il pannello.
+P43 Aggiornamento separato della sessione e del catalogo.
+P43 Percorso per raggiungere l'esportazione dal profilo.
+P44 Verifica del diritto di accesso per prodotto e stato.
+P44 Confronto interattivo tra due periodicità validate dal catalogo.
+P44 Calcolo del costo di dodici mensilità e del risparmio annuale.
+P44 Informativa su rinnovo e indisponibilità della gestione PayPal.
+P45 Diagnostica locale visibile solo con conferma esplicita del ruolo amministratore.
+P45 Verifica dello stato di rete e controllo del service worker nel pannello riservato.

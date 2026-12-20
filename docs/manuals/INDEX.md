@@ -14,7 +14,7 @@
 | ID | Funzione/ambito | Evidenza | Stato verificato | Guida tecnica | Manuale utente |
 |---|---|---|---|---|---|
 | P-001 | Navigazione visiva pubblica delle 366 tappe, titolo BEWAY366, fallback accessibile | [Chromium E2E: 22/22](https://github.com/devmirco/beway-infinity-factory/actions/runs/49494761850) | VERIFICATO_BROWSER_UI, **non** backend | [Tecnica P-001](technical/P-001-PERCORSO-366.md) | [Utente P-001](user/P-001-PERCORSO-366.md) |
-| P-002 | Byte e impronte degli asset 3D approvati | [SHA-256 pubblicati](../../protection/PROTECTED_LIVE_3D.json), Cloudflare Factory run 54: 7/7 | VERIFICATO_INTEGRITA_ASSET, **non** collaudo WebGL fisico | [Tecnica P-001](technical/P-001-PERCORSO-366.md) | [Utente P-001](user/P-001-PERCORSO-366.md) |
+| P-002 | Byte e impronte degli asset 3D approvati | [SHA-256 verificati 7/7](https://github.com/devmirco/beway-infinity-factory/actions/runs/49748780766) | VERIFICATO_INTEGRITA_ASSET, **non** collaudo WebGL fisico | [Tecnica P-002](technical/P-002-INTEGRITA-3D.md) | [Utente P-002](user/P-002-INTEGRITA-3D-STAGING.md) |
 
 | P-003 | Backend Cloudflare v0.9.0, sessione con cookie e proxy PWA staging | [E2E backend 16/16](https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047), [proxy 17/17](https://github.com/devmirco/beway-infinity-factory/actions/runs/49500203609) | VERIFICATO_API_STAGING + VERIFICATO_PROXY_HTTP, **non** UI/P1 N+1 | [Tecnica P-003](technical/P-003-BACKEND-V090-STAGING.md) | [Stato utente P-003](user/P-003-ACCESSO-API-STAGING.md) |
 

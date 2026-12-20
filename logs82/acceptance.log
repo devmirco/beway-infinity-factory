@@ -1,0 +1,90 @@
+2026-12-20T10:10:35.5004808Z PASS guest denied 7 original workbooks
+2026-12-20T10:10:39.0118876Z PASS register A mobile
+2026-12-20T10:10:41.1173392Z PASS register B desktop
+2026-12-20T10:10:41.5744620Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:42.0747966Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:42.5206478Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:42.9686251Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:43.4005743Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:43.8638149Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:44.3584543Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T10:10:44.3585398Z PASS member denied subscriber-only content
+2026-12-20T10:10:45.2750850Z PASS 366 real dates and 15 resolved mismatches
+2026-12-20T10:10:49.6719834Z PASS server journal create and re-read
+2026-12-20T10:10:59.4854507Z PASS server wheel and Maslow
+2026-12-20T10:11:00.4099717Z PASS B has no A private data
+2026-12-20T10:11:01.4367494Z PASS consent on and revoke with journal always excluded
+2026-12-20T10:11:04.2061155Z PASS server evidence, unverified media blocks XP and next day
+2026-12-20T10:11:05.7586225Z PASS P71 62 microphone denied, no auto listening, 320px manual fallback
+2026-12-20T10:11:06.2077045Z PASS P71 62 keyboard confirmation, cancel and allowlisted destinations
+2026-12-20T10:11:06.9098384Z PASS P74 51 local meeting, Rome timezone, private calendar export
+2026-12-20T10:11:07.5871214Z PASS P73 18 real catalog, private note, bookmark and favorite survive lock and reload
+2026-12-20T10:11:08.0374634Z PASS P74 47 create local circle connected to persisted meeting
+2026-12-20T10:11:08.4349372Z PASS P73 18 isolated browsers, same passphrase, no cleartext or shared notes
+2026-12-20T10:11:09.2686586Z PASS P74 52 local initiative, limited TXT, completion and persistence
+2026-12-20T10:11:09.5252746Z PASS P73 60 generated exercises explicitly identified, catalog unchanged and no XP claim
+2026-12-20T10:11:09.8387161Z PASS P74 54 local report, fresh consent after edits, voluntary download and discard
+2026-12-20T10:11:10.6735722Z PASS P73 29 saved feedback, reload, reverse retry and history
+2026-12-20T10:11:10.7269111Z PASS P73 29/60 separate exercise history on second device, no API progress mutation
+2026-12-20T10:11:11.4560450Z PASS P74 47/51/52 different vault with same passphrase has no local records
+2026-12-20T10:11:11.5374488Z PASS P73 26 temporary 1% microaction validation, toggle, remove, reload privacy
+2026-12-20T10:11:13.0868809Z PASS P82 56/59 topic links, no disclosure, back and empty state
+2026-12-20T10:11:13.8247268Z PASS P80 02 guest orientation, four steps, read-only account, privacy and restart
+2026-12-20T10:11:13.9518610Z PASS P78 50/53 private study plan from real catalog, persistence
+2026-12-20T10:11:14.0999424Z PASS P78 50/53 export excludes group, members and progress, matching SHA256
+2026-12-20T10:11:14.2134085Z PASS P82 audio 70 volumes, metadata only, no unverified streams
+2026-12-20T10:11:15.2576713Z PASS P78 50/53 invalid import rejected, B independently approves anonymous copy
+2026-12-20T10:11:15.5262196Z PASS P82 video 70 volumes, metadata only, no unverified streams
+2026-12-20T10:11:16.2742131Z PASS P82 infographic 70 volumes, metadata only, no unverified streams
+2026-12-20T10:11:17.0897684Z PASS P82 slide 70 volumes, metadata only, no unverified streams
+2026-12-20T10:11:17.3817661Z P80 WebGL2 scene rendered and projected branch moved under rotation and zoom, reset verified
+2026-12-20T10:11:17.3819130Z PASS P80 07 original tree integrity and actual WebGL rotation, zoom and reset or accessible fallback
+2026-12-20T10:11:17.8116265Z PASS P82 mindmap 70 volumes, metadata only, no unverified streams
+2026-12-20T10:11:20.4089318Z P80 linked volumes source authenticated journey
+2026-12-20T10:11:20.4089883Z PASS P80 07/08 nine accessible nodes and seven links match the 366-day catalog
+2026-12-20T10:11:21.6882648Z PASS P79 81 service worker status, offline changes, accessible controls
+2026-12-20T10:11:21.7246329Z PASS P79 76 seven original SHA-256 values match offline without API calls
+2026-12-20T10:11:21.8024762Z PASS P79 76 missing and mismatched copies reported separately in disposable cache
+2026-12-20T10:11:30.3709127Z PASS P76 M40 M78 personal milestones and resume persisted across refresh A/B
+2026-12-20T10:11:32.3181006Z PASS P76 M42 weekly consent, partial first week, next full week, locked links absent
+2026-12-20T10:11:40.3711143Z PASS P76 M36 progress export A/B is current, private and free of unearned completion
+2026-12-20T10:11:40.8977258Z PASS P76 M36 M40 M42 M78 guest cannot see milestones, suggestions or export
+2026-12-20T10:11:41.4562646Z PASS P77 M55 M58 guest refused before chat request
+2026-12-20T10:11:43.9346221Z PASS P77 M55 M58 bussola deterministic response, journey citation and no diary context
+2026-12-20T10:11:46.4699158Z PASS P77 M55 M58 god deterministic response, journey citation and no diary context
+2026-12-20T10:11:51.9762162Z PASS P69 M38 M45 official XP, refresh and branch counts match authenticated journey
+2026-12-20T10:11:56.6949554Z PASS P69 M41 isolated mission state A/B survives reopening, no client XP
+2026-12-20T10:11:57.1749809Z PASS P69 M45 guest sees sign-in without personal data
+2026-12-20T10:11:58.0790366Z PASS P70 30 volume flashcard create and show in tutor
+2026-12-20T10:11:58.2993641Z PASS P70 61 private tutor text comparison and inert markup
+2026-12-20T10:11:58.9101041Z PASS P70 30/31/61 persistent history, pause, Rome schedule, no duplicate
+2026-12-20T10:11:59.9478454Z PASS P70 30/31/61 local privacy and B isolation
+2026-12-20T10:12:00.5246422Z PASS P72 M70 M71 guest catalog independent of private status
+2026-12-20T10:12:02.3680476Z PASS P72 M70 M71 A verified inactive subscription, refresh, no invented renewal
+2026-12-20T10:12:02.8976171Z PASS P72 M71 A support templates local only, no payment or session data
+2026-12-20T10:12:04.7498526Z PASS P72 M70 M71 B verified inactive subscription, refresh, no invented renewal
+2026-12-20T10:12:05.3137511Z PASS P72 M71 B support templates local only, no payment or session data
+2026-12-20T10:12:08.1917019Z PASS P75 57 63 consent, first available day, reload, isolation and opt-out
+2026-12-20T10:12:09.3528397Z PASS P64 08/10 366 unique rows, consistent 7x10 volume mapping A/B
+2026-12-20T10:12:10.1326176Z PASS P64 09 extra day 2028-01-01 stays locked after calendar navigation
+2026-12-20T10:12:11.0319518Z PASS P64 28/41 day one challenge, action and evening sign isolated A/B
+2026-12-20T10:12:12.9514532Z PASS P64 38/45 XP and progress in browser match server after refused completion
+2026-12-20T10:12:14.3685895Z PASS P64 76 media state matches journey and no unsigned streams are served
+2026-12-20T10:12:14.5139008Z PASS P64 76 seven protected 3D assets match pinned original SHA-256 bytes on staging
+2026-12-20T10:12:15.6735100Z PASS P65 isolated staging contexts and new encrypted local archive
+2026-12-20T10:12:16.3876600Z PASS P65 23 emotions local create, update and reload
+2026-12-20T10:12:17.0967319Z PASS P65 24 contacts local create, update and reload
+2026-12-20T10:12:17.8223125Z PASS P65 25 habits local create, update and reload
+2026-12-20T10:12:29.1577221Z PASS P65 27 reduced motion, real 4/6 cycle, pause and saved session
+2026-12-20T10:12:29.7733363Z PASS P65 23/24/25/27 no automatic sharing, no cleartext, B isolated
+2026-12-20T10:12:30.3663691Z PASS P65 80 encrypted download, wrong password refusal and isolated restore
+2026-12-20T10:12:31.6970540Z PASS P67 01 boot offline, public cache excludes private routes
+2026-12-20T10:12:32.1413698Z PASS P67 03 mobile preference limit and persistence on reload
+2026-12-20T10:12:33.1964512Z PASS P67 11/59/80 reader focus, related volumes, encrypted export and isolated restore
+2026-12-20T10:12:35.8952958Z PASS P63 M65 safety profile A/B session scope, no-store and no persisted credentials
+2026-12-20T10:12:38.4426181Z PASS P63 M77 user role from server, no admin UI for either member
+2026-12-20T10:12:39.3830384Z PASS P63 M67 safety read-only Mensile comparison does not grant entitlement
+2026-12-20T10:12:40.3150826Z PASS P63 M68 safety read-only Annuale comparison does not grant entitlement
+2026-12-20T10:12:41.5092701Z PASS P63 M80 API authenticated export by owner, A/B privacy and no-store
+2026-12-20T10:12:45.2364466Z PASS P63 M80 UI download A and B, scoped private export in memory, no retained file
+2026-12-20T10:12:46.8274371Z PASS logout, new login, persistent private journal

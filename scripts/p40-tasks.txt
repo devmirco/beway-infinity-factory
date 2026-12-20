@@ -1,0 +1,18 @@
+P40 Importazione volontaria della bozza esistente del Branco
+P40 Anteprima letterale protetta da markup eseguibile
+P40 Consenso per singola esportazione invalidato a ogni modifica
+P40 Copia negli appunti previa conferma
+P40 Condivisione nativa con gestione annullamento
+P40 Cancellazione della bozza locale e pulizia al cambio vista
+P41 Inserimento incontri con titolo, durata, orario e luogo
+P41 Gestione di errore di salvataggio senza perdita del modulo
+P41 Modifica incontro a identificatore invariato
+P41 Eliminazione incontro con conferma
+P41 Avviso di sovrapposizione delle fasce orarie
+P41 Separazione cronologica degli incontri passati e futuri
+P41 Esportazione di un incontro in calendario ICS con orario UTC
+P41 Escape e ripiegamento righe ICS entro 75 byte
+P41 Esportazione collettiva degli incontri in corso e futuri
+P40 Preparazione segnalazione privata per motivo e riferimento
+P40 Download del testo della segnalazione dopo conferma
+P40 Informativa su provenienza dei dati e limiti del consenso locale

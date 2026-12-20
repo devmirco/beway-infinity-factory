@@ -1,0 +1,26 @@
+#bw17-entry,#bw17{box-sizing:border-box;color:#fff9eb;background:linear-gradient(125deg,#20192b,#0d1016 72%);border:1px solid #735b32;border-radius:20px;padding:1rem;font:1rem/1.45 system-ui;overflow-wrap:anywhere}
+#bw17-entry{max-width:100%;margin:1rem auto;width:42rem}
+#bw17-entry>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem}
+#bw17-entry h2,#bw17 h2{color:#ffdc81;font-size:1.2rem;margin:0 0 .6rem}
+#bw17{width:min(94vw,38rem);max-height:88dvh;margin:auto;overscroll-behavior:contain}
+#bw17::backdrop{background:#04040adb;backdrop-filter:blur(5px)}
+body:has(#bw17[open]){overflow:hidden}
+#bw17>header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;position:sticky;top:-1rem;background:#17141f;z-index:3;padding:.5rem 0}
+#bw17-entry button,#bw17 button,#bw17 input[type=number]{font:inherit;color:#fff7de;min-height:44px;background:#282333;border:1px solid #a68e61;border-radius:12px;padding:.55rem;cursor:pointer;white-space:normal;max-width:100%;box-sizing:border-box}
+#bw17 input[type=number]{display:block;width:100%;margin:.3rem 0 1rem}
+#bw17-entry button:hover,#bw17 button:hover{border-color:#ffdc81}
+#bw17-entry :focus-visible,#bw17 :focus-visible{outline:3px solid #61ffcf;outline-offset:2px}
+#bw17-entry{padding:.75rem;max-width:100%;margin:.65rem auto}
+#bw17-entry>div,#bw17-entry details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
+#bw17-entry summary,#bw17 summary{color:#ffdc81;padding:.65rem .25rem;cursor:pointer;min-height:44px}
+#bw17-entry>div button{font-weight:600;background:linear-gradient(125deg,#362042,#171723);border-color:#a88b53}
+#bw17 .bw-lock label{display:block;margin:.75rem 0}
+#bw17 .bw-lock input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font:inherit;color:#fff;background:#100f19;border:1px solid #aa9565;border-radius:10px;padding:.65rem;min-height:44px}
+#bw17 .bw-lock input[type=checkbox]{width:22px;height:22px;vertical-align:middle;accent-color:#ffdc81}
+#bw17 .bw-lock [hidden]{display:none}
+#bw17 .bw-safe-bar{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+#bw-safe{color:#a7edd8;flex-basis:100%}
+#bw17 button:disabled{opacity:.6;cursor:default}
+#bw17>header{z-index:20}
+#bw17>header h2{margin:0}
+#bw17-entry button{font-size:.92rem}

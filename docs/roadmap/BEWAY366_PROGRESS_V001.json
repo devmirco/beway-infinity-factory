@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-15 · Europe/Rome",
+  "recorded_local": "2026-12-20 · Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,18 +13,18 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 101,
-  "missing_atomic_gates": 304,
-  "done_pct": 24.9,
-  "missing_pct": 75.1,
+  "verified_atomic_gates": 272,
+  "missing_atomic_gates": 133,
+  "done_pct": 67.2,
+  "missing_pct": 32.8,
   "module_status_counts": {
-    "IN_CORSO": 23,
-    "DA_FARE": 36,
-    "BLOCCATO": 22
+    "IN_CORSO": 55,
+    "BLOCCATO": 21,
+    "DA_FARE": 5
   },
   "full_production_modules_verified": 0,
   "release_gate": "BLOCCATO",
-  "staging_frontend": "https://beway366-pwa-p7-v028-staging.crabbyeco.workers.dev/366/#sentiero",
+  "staging_frontend": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi",
   "staging_backend": "https://beway366-api-staging-v090.crabbyeco.workers.dev/api/v1/health",
   "modules": [
     {
@@ -41,10 +41,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "api": null,
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": null
       },
-      "confirmed_atomic_gates": 2,
+      "confirmed_atomic_gates": 3,
       "blocker": null
     },
     {
@@ -61,10 +61,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "api": null,
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 4,
       "blocker": "Guida orientativa quattro passi verificata su guest e fixture; manca onboarding completo di consenso, preferenze, prima sessione reale e ripresa cross-device. E2E e manuali sono prove parziali, non accettazione del workflow intero."
     },
     {
@@ -76,15 +76,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/preferenze",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -139,12 +139,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "I 15 disallineamenti giorno-volume non sono ancora riconciliati con gli originali; API /calendar specifica incompleta"
     },
     {
@@ -159,12 +159,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
-        "api": null,
-        "e2e": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "safety": "https://github.com/devmirco/beway-infinity-factory/blob/main/protection/PROTECTED_LIVE_3D.json",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -179,12 +179,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 5,
       "blocker": "P7 visualizza 7 rami da API con 10 volumi per ramo; i 15 scarti giorno-volume restano da riconciliare su originali canonici."
     },
     {
@@ -201,10 +201,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "P7 documenta IL MARE come giorno 366; conferma editoriale originale, fruizione e sblocco positive ancora BLOCCATI."
     },
     {
@@ -219,12 +219,12 @@
       "status": "BLOCCATO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Inventario e diritti dei 70 volumi mancanti"
     },
     {
@@ -238,13 +238,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": "Documenti e lettori autorizzati senza condivisione privata"
     },
     {
@@ -376,15 +376,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/volumi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -416,16 +416,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "BLOCCATO",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/workbook",
         "api": null,
         "e2e": null,
-        "safety": null,
-        "docs": null
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": "Sette workbook originali da acquisire/verificare"
+      "confirmed_atomic_gates": 3,
+      "blocker": "Restano da verificare i permessi online e il salvataggio degli esercizi."
     },
     {
       "id": 21,
@@ -441,10 +441,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Backend v0.9.0 non applica whitelist esatta otto chiavi Ruota, nonostante input UI e POST/GET 0–10 verificati."
     },
     {
@@ -461,10 +461,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Backend v0.9.0 non applica whitelist esatta cinque livelli Maslow, nonostante input UI e POST/GET 0–10 verificati."
     },
     {
@@ -476,15 +476,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/spazio",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -496,15 +496,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/spazio",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -516,15 +516,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p17-v029-staging.crabbyeco.workers.dev/366/#oggi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -540,11 +540,11 @@
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "api": null,
-        "e2e": null,
-        "safety": null,
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 2,
+      "confirmed_atomic_gates": 4,
       "blocker": "Pratiche 1% riusa Obiettivi e microazioni locali, senza aggiungere CRUD multiutente e ripresa tra dispositivi. Navigazione testata; API e accettazione positiva restano BLOCCATE."
     },
     {
@@ -556,15 +556,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p17-v029-staging.crabbyeco.workers.dev/366/#oggi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -579,12 +579,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49528524318",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 5,
       "blocker": "Solo indice Academy dei 70 volumi con metadati server, NON lezioni, quiz, esercizi e progressi didattici completi; 15 scarti non riconciliati."
     },
     {
@@ -596,15 +596,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/esercizi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -616,15 +616,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/studio",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -636,15 +636,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/studio",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -696,15 +696,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p17-v029-staging.crabbyeco.workers.dev/366/#oggi",
         "api": null,
         "e2e": null,
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 2,
       "blocker": null
     },
     {
@@ -736,15 +736,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -778,13 +778,13 @@
       "priority": "P1",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": "XP positivo deve derivare da completamento reale con receipt"
     },
     {
@@ -816,15 +816,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -836,15 +836,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -856,15 +856,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -919,12 +919,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 5,
       "blocker": "P7 riepilogo personale da stato server, filtri rami e 366 tappe reali. NON è riepilogo finale dell'intero percorso con tutti i media, badge e cross-device."
     },
     {
@@ -956,15 +956,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/cerchi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1016,15 +1016,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1036,15 +1036,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/incontri",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1056,15 +1056,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/cerchi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1076,15 +1076,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1096,15 +1096,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/incontri",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1116,15 +1116,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -1136,15 +1136,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
         "e2e": null,
-        "safety": null,
-        "docs": null
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 3,
       "blocker": null
     },
     {
@@ -1156,15 +1156,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1176,15 +1176,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": null
     },
     {
@@ -1196,15 +1196,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/lettura",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1216,15 +1216,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/esercizi",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1236,15 +1236,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1256,15 +1256,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1276,15 +1276,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": null
     },
     {
@@ -1321,10 +1321,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49502023171",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "GET /account/export esporta profilo, journey e diario ma non tutte le categorie GDPR; PATCH profilo, delete e conflitti multi-device ancora non verificati."
     },
     {
@@ -1361,10 +1361,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Prezzi ricorrenti mensili UI verificati; pagamento PayPal sandbox e sicurezza endpoint checkout non ancora disponibili."
     },
     {
@@ -1381,10 +1381,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Prezzi ricorrenti annuali UI verificati; pagamento PayPal sandbox e rinnovo non ancora collaudati."
     },
     {
@@ -1418,13 +1418,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "api": null,
         "e2e": null,
-        "safety": null,
-        "docs": null
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 3,
       "blocker": "Webhook PayPal firmato con evento reale e riconciliazione non collaudati"
     },
     {
@@ -1438,13 +1438,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50610965919",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9f9836b821a25beea0b34a21e14b31eb5fd10be5/docs/manuals/P75.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": "Cancellazione e stato di accesso residuo PayPal non collaudati"
     },
     {
@@ -1538,13 +1538,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 4,
       "blocker": "Integrità editoriale 70 volumi e diritti non dimostrati, solo 3D hash test"
     },
     {
@@ -1556,15 +1556,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
-        "api": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "e2e": null,
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 3,
       "blocker": null
     },
     {
@@ -1576,15 +1576,15 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P1",
-      "status": "DA_FARE",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": null,
         "e2e": null,
         "safety": null,
-        "docs": null
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 2,
       "blocker": null
     },
     {
@@ -1618,13 +1618,13 @@
       "priority": "P0",
       "status": "BLOCCATO",
       "evidence": {
-        "ui": null,
-        "api": null,
-        "e2e": null,
-        "safety": null,
-        "docs": null
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/spazio",
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50609934228",
+        "docs": "https://github.com/devmirco/beway-infinity-factory/blob/9fcbaae1c512278d439a949996be04177c9ad2bb/docs/manuals/P66.md"
       },
-      "confirmed_atomic_gates": 0,
+      "confirmed_atomic_gates": 5,
       "blocker": "Hostinger runtime, migrazioni e restore indipendente non collaudati"
     },
     {
@@ -1638,22 +1638,77 @@
       "priority": "P0",
       "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
         "api": "https://beway-infinity-factory-oneplay.crabbyeco.workers.dev/",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49540182838",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "SW offline cache pubblica con query versione verificata con reload vero e 14/14 Chromium; security/rate-limit, recupero, backup, WAF e mobile fisico non certificati."
     }
   ],
   "last_verified_increment": {
-    "version": "P7 MULTISTREAM v0.28.1",
-    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548542675",
-    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49548568121",
-    "delta_atomic_gates": 7,
-    "description": "Two independent frontend streams: server-sourced 366-day map and compact native keyboard/mobile navigation, source-lock/negative-fixture/7 protected 3D 30/30 PASS, PWA/offline/a11y 17/17 PASS, real Gemini A/B staging 16/16 PASS = 63/63; Escape dialog bug fixed and query-safe public SW v0281. Six QA synthetic accounts across three runs cleaned from staging D1; remaining_p7=0. Media/receipt/15-mapping/PayPal/physical devices unverified.",
-    "production_unmodified": true
+    "version": "P82 · v0.34.0 staging",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50611659242",
+    "other_evidence": "https://github.com/devmirco/beway-infinity-factory/blob/2f8fdc65071fab52b76ed74efbe7eb76d09ae3d4/docs/manuals/P82.md",
+    "delta_atomic_gates": 43,
+    "description": "33 verifiche tecniche parziali e 10 voci di guida. Riepilogo personale, settimana, gruppi locali, guida predefinita e sintesi da journey, ricerca lessicale e diagnostica. Nessun punto per la riproduzione dei media, nessuna attestazione professionale.",
+    "production_unmodified": true,
+    "groups": {
+      "ui": [
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        56,
+        58,
+        78,
+        81
+      ],
+      "api": [
+        7,
+        40,
+        55,
+        58
+      ],
+      "e2e": [
+        7,
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        58,
+        76
+      ],
+      "safety": [
+        2,
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        56,
+        58,
+        59
+      ],
+      "docs": [
+        36,
+        40,
+        42,
+        50,
+        53,
+        55,
+        56,
+        58,
+        76,
+        78
+      ]
+    }
   }
 }

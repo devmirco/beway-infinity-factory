@@ -1,0 +1,40 @@
+2026-12-20T09:52:46.0186210Z PASS guest denied 7 original workbooks
+2026-12-20T09:52:49.5281479Z PASS register A mobile
+2026-12-20T09:52:51.7443242Z PASS register B desktop
+2026-12-20T09:52:52.1974168Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:52.6766546Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:53.1436411Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:53.6078565Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:54.0720808Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:54.5446005Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:54.9929936Z workbook status/size/cache 403 0 private, no-store
+2026-12-20T09:52:54.9930989Z PASS member denied subscriber-only content
+2026-12-20T09:52:55.9186780Z PASS 366 real dates and 15 resolved mismatches
+2026-12-20T09:53:00.3228045Z PASS server journal create and re-read
+2026-12-20T09:53:09.0621999Z PASS server wheel and Maslow
+2026-12-20T09:53:09.9777723Z PASS B has no A private data
+2026-12-20T09:53:10.9598787Z PASS consent on and revoke with journal always excluded
+2026-12-20T09:53:13.6398933Z PASS server evidence, unverified media blocks XP and next day
+2026-12-20T09:53:14.8199669Z PASS P64 08/10 366 unique rows, consistent 7x10 volume mapping A/B
+2026-12-20T09:53:15.6256545Z PASS P64 09 extra day 2028-01-01 stays locked after calendar navigation
+2026-12-20T09:53:16.5227635Z PASS P64 28/41 day one challenge, action and evening sign isolated A/B
+2026-12-20T09:53:18.4559378Z PASS P64 38/45 XP and progress in browser match server after refused completion
+2026-12-20T09:53:19.8788664Z PASS P64 76 media state matches journey and no unsigned streams are served
+2026-12-20T09:53:20.1683425Z PASS P64 76 seven protected 3D assets match pinned original SHA-256 bytes on staging
+2026-12-20T09:53:21.3516470Z PASS P65 isolated staging contexts and new encrypted local archive
+2026-12-20T09:53:22.1495480Z PASS P65 23 emotions local create, update and reload
+2026-12-20T09:53:22.9176727Z PASS P65 24 contacts local create, update and reload
+2026-12-20T09:53:23.6879259Z PASS P65 25 habits local create, update and reload
+2026-12-20T09:53:35.0693986Z PASS P65 27 reduced motion, real 4/6 cycle, pause and saved session
+2026-12-20T09:53:35.6905698Z PASS P65 23/24/25/27 no automatic sharing, no cleartext, B isolated
+2026-12-20T09:53:36.3755270Z PASS P65 80 encrypted download, wrong password refusal and isolated restore
+2026-12-20T09:53:38.2526421Z PASS P67 01 boot offline, public cache excludes private routes
+2026-12-20T09:53:38.7594163Z PASS P67 03 mobile preference limit and persistence on reload
+2026-12-20T09:53:39.8754187Z PASS P67 11/59/80 reader focus, related volumes, encrypted export and isolated restore
+2026-12-20T09:53:42.4986838Z PASS P63 M65 safety profile A/B session scope, no-store and no persisted credentials
+2026-12-20T09:53:45.0636806Z PASS P63 M77 user role from server, no admin UI for either member
+2026-12-20T09:53:46.0337767Z PASS P63 M67 safety read-only Mensile comparison does not grant entitlement
+2026-12-20T09:53:46.9947091Z PASS P63 M68 safety read-only Annuale comparison does not grant entitlement
+2026-12-20T09:53:48.1734577Z PASS P63 M80 API authenticated export by owner, A/B privacy and no-store
+2026-12-20T09:53:51.9625540Z PASS P63 M80 UI download A and B, scoped private export in memory, no retained file
+2026-12-20T09:53:53.5718310Z PASS logout, new login, persistent private journal
