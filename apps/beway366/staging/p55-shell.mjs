@@ -1,3 +1,8 @@
+import {mount as step76} from './p76.mjs';
+import {mount as step77} from './p77.mjs';
+import {mount as step78} from './p78.mjs';
+import {mount as step79} from './p79.mjs';
+import {mount as step82} from './p82.mjs';
 import {mount as step69} from './p69.mjs';
 import {mount as step70} from './p70.mjs';
 import {mount as step71} from './p71.mjs';
@@ -99,7 +104,9 @@ tools.push(['I sette workbook',workbooks]);
 slugs.push('workbook');primary.push(21);
 tools.push(['Missioni e progressi',step69],['Tutor di ripasso',step70],['Navigazione vocale',step71],['Il mio abbonamento',step72],['Riprendi il percorso',step75]);
 slugs.push('missioni','tutor','voce','abbonamento','suggerimenti');primary.push(22,23,24,25,26);
-const privateIds=[16,15,10,9,19,11,18,12,20,23];
+tools.push(['Traguardi e settimana',step76],['Assistente con fonti',step77],['Gruppi di lettura',step78],['Diagnostica',step79],['Esplora per tema',step82]);
+slugs.push('traguardi','fonti','gruppi','diagnostica','temi');primary.push(27,28,29,30,31);
+const privateIds=[16,15,10,9,19,11,18,12,20,23,29];
 function inside(root,initial){
  const nav=document.createElement('select');nav.className='bw-switch';nav.setAttribute('aria-label','Cambia strumento privato');
  for(const id of privateIds)nav.add(new Option(tools[id][0],slugs[id]));
@@ -132,7 +139,7 @@ function preferences(root){
  form.onsubmit=e=>{e.preventDefault();const ids=[...form.querySelectorAll('input:checked')].map(x=>Number(x.value));if(ids.length>3){out.textContent='Scegli al massimo tre voci.';return}commit(ids)};
  form.querySelector('[type=button]').onclick=()=>{commit([8,15,16]);for(const x of form.querySelectorAll('input'))x.checked=readPref().includes(+x.value)}
 }
-const routes={oggi:primary,biblioteca:[21,9,19,7],giorno:[15,17],calendario:[8,0],sentiero:[8,22,26],pratiche:[10,1],diario:[17,10,15],academy:[11,18,21,23],branco:[12,20,3],profilo:[13,25,16,14,24,26,5,6],onboarding:[14],laboratorio:[10,11]};
+const routes={oggi:primary,biblioteca:[31,21,9,19,7,28],giorno:[15,17],calendario:[8,0],sentiero:[8,22,26,27],pratiche:[10,1],diario:[17,10,15],academy:[11,18,21,23],branco:[12,20,3,29],profilo:[13,30,25,16,14,24,26,5,6],onboarding:[14],laboratorio:[10,11]};
 function install(force=false){
  const route=location.hash.slice(1).split('/')[0]||'percorso';
  const old=app.querySelector('#bw17-entry');

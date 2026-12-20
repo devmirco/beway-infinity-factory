@@ -32,3 +32,12 @@ jobs:
           node --check scripts/p8-p17-contract-unit.test.mjs
       - name: Verify isolated contract guards
         run: node --test scripts/p8-p17-contract-unit.test.mjs
+
+      - name: P82 one-time staging acceptance
+        if: github.event.pull_request.number == 7 && github.event.before == '9e4e6f1e138112afebeeb2f0ab37e0de507d015a' && github.run_attempt == 1
+        env:
+          BW_QA_RUN: qa62_1c0da0947d2c
+        run: |
+          npm install --prefix .qa-run --no-save --ignore-scripts playwright@1.58.2
+          cp scripts/p82-live.mjs scripts/qa*.mjs .qa-run/
+          CHROME_BIN=$(command -v google-chrome) node .qa-run/p82-live.mjs
