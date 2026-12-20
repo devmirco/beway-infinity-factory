@@ -44,8 +44,8 @@ try{
  if(accounts.length===2){
  const [a,b]=accounts,p=a.p;
  await check('member denied subscriber-only content',async()=>{
-  const r=await p.request.get(root+'media/workbooks/1');console.log('workbook status/size/cache',r.status(),(await r.body()).length,r.headers()['cache-control']);assert.equal(r.status(),403);assert.equal((await r.body()).length,0);
-  assert.match(r.headers()['cache-control'],/no-store/)
+  for(let i=1;i<=7;i++){const r=await p.request.get(root+'media/workbooks/'+i);console.log('workbook status/size/cache',r.status(),(await r.body()).length,r.headers()['cache-control']);assert.equal(r.status(),403);assert.equal((await r.body()).length,0);
+  assert.match(r.headers()['cache-control'],/no-store/)}
  });
  await check('366 real dates and 15 resolved mismatches',async()=>{
   await open(p,'tappe');await p.locator('.bw21 summary').click();await p.locator('.bw21-check').click();

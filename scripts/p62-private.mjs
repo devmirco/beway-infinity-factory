@@ -8,7 +8,7 @@ export async function workbook(request,env,books,hashes){
  const cookie=request.headers.get('Cookie');
  if(!cookie)return reject(401);
  try{
-  const response=await env.API.fetch(new Request(new URL('/api/v1/me',url),{headers:{Cookie:cookie,Accept:'application/json'},redirect:'error'}));
+  const response=await env.API.fetch(new Request(new URL('/api/v1/me',url).toString(),{headers:{Cookie:cookie,Accept:'application/json'},redirect:'manual'}));
   if(!response.ok)return reject(response.status===401?401:503);
   const me=await response.json(),e=me.entitlement;
   if(me.ok!==true||!me.user?.id||me.user.status!=='active'||e?.server_verified!==true||e.product_id!=='BEWAY366_INFINITY'||e.entitlement!=='BEWAY366_FULL_ACCESS'||e.status!=='active'||e.has_full_access!==true)return reject(403);

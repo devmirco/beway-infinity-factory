@@ -34,9 +34,9 @@ jobs:
         run: node --test scripts/p8-p17-contract-unit.test.mjs
 
       - name: P68 one-time staging acceptance
-        if: github.event.pull_request.number == 7 && github.event.before == 'deeb5ddec3fbf152456e3ad337647700406a30b0' && github.run_attempt == 1
+        if: github.event.pull_request.number == 7 && github.event.before == 'b79d41c173104a6d33a1c5d961809882bc5ac5c4' && github.run_attempt == 1
         env:
-          BW_QA_RUN: qa62_d70423c0dde0
+          BW_QA_RUN: qa62_66133d6612c7
         run: |
           npm install --prefix .qa-run --no-save --ignore-scripts playwright@1.58.2
           cp scripts/p68-live.mjs scripts/qa6*.mjs .qa-run/
