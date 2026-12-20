@@ -2,7 +2,9 @@
 
 **Versione:** 15/12/2026, Europe/Rome. **Obiettivo direzione:** 20/12/2026. **Fonte primaria:** [Master canonico 81 moduli](https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit).
 
-**Progresso verificato parziale:** **29.4% FATTO / 70.6% MANCANTE**, ossia 119/405 sottogate con evidenza. Questi non sono moduli completi: **0/81 moduli dichiarati production-ready; release BLOCCATA**. Il JSON è la fonte del conteggio: [BEWAY366_PROGRESS_V001.json](BEWAY366_PROGRESS_V001.json).
+**Progresso verificato parziale:** **30.6% FATTO / 69.4% MANCANTE**, ossia 124/405 sottogate con evidenza. Questi non sono moduli completi: **0/81 moduli dichiarati production-ready; release BLOCCATA**. Il JSON è la fonte del conteggio: [BEWAY366_PROGRESS_V001.json](BEWAY366_PROGRESS_V001.json).
+
+20/12/2026 · [P62](https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970) · Calendario e rami da journey, interfaccia workbook provata in locale con sette originali, isolamento Ruota e Maslow tra due account. Il controllo abbonati resta aperto.
 
 17/12/2026 · [P55 sullo stesso staging](https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi) · 6 prove frontend parziali. Lettura delle schede, esercizi derivati, cerchi e iniziative locali. Conferma giorno e diario online con fixture.
 
@@ -74,7 +76,7 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 ### 06. calendario · P0 · IN_CORSO
 
 - [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per calendario; verificare il flusso con dati reali.
-- [ ] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a calendario; nessun payload inventato.
+- [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a calendario; nessun payload inventato.
 - [x] **Test di accettazione · ChatGPT:** Calendario 01/01/2027–01/01/2028 senza duplicati e mapping canonico. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
 - [x] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per calendario.
 - [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
@@ -90,7 +92,7 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 ### 08. sette rami · P0 · IN_CORSO
 
 - [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per sette rami; verificare il flusso con dati reali.
-- [ ] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a sette rami; nessun payload inventato.
+- [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a sette rami; nessun payload inventato.
 - [x] **Test di accettazione · ChatGPT:** Sette rami e 10 volumi per ramo senza paywall dedicato. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per sette rami.
 - [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
@@ -197,21 +199,21 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [x] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per Diario.
 - [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
-### 20. sette workbook · P0 · BLOCCATO
+### 20. sette workbook · P0 · IN_CORSO
 
-- [ ] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per sette workbook; verificare il flusso con dati reali.
+- [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per sette workbook; verificare il flusso con dati reali.
 - [ ] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a sette workbook; nessun payload inventato.
 - [ ] **Test di accettazione · ChatGPT:** Sette workbook originali verificati, consultazione ed esercizi salvati. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
 - [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per sette workbook.
 - [ ] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
-**Blocco verificato:** Sette workbook originali da acquisire/verificare.
+**Blocco verificato:** Restano da verificare i permessi online e il salvataggio degli esercizi..
 
 ### 21. ruota della vita con otto aree e valori 0–10 · P0 · IN_CORSO
 
 - [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per ruota della vita con otto aree e valori 0–10; verificare il flusso con dati reali.
 - [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a ruota della vita con otto aree e valori 0–10; nessun payload inventato.
 - [x] **Test di accettazione · ChatGPT:** Ruota otto chiavi canoniche 0–10, salvataggio, storico e rifiuto schema errato. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
-- [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per ruota della vita con otto aree e valori 0–10.
+- [x] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per ruota della vita con otto aree e valori 0–10.
 - [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ### 22. piramide di Maslow con cinque livelli e valori 0–10 · P0 · IN_CORSO
@@ -219,7 +221,7 @@ Ogni modulo possiede **5 micro-gate**: UI, API/dati, E2E, sicurezza e documentaz
 - [x] **UI · ChatGPT:** implementare schermata mobile, focus, touch, loading/empty/error e deep link per piramide di Maslow con cinque livelli e valori 0–10; verificare il flusso con dati reali.
 - [x] **API e dati · Gemini:** definire e implementare contratto versionato, dati per account e fonti/autorizzazioni pertinenti a piramide di Maslow con cinque livelli e valori 0–10; nessun payload inventato.
 - [x] **Test di accettazione · ChatGPT:** Maslow cinque chiavi canoniche 0–10, storico e rifiuto chiavi extra. Verificare su Cloudflare staging con utente A/B e controlli negativi quando pertinenti.
-- [ ] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per piramide di Maslow con cinque livelli e valori 0–10.
+- [x] **Safety · Gemini per server, ChatGPT per client:** protezione degli oggetti, integrità e diritti dei media, privacy, cache privata, errori e retry rilevanti per piramide di Maslow con cinque livelli e valori 0–10.
 - [x] **Manuali vivi · ChatGPT:** capitolo tecnico + pagina utente, link alla build effettiva, run E2E, versione, screenshot reali verificati, limiti espliciti.
 
 ### 23. emozioni · P1 · IN_CORSO

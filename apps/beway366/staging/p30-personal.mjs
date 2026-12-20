@@ -24,7 +24,7 @@ export function mount(root) {
   area.innerHTML=`<style>
   .bw30{color:#fff8e9;line-height:1.55;overflow-wrap:anywhere;max-width:38rem;margin:auto}
   .bw30 *{min-width:0;box-sizing:border-box}
-  .bw30 article,.bw30 form{padding:1rem;margin-block:.8rem;border:1px solid #d4af374f;border-radius:18px;background:linear-gradient(145deg,#191920,#0b0c11)}
+  .bw30 article,.bw30 section,.bw30 form{padding:1rem;margin-block:.8rem;border:1px solid #d4af374f;border-radius:18px;background:linear-gradient(145deg,#191920,#0b0c11)}
   .bw30 :is(select,input,textarea,button){border:1px solid #938971;color:#fff8e9;background:#17171f;font:inherit;font-size:1rem;max-width:100%;min-height:44px;border-radius:12px;padding:.5rem}
   .bw30 :is(select,input,textarea){display:block;width:100%;margin-bottom:.75rem;accent-color:#ffd873}
   .bw30 input[type=range]{padding:0}
@@ -35,7 +35,7 @@ export function mount(root) {
   .bw30 h3{color:#ffdf80}
   .bw30 svg{display:block;width:100%;max-width:16rem;margin:auto}
   .bw30 article p{white-space:pre-wrap}
-  </style><p>Solo su questo dispositivo, nello spazio cifrato. Nessuna condivisione automatica. Per le relazioni usa iniziali o soprannomi.</p>`
+  </style><p>Le fotografie e gli appunti locali restano nello spazio cifrato. Ruota e Maslow hanno anche schede online separate. Nessuna condivisione automatica. Per le relazioni usa iniziali o soprannomi.</p>`
   const menu=el('select',null,{'ariaLabel':'Strumento personale'})
   pages.forEach((name,i)=>menu.add(new Option(name,i)))
   const status=el('p','',{role:'status'}), body=el('div')
@@ -163,6 +163,7 @@ export function mount(root) {
       }
       sliders.forEach(t=>t.oninput=draw)
       draw()
+      stop=onlineAssessment(i,labels,list)
       submit('Salva fotografia',()=>{
         const values=assertScores(Object.fromEntries(labels.map((n,j)=>[n,+sliders[j].value])),labels)
         save([{date:day(),values},...data])
@@ -229,4 +230,127 @@ export function mount(root) {
   menu.onchange=()=>render()
   render()
   return ()=>{active=false;stop();area.replaceChildren();area.remove()}
+}
+
+// P58 uses the staging P4 contract. Only the separate online controls can
+// produce a POST. Neither example values nor local snapshots prefill them.
+function onlineAssessment(index,labels,list){
+  const [path,field,keys]=index===5
+    ?['/life-wheel','scores',['salute','relazioni','lavoro','denaro','crescita','ambiente','svago','senso']]
+    :['/maslow','levels',['fisiologici','sicurezza','appartenenza','stima','autorealizzazione']]
+  const controller=new AbortController()
+  const box=el('section',null)
+  list.before(box)
+  const status=el('p','',{role:'status'})
+  const edit=el('div',null)
+  const load=button('Carica dal server',()=>sync(false))
+  const clear=button('Chiudi scheda online',()=>{reset();status.textContent='Scheda chiusa.'})
+  box.append(el('h4',pages[index]+' · account di prova'),
+    el('p','Usa solo dati fittizi. I valori online sono separati dalle fotografie locali. Caricare di nuovo sostituisce le modifiche online non salvate.'),
+    load,status,edit,clear)
+  let owner=null, baseline=null, controls=[], busy=false
+  function reset(){
+    edit.replaceChildren()
+    owner=null
+    baseline=null
+    controls=[]
+    clear.hidden=true
+  }
+  reset()
+  const changed=Symbol(),session=Symbol(),conflict=Symbol()
+  async function request(route,payload,token){
+    const headers={Accept:'application/json'}
+    const init={method:'GET',headers,credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(18000)])}
+    if(payload){
+      init.method='POST'
+      init.body=JSON.stringify({[field]:payload})
+      headers['Content-Type']='application/json'
+      headers['X-CSRF-Token']=token
+    }
+    const response=await fetch('/366/api/v1'+route,init)
+    if([401,403].includes(response.status))throw session
+    if(!response.ok)throw Error()
+    const result=await response.json()
+    if(result?.ok!==true)throw Error()
+    return result
+  }
+  async function identify(){
+    const me=await request('/me')
+    const id=me.user?.id, csrf=me.csrf_token
+    if(!id||!['string','number'].includes(typeof id)||typeof csrf!=='string'||!csrf.trim())throw session
+    if(owner!==null&&owner!==id)throw changed
+    owner=id
+    return csrf
+  }
+  async function read(){
+    const result=await request(path)
+    return result[field]===null?null:assertScores(result[field],keys)
+  }
+  const equal=(a,b)=>a===b||Boolean(a&&b&&keys.every(k=>a[k]===b[k]))
+  function show(values){
+    baseline=values
+    edit.replaceChildren()
+    clear.hidden=false
+    const save=button('Salva sul server',()=>sync(true))
+    const update=()=>{
+      save.disabled=controls.some(c=>c.value==='')||keys.every((k,j)=>baseline?.[k]===Number(controls[j].value))
+    }
+    controls=labels.map((title,j)=>{
+      const label=el('label',title)
+      const input=el('select',null,{required:true,autocomplete:'off'})
+      input.add(new Option('Scegli da 0 a 10',''))
+      for(let v=0;v<=10;v++)input.add(new Option(String(v),String(v)))
+      input.value=values?String(values[keys[j]]):''
+      input.onchange=update
+      label.append(input)
+      edit.append(label)
+      return input
+    })
+    update()
+    edit.append(save)
+  }
+  async function sync(write){
+    if(busy||controller.signal.aborted)return
+    let sent=false,proposed
+    if(write){
+      if(owner===null||controls.length!==keys.length||controls.some(c=>c.value===''))return
+      proposed=assertScores(Object.fromEntries(keys.map((k,j)=>[k,Number(controls[j].value)])),keys)
+      if(equal(proposed,baseline)||!confirm('Salvare questi valori fittizi sul server dell’account di prova?'))return
+    }else reset()
+    busy=true
+    load.disabled=clear.disabled=edit.inert=true
+    status.textContent='Verifica della sessione…'
+    try{
+      await identify()
+      const current=await read()
+      const token=await identify()
+      if(!write){
+        show(current)
+        status.textContent=current?'Valori letti dal server.':'Nessuna valutazione online. Seleziona tutti i valori.'
+      }else{
+        if(!equal(current,baseline))throw conflict
+        status.textContent='Salvataggio e rilettura…'
+        sent=true
+        const echo=await request(path,proposed,token)
+        if(!equal(assertScores(echo[field],keys),proposed))throw Error()
+        const fresh=await read()
+        await identify()
+        if(!equal(proposed,fresh))throw Error()
+        show(fresh)
+        status.textContent='Valori salvati e riletti sul server.'
+      }
+    }catch(error){
+      if(controller.signal.aborted)return
+      if(error===changed||error===session||sent)reset()
+      status.textContent=sent?'Salvataggio non verificato. Ricarica dal server prima di riprovare.':
+        error===changed?'Account cambiato. Ricarica la scheda.':
+        error===session?'Sessione non verificata. Accedi con un account di prova.':
+        error===conflict?'I valori online sono cambiati. Ricarica prima di modificare.':
+        'Servizio non disponibile o dati non validi. Riprova.'
+    }finally{
+      busy=false
+      load.disabled=clear.disabled=edit.inert=false
+    }
+  }
+  return ()=>{controller.abort();reset();box.remove()}
 }

@@ -22,6 +22,37 @@ const entries = calendar.items.map(d=>{
   return {...day,weekday,month,matched,title,branchName:branch,volume,search};
 });
 
+// Read-only evidence: beway366-api-staging-v090 canonicalDay, 2026-12-16.
+// SHA-256 of JSON.stringify(VOLUME_RANGES) as deployed. A draft alone is insufficient.
+const rangesHash='0f3d8529637c5cae1114432cd58d218175c34afe4751dc46d3fbc07894b7979a';
+async function resolveDays(raw){
+  if(raw?.ok!==true||raw.contract_baseline!=='1.0.0'||raw.schema_version!=='1.2.0-draft'||
+     !Array.isArray(raw.days)||raw.days.length!==366)throw Error();
+  const days=[...raw.days].sort((a,b)=>a.day_number-b.day_number);
+  const ranges=[];
+  for(const [index,d] of days.entries()){
+    const n=index+1, j=plan.get(n);
+    if(d.day_number!==n||d.is_extra_day!==(n===366)||d.title!==(n===366?'IL MARE':j.title)||
+       d.volume_id!==j.volume_id||d.branch_id!==j.branch_id||d.volume_title!==j.volume_title||
+       j.editorial_date!==dayDetails(n).iso)throw Error();
+    const last=ranges.at(-1);
+    if(last&&last[0]===d.volume_id&&last[1]===d.branch_id&&last[2]===d.volume_title)last[4]=n;
+    else ranges.push([d.volume_id,d.branch_id,d.volume_title,n,n]);
+  }
+  const bytes=new TextEncoder().encode(JSON.stringify(ranges));
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==rangesHash)throw Error();
+  return entries.map(e=>{
+    if(e.matched)return e;
+    const j=plan.get(e.number);
+    const ref=calendar.items.find(x=>x.volume_id===j.volume_id&&x.branch_id===j.branch_id&&x.volume_title===j.volume_title);
+    if(!ref||ref.calendar_date===undefined)throw Error();
+    const volume=ref.volume_code,title=j.volume_title,branchName=ref.branch_code.slice(4);
+    const search=fold([e.iso,e.iso.split('-').reverse().join('/'),e.date,e.branch,title,branchName,volume].join(' '));
+    return {...e,volume,title,branchName,search,matched:true,fromServer:true};
+  });
+}
+
 export function mount(root) {
   const box=document.createElement('section');
   box.className='bw21';
@@ -56,6 +87,10 @@ export function mount(root) {
       <label>Volume<select name="volume"><option value="">Tutti i volumi</option><option value="?">Da confermare</option></select></label>
     </div>
     <small>Il colore indica il ritmo settimanale. Il ramo del volume può essere diverso. Aprire una tappa non la sblocca.</small>
+    <details><summary>Confronto con il percorso online</summary>
+      <small aria-live="polite" class="bw21-source"></small>
+      <button type="button" class="bw21-check">Verifica con il server</button>
+    </details>
     <p role="status" aria-atomic="true"></p>
     <button type="button" class="bw21-clear">Azzera filtri</button>
     <ul aria-label="Tappe trovate"></ul>
@@ -68,7 +103,32 @@ export function mount(root) {
     for(const [value,title] of options)select.add(new Option(title,String(value)));
   }
   month.selectedIndex=1;
-  let found, shown;
+  let found, shown, activeEntries=entries;
+  const controller=new AbortController();
+  const source=get('.bw21-source'), check=get('.bw21-check');
+  const conflicts=entries.filter(d=>!d.matched).length;
+  source.textContent=conflicts+' associazioni da confermare. Per confrontarle usa la tua sessione online.';
+  check.onclick=async()=>{
+    if(check.disabled)return;
+    check.disabled=true;
+    source.textContent='Verifica del percorso in corso…';
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch('/366/api/v1/journey',{credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal});
+      if(!response.ok)throw Error();
+      const resolved=await resolveDays(await response.json());
+      if(controller.signal.aborted||!box.isConnected)return;
+      activeEntries=resolved;
+      source.textContent=conflicts+' associazioni allineate al percorso di staging per questa consultazione. Specifica ancora in bozza.';
+      if(volume.value==='?')volume.value='';
+      volume.querySelector('option[value="?"]').remove();
+      check.hidden=true;
+      render();
+    }catch{
+      source.textContent='Confronto non disponibile. Restano '+conflicts+' associazioni da confermare. Controlla la sessione e riapri il calendario.';
+      check.disabled=controller.signal.aborted;
+    }finally{clearTimeout(timeout)}
+  };
   function appendPage(focus=false){
     const first=shown;
     for(const d of found.slice(first,first+31)){
@@ -79,7 +139,7 @@ export function mount(root) {
       time.dateTime=d.iso;
       time.textContent=d.date+' · '+d.branch;
       title.textContent='Giorno '+d.number+' · '+d.title;
-      detail.textContent=d.matched ? d.volume+' · Ramo '+d.branchName+' →' : 'Calendario e percorso da allineare →';
+      detail.textContent=d.matched ? d.volume+' · Ramo '+d.branchName+(d.fromServer?' · Percorso online':'')+' →' : 'Calendario e percorso da allineare →';
       a.append(time,title,detail);
       row.append(a);
       list.append(row);
@@ -93,7 +153,7 @@ export function mount(root) {
     prev.disabled=month.selectedIndex<=1;
     next.disabled=month.selectedIndex===0||month.selectedIndex===month.length-1;
     const q=fold(query.value), words=q.split(/\s+/);
-    found=entries.filter(d=>
+    found=activeEntries.filter(d=>
       (!month.value||month.value===d.month)&&
       (!weekday.value||Number(weekday.value)===d.weekday)&&
       (!volume.value||(volume.value==='?'?!d.matched:volume.value===d.volume))&&
@@ -112,5 +172,5 @@ export function mount(root) {
   more.onclick=()=>appendPage(true);
   root.replaceChildren(box);
   render();
-  return ()=>box.remove();
+  return ()=>{controller.abort();box.remove()};
 }

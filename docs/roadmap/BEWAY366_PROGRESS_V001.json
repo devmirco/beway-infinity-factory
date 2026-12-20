@@ -1,6 +1,6 @@
 {
   "schema": "beway366-progress-v1",
-  "recorded_local": "2026-12-17 · Europe/Rome",
+  "recorded_local": "2026-12-20 · Europe/Rome",
   "source_master": "https://docs.google.com/document/d/15YmEo1dKaqNk6O0781KlCDm_bRE3AejC/edit",
   "scope": "sottogate minimi con prove: UI visibile, API parziale, E2E rappresentativo, controllo safety, capitolo manuale. Un sotto-gate PASS non equivale al modulo completo. Nessun modulo è dichiarato pronto per la produzione.",
   "method": "5 evidenze atomiche per ciascuno degli 81 moduli canonici; ogni prova vale 1/405, tutte le assenze valgono 0; budget/tempi non fanno punteggio. Il punteggio descrive avanzamento minimo verificato, NON il grado di rilascio o il lavoro totale.",
@@ -13,13 +13,13 @@
   ],
   "total_modules": 81,
   "total_atomic_gates": 405,
-  "verified_atomic_gates": 119,
-  "missing_atomic_gates": 286,
-  "done_pct": 29.4,
-  "missing_pct": 70.6,
+  "verified_atomic_gates": 124,
+  "missing_atomic_gates": 281,
+  "done_pct": 30.6,
+  "missing_pct": 69.4,
   "module_status_counts": {
-    "IN_CORSO": 39,
-    "BLOCCATO": 22,
+    "IN_CORSO": 40,
+    "BLOCCATO": 21,
     "DA_FARE": 20
   },
   "full_production_modules_verified": 0,
@@ -139,12 +139,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "I 15 disallineamenti giorno-volume non sono ancora riconciliati con gli originali; API /calendar specifica incompleta"
     },
     {
@@ -179,12 +179,12 @@
       "status": "IN_CORSO",
       "evidence": {
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
-        "api": null,
+        "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49522434443",
         "safety": null,
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 3,
+      "confirmed_atomic_gates": 4,
       "blocker": "P7 visualizza 7 rami da API con 10 volumi per ramo; i 15 scarti giorno-volume restano da riconciliare su originali canonici."
     },
     {
@@ -416,16 +416,16 @@
       "owner_backend": "Gemini",
       "owner_integration": "ChatGPT",
       "priority": "P0",
-      "status": "BLOCCATO",
+      "status": "IN_CORSO",
       "evidence": {
-        "ui": null,
+        "ui": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi/apri/workbook",
         "api": null,
         "e2e": null,
         "safety": null,
         "docs": null
       },
-      "confirmed_atomic_gates": 0,
-      "blocker": "Sette workbook originali da acquisire/verificare"
+      "confirmed_atomic_gates": 1,
+      "blocker": "Restano da verificare i permessi online e il salvataggio degli esercizi."
     },
     {
       "id": 21,
@@ -441,10 +441,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Backend v0.9.0 non applica whitelist esatta otto chiavi Ruota, nonostante input UI e POST/GET 0–10 verificati."
     },
     {
@@ -461,10 +461,10 @@
         "ui": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
         "api": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49499482047",
         "e2e": "https://github.com/devmirco/beway-infinity-factory/actions/runs/49525353021",
-        "safety": null,
+        "safety": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
         "docs": "https://github.com/devmirco/beway-infinity-factory/blob/main/docs/manuals/INDEX.md"
       },
-      "confirmed_atomic_gates": 4,
+      "confirmed_atomic_gates": 5,
       "blocker": "Backend v0.9.0 non applica whitelist esatta cinque livelli Maslow, nonostante input UI e POST/GET 0–10 verificati."
     },
     {
@@ -1649,11 +1649,11 @@
     }
   ],
   "last_verified_increment": {
-    "version": "P55 v0.31.0 staging",
-    "evidence": "https://beway366-pwa-p47-v030-staging.crabbyeco.workers.dev/366/#oggi",
+    "version": "P62 v0.32.0 staging",
+    "evidence": "https://github.com/devmirco/beway-infinity-factory/actions/runs/50069968970",
     "other_evidence": "https://github.com/devmirco/beway-infinity-factory/pull/7",
-    "delta_atomic_gates": 6,
-    "description": "UI locale parziale 11, 29, 47, 52, 59, 60. Lettore schede, esercizi derivati dal catalogo e piano iniziative privato. Test p51, p52, p53 e p55.",
+    "delta_atomic_gates": 5,
+    "description": "Calendario e rami da journey, interfaccia workbook provata in locale con sette originali, isolamento Ruota e Maslow tra due account. Il controllo abbonati resta aperto.",
     "production_unmodified": true
   }
 }
